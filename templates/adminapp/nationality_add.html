@@ -1,0 +1,37 @@
+{% extends "adminapp/master.html" %}
+{% load static %} 
+{% block content %} 
+
+  <section class="section">
+    <div class="section-body">
+      <div class="row">
+        <div class="col-12 col-md-12 col-lg-12">
+          <div class="card">
+          <form method="post">
+            {% csrf_token %} 
+            <div class="card-header pt-3">
+              <h3><span><a class = "text-decoration-none" href="{% url 'adminapp:nationality_list' %}"><span class="icon-preview">
+                <i class="fas fa-arrow-left"></i>
+              </span></a></span>Nationality Add</h3>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label>Name</label>
+                <input type="text" name="name" class="form-control" placeholder="Enter Name"  >
+              </div>
+              
+              
+            </div>
+            <div class="card-footer text-right">
+              <button class="btn btn-primary mr-1" type="submit">Submit</button>
+              <a href="{% url 'adminapp:nationality_list' %}" class="btn btn-danger">Close</a>
+            </div>
+          </form>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+{% endblock %}

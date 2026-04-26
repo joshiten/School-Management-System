@@ -1,0 +1,210 @@
+{% extends "adminapp/master.html" %}
+{% load static %} 
+{% block content %} 
+
+  <section class="section">
+    <div class="section-body">
+      <div class="row">
+        <div class="col-12 col-md-12 col-lg-12">
+          <div class="card">
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %} 
+            <div class="card-header pt-3">
+              <h3><span><a class = "text-decoration-none" href="{% url 'adminapp:admissionenquiry_list' %}"><span class="icon-preview">
+                <i class="fas fa-arrow-left"></i>
+            </span></a></span> Admission Enquiry Update</h3>
+            </div>
+            <div class="card-body row">
+                <div class="form-group col-4">
+                    <label>Date</label>
+                    <input type="date" name="enquiry_date" value="{{form.enquiry_date.value|date:'Y-m-d'}}" class="form-control">
+                </div>
+
+                <div class="form-group col-4">
+                    <label>First Guardian Name</label>
+                    <input type="text" name="firstparent_name" value="{{form.firstparent_name.value}}" class="form-control">
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Second Guardian Name</label>
+                    <input type="text" name="secondparent_name" value="{{form.secondparent_name.value}}" class="form-control">
+                </div>
+
+                <div class="form-group col-4">
+                    <label>First Guardian Relation</label>
+                    <select class="form-control" name="firstparent_relation">
+                        <option value="">Select One</option>
+                        <option {% if form.firstparent_relation.value == "father" %} selected {% endif %} value="father">Father</option>
+                        <option {% if form.firstparent_relation.value == "mother" %} selected {% endif %} value="mother">Mother</option>
+                        <option {% if form.firstparent_relation.value == "spouse" %} selected {% endif %} value="spouse">Spouse</option>
+                        <option {% if form.firstparent_relation.value == "other" %} selected {% endif %} value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Second Guardian Relation</label>
+                    <select class="form-control" name="secondparent_relation">
+                        <option value="">Select One</option>
+                        <option {% if form.secondparent_relation.value == "father" %} selected {% endif %} value="father">Father</option>
+                        <option {% if form.secondparent_relation.value == "mother" %} selected {% endif %} value="mother">Mother</option>
+                        <option {% if form.secondparent_relation.value == "spouse" %} selected {% endif %} value="spouse">Spouse</option>
+                        <option {% if form.secondparent_relation.value == "other" %} selected {% endif %} value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Email</label>
+                    <input type="email" name="firstparent_email" value="{{form.firstparent_email.value}}" class="form-control">
+                </div>
+
+                <div class="form-group col-4">
+                    <label>First Guardian Phone</label>
+                    <input type="number" name="firstparent_phone" value="{{form.firstparent_phone.value}}" class="form-control">
+                </div>
+                
+                <div class="form-group col-4">
+                    <label>Second Guardian Phone</label>
+                    <input type="number" name="secondparent_phone" value="{{form.secondparent_phone.value}}" class="form-control">
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Description</label>
+                    <textarea class="form-control" name="remarks">{{form.remarks.value}}</textarea>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="form-row" id="detailRow_1">
+                    <div class="form-group col-lg-2">
+                        <label for="name2">First Name</label>
+                        <input type="text" class="form-control" id="name_1" name="first_name" value="{{form.first_name.value}}" placeholder="First Name">
+                    </div>
+
+                    <div class="form-group col-lg-2">
+                      <label for="name2">Last Name</label>
+                      <input type="text" class="form-control" id="name_1" name="last_name" value="{{form.last_name.value}}" placeholder="Last Name">
+                  </div>
+                    
+                    <div class="form-group col-lg-2 mt-1">
+                        <label for="date">gender</label>
+                        <select class="form-control" id="gender_1" name="gender">
+                            <option value="">Select One</option>
+                            <option {% if form.gender.value == "Male" %} selected {% endif %} value="Male">Male</option>
+                            <option {% if form.gender.value == "Female" %} selected {% endif %} value="Female">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group col-lg-2 mt-1">
+                        <label for="date">Birth Date</label>
+                        <input type="date" class="form-control" id="date_1" name="birth_date" value="{{form.birth_date.value|date:'Y-m-d'}}" placeholder="Remarks">
+                    </div>
+
+                    <div class="form-group col-lg-2 mt-1">
+                        <label for="date">Standard</label>
+                        <select class="form-control" id="standard_1" name="standard">
+                            <option value="">Select One</option>
+                            {% for xy in standard %}
+                            <option {% if form.standard.value == xy.id %} selected {% endif %} value="{{xy.id}}">{{xy.name}}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                </div>
+                <div id="detailContainer"></div>
+                <div class="form-row">
+    
+                    <div class="col-lg-3">
+                        <button type="button" class="btn btn-primary" id="addnewstud">Add Item</button>
+                    </div>
+                </div>
+                <hr>
+                
+            <div class="card-footer text-right">
+              <button class="btn btn-primary mr-1" type="submit">Submit</button>
+              <a href="{% url 'adminapp:admissionenquiry_list' %}" class="btn btn-danger">Close</a>
+              {% comment %} <a class="btn btn-danger" href="{% url 'admissionenquiry_list' %}">Close</a> {% endcomment %}
+            </div>
+          </form>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+      let studentCount = 1; // Start from 1 since we already have the first input fields
+      const addButton = document.getElementById('addnewstud');
+      const detailContainer = document.getElementById('detailContainer');
+  
+      addButton.addEventListener('click', function() {
+        studentCount++; // Increment student count
+  
+        // Clone the first row of input fields (Name and Remarks)
+        const newRow = document.createElement('div');
+        newRow.classList.add('form-row');
+        newRow.setAttribute('id', 'detailRow_' + studentCount);
+  
+        newRow.innerHTML = `
+          <div class="form-group col-lg-2">
+            <label for="name${studentCount}">Name</label>
+            <a href="#" style="color: white;" class="btn btn-icon btn-danger btn-sm px-2 py-1 remove-detail" data-placement="top" data-detail-id="${studentCount}">
+              <i class="fas fa-times"></i>
+            </a>
+            <input type="text" class="form-control" id="name_${studentCount}" name="name" placeholder="Name">
+          </div>
+            <div class="form-group col-lg-2 mt-1">
+                        <label for="date">gender</label>
+                        <select class="form-control" id="gender_${studentCount}" name="gender">
+                            <option value="">Select One</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group col-lg-2 mt-1">
+                        <label for="date">Birth Date</label>
+                        <input type="date" class="form-control" id="date_${studentCount}" name="birthdate" placeholder="Remarks">
+                    </div>
+
+                    <div class="form-group col-lg-2 mt-1">
+                        <label for="date">Course</label>
+                        <select class="form-control" id="course_${studentCount}" name="course">
+                            <option value="">Select One</option>
+                            {% for ab in course %}
+                            <option value="{{ab.id}}">{{ab.name}}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group col-lg-2 mt-1">
+                        <label for="date">Standard</label>
+                        <select class="form-control" id="standard_${studentCount}" name="standard">
+                            <option value="">Select One</option>
+                            {% for ab in standard %}
+                            <option value="{{ab.id}}">{{ab.name}}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+          <div class="form-group col-lg-2 mt-1">
+            <label for="remarks${studentCount}">Remarks</label>
+            <input type="text" class="form-control" id="remarks_${studentCount}" name="remarksinline" placeholder="Remarks">
+          </div>
+        `;
+  
+        // Append the new row to the detail container
+        detailContainer.appendChild(newRow);
+  
+        // Add event listener for the remove button
+        const removeButton = newRow.querySelector('.remove-detail');
+        removeButton.addEventListener('click', function(e) {
+          e.preventDefault();
+          newRow.remove(); // Remove the row
+        });
+      });
+    });
+  </script>
+
+{% endblock %} 

@@ -1,0 +1,259 @@
+{% extends "adminapp/master.html" %}
+{% load static %} 
+{% block content %} 
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <section class="section">
+    <div class="section-body">
+      <div class="row">
+        <div class="col-12 col-md-12 col-lg-12">
+          <div class="card">
+          <form method="post">
+            {% csrf_token %} 
+            <div class="card-header pt-3">
+              <h3>Generate Receipt</h3>
+            </div>
+            <div class="card-body row">
+              <div class="form-group col-3">
+                <label>Student</label> 
+                <button type="button" id="newStudentBtn" class="btn btn-sm btn-primary">New Student</button>
+                <select class="form-control" name="student">
+                  <option value="">Select One</option>
+                  {% for ab in students %}
+                  <option value="{{ab.id}}">{{ab.first_name}} {{ab.last_name}}</option>
+                  {% endfor %}
+                </select>
+              </div>
+
+                <div id="extraStudentFields" style="display: none; width: 100%;">
+                  <div class="form-group col-3">
+                    <label>Full Name</label>
+                    <input type="text" name="full_name" class="form-control" placeholder="Enter First Name">
+                  </div>
+                  
+                  <div class="form-group col-3">
+                    <label>Parent Name</label>
+                    <input type="text" name="parent_name" class="form-control" placeholder="Enter Last Name">
+                  </div>
+                
+                  <div class="form-group col-3">
+                    <label>GR Number</label>
+                    <input type="text" name="custom_gr_number" class="form-control" placeholder="Enter GR Number">
+                  </div>
+
+                  <div class="form-group col-3">
+                    <label>Class</label>
+                    <input type="text" name="class" class="form-control"  >
+                  </div>
+                </div>
+
+              <div class="form-group col-3">
+                <label>Number</label>
+                <input type="text" name="number" class="form-control" placeholder="Enter Number"  >
+              </div>
+              
+              <div class="form-group col-3">
+                <label>Date</label>
+                <input type="date" name="date" class="form-control"  >
+              </div>
+
+              {% comment %} <div class="form-group col-3">
+                <label>Received From</label>
+                <input type="text" name="received_from" class="form-control"  >
+              </div> {% endcomment %}
+
+              {% comment %} <div class="form-group col-3">
+                <label>GR Number</label>
+                <input type="text" name="gr_number" class="form-control"  >
+              </div> {% endcomment %}
+
+              <div class="form-group col-3">
+                <label>Cash/Cheque No.</label>
+                <input type="text" name="cheque_number" class="form-control" placeholder="Enter Cheque Number(Optional)" >
+              </div>
+
+              <div class="form-group col-3">
+                <label>Bank</label>
+                <input type="text" name="bank" class="form-control"  >
+              </div>
+              
+              <div class="form-group col-3">
+                <label>Admission Fee</label>
+                <input type="number" name="admission_fee" class="form-control"  >
+              </div>
+
+              <div class="form-group col-3">
+                <label>Caution Fee</label>
+                <input type="number" name="caution_fee" class="form-control"  >
+              </div>
+
+              <div class="form-group col-3">
+                <label>Stationary Fee</label>
+                <input type="number" name="stationary_fee" class="form-control"  >
+              </div>
+
+              <div class="form-group col-3">
+                <label>Tution Fee</label>
+                <input type="number" name="tution_fee" class="form-control"  >
+              </div>
+
+              <div class="form-group col-3">
+                <label>Camp/Outing Fee</label>
+                <input type="number" name="camp_fee" class="form-control"  >
+              </div>
+
+              <div class="form-group col-3">
+                <label>Sports Fee</label>
+                <input type="number" name="sports_fee" class="form-control"  >
+              </div>
+
+              <div class="form-group col-3">
+                <label>Function Fee</label>
+                <input type="number" name="function_fee" class="form-control"  >
+              </div>
+
+              <div class="form-group col-3">
+                <label>Transport Fee</label>
+                <input type="number" name="transport_fee" class="form-control"  >
+              </div>
+
+              <div class="form-group col-3">
+                <label>Lunch Fee</label>
+                <input type="number" name="lunch_fee" class="form-control"  >
+              </div>
+
+              <div class="form-group col-3">
+                <label>Other Fee</label>
+                <input type="number" name="other_fee" class="form-control"  >
+              </div>
+
+            </div>
+            <div class="card-footer text-right">
+              <button id="generatePdfBtn" class="btn btn-primary mr-1" type="button">Generate</button>
+              {% comment %} <a href="{% url 'adminapp:holiday_list' %}" class="btn btn-danger">Close</a> {% endcomment %}
+            </div>
+          </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>  
+  
+{% comment %} <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/3.0.1/jspdf.umd.min.js"></script> {% endcomment %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/3.0.1/polyfills.umd.js"></script>
+
+<script>
+  document.getElementById("newStudentBtn").addEventListener("click", function () {
+    var extraFields = document.getElementById("extraStudentFields");
+    extraFields.style.display = "flex"; // Show the fields
+    this.style.fontSize = "12px"; // Reduce button size
+    this.style.padding = "2px 6px"; // Adjust padding for smaller button
+  });
+</script>
+
+<script>
+  document.getElementById("generatePdfBtn").addEventListener("click", function () {
+    console.log("✅ Generating Receipt...");
+
+    let formData = new FormData();
+    document.querySelectorAll("input[name]").forEach(input => {
+        formData.append(input.name, input.value);
+    });
+    document.querySelectorAll("select[name]").forEach(select => {
+      formData.append(select.name, select.value);
+    });
+
+    fetch("/adminapp/receiptview/", {
+        method: "POST",
+        body: formData,
+        headers: {
+            "X-CSRFToken": document.querySelector("[name=csrfmiddlewaretoken]").value
+        }
+    })
+    .then(response => {
+    if (!response.ok) {
+      return response.text().then(text => {
+        console.error("❌ Server responded with error:", text);
+        alert("⚠️ Error generating receipt: " + text);
+        throw new Error("Server returned error");
+      });
+    }
+    return response.text();
+    })
+    .then(html => {
+      console.log("✅ Received updated receipt HTML.");
+      
+      // 🏗️ Wrapper for full-page rendering (Ensures no text is cropped)
+      let wrapper = document.createElement("div");
+      wrapper.style.position = "fixed";
+      wrapper.style.left = "99px"; // Hide from user view
+      {% comment %} wrapper.style.width = "300px";   {% endcomment %}
+      wrapper.style.padding = "0px"; // More padding for safety
+      wrapper.style.backgroundColor = "#fff";
+      
+      // 📜 **Receipt Container with Proper Font and Text Flow**
+      wrapper.innerHTML = `
+          <div id="receiptContainer" style="
+              {% comment %} width: 700px; {% endcomment %}
+              min-height: 1000px; /* Increased height to ensure bottom text is included */
+              {% comment %} padding: 50px 30px; {% endcomment %}
+              background-size: 100% 100%;
+              font-family: 'Arial', sans-serif;
+              text-align: left;
+              color: #000;
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+              border: 5px solid transparent;
+              line-height: 1.4;
+              font-size: 16px;
+              position: relative;
+          ">
+              ${html}
+          </div>
+      `;
+
+      document.body.appendChild(wrapper);
+
+      // Detect actual height dynamically
+      let receiptContainer = document.getElementById("receiptContainer");
+      let contentHeight = receiptContainer.scrollHeight; // Add extra space
+
+      // 📸 **Capture with More Space for Text**
+      html2canvas(wrapper, {
+          scale: 3,
+          useCORS: true,
+          backgroundColor: "#fff",
+          width: 1050,  
+          height: contentHeight, // Dynamic height
+      }).then(canvas => {
+          console.log("✅ Captured Canvas Image.");
+
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF({
+              orientation: "portrait",
+              unit: "px",
+              format: [950, contentHeight] // Dynamic PDF size
+          });
+
+          const imgData = canvas.toDataURL("image/png");
+          console.log(imgData)
+          pdf.addImage(imgData, "PNG", 0, 0, 950, contentHeight);
+          pdf.save("payment_receipt.pdf");
+
+          console.log("✅ PDF Downloaded.");
+          document.body.removeChild(wrapper); // Cleanup
+      });
+    })
+    
+    .catch(error => {
+        console.error("❌ Error:", error);
+    });
+  });
+
+
+</script>
+
+{% endblock %}

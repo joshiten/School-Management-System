@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="utf-8">
+    <title>Spectrics Preschool Software</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="{% static 'extracss/img/Spectrics_Solutions_logo.png' %}" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="{% static 'extracss/lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'extracss/lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'extracss/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css' %}" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="{% static 'extracss/css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="{% static 'extracss/css/style.css' %}" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    {% comment %} <div id="spinner"
+        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div> {% endcomment %}
+    <!-- Spinner End -->
+
+
+    <!-- Topbar Start -->
+    <div class="container-fluid bg-primary px-5 d-none d-lg-block">
+        <div class="row gx-0">
+            <div class="col-lg-8 text-center text-lg-start mb-2 mb-lg-0">
+                <div class="d-inline-flex align-items-center" style="height: 45px;">
+                    <small class="me-3 text-light"><i class="fa fa-map-marker-alt me-2"></i>913, The Capital 2, Science
+                        City, Ahmedabad, Gujarat 380060</small>
+                    <small class="me-3 text-light"><i class="fa fa-phone-alt me-2"></i>+91 9081431434</small>
+                    <small class="text-light"><i
+                            class="fa fa-envelope-open me-2"></i>info@spectricssolutions.com</small>
+                </div>
+            </div>
+            <div class="col-lg-4 text-center text-lg-end">
+                <div class="d-inline-flex align-items-center" style="height: 45px;">
+                    <a class="btn btn-sm btn-outline-light btn-sm-square rounded-circle me-2" href=""><i
+                            class="fab fa-x-twitter fw-normal"></i></a>
+                    <a class="btn btn-sm btn-outline-light btn-sm-square rounded-circle me-2" href=""><i
+                            class="fab fa-facebook-f fw-normal"></i></a>
+                    <a class="btn btn-sm btn-outline-light btn-sm-square rounded-circle me-2" href=""><i
+                            class="fab fa-linkedin-in fw-normal"></i></a>
+                    <a class="btn btn-sm btn-outline-light btn-sm-square rounded-circle me-2" href=""><i
+                            class="fab fa-instagram fw-normal"></i></a>
+                    <a class="btn btn-sm btn-outline-light btn-sm-square rounded-circle" href=""><i
+                            class="fab fa-youtube fw-normal"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+
+    <!-- Navbar & Hero Start -->
+    <div class="container-fluid position-relative p-0">
+        <nav class="navbar navbar-expand-lg navbar-light px-4 px-lg-5 py-3 py-lg-0">
+            <a href="" class="navbar-brand p-0 d-flex align-items-center">
+                <img src="{% static 'extracss/img/spectrics.ico' %}" alt="Logo">
+                <h3 class="text-primary ms-4">Spectrics Solutions</h3>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="fa fa-bars"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <div class="navbar-nav ms-auto py-0">
+                    <a href="index.html" class="nav-item nav-link active">Home</a>
+                    <a href="#" class="nav-item nav-link">About</a>
+                    <a href="#" class="nav-item nav-link">Services</a>
+                    <a href="#" class="nav-item nav-link">Packages</a>
+                    <!-- <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
+                        <div class="dropdown-menu m-0">
+                            <a href="destination.html" class="dropdown-item">Destination</a>
+                            <a href="booking.html" class="dropdown-item">Booking</a>
+                            <a href="team.html" class="dropdown-item">Travel Guides</a>
+                            <a href="testimonial.html" class="dropdown-item">Testimonial</a>
+                            <a href="404.html" class="dropdown-item">404 Page</a>
+                        </div>
+                    </div> -->
+                    <a href="contact.html" class="nav-item nav-link">Contact</a>
+                </div>
+                <a href="" class="btn btn-primary rounded-pill py-2 px-4 me-2">Register</a>
+                <a href="{% url 'userapp:userindex' %}" class="btn btn-primary rounded-pill py-2 px-4">Visit Site</a>
+            </div>
+        </nav>
+
+        <div class="container-fluid bg-primary py-5 mb-5 hero-header">
+            <div class="container py-5">
+                <div class="row justify-content-center py-5">
+                    <div class="col-lg-9 pt-lg-5 text-center">
+                        <h1 class="display-3 text-primary mb-3 animated slideInDown">Effortless Preschool Management
+                            Starts Here</h1>
+                        <p class="fs-4 text-primary mb-4 animated slideInDown">Streamline attendance, communication,
+                            reports, and more — all in one easy-to-use platform built for preschools.</p>
+                        <a href="" class="btn btn-primary rounded-pill py-2 px-4">Book a Free Demo</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Navbar & Hero End -->
+
+
+    <!-- About Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px;">
+                    <div class="position-relative h-100">
+                        <video class="position-absolute w-100 h-100" style="object-fit: cover;" autoplay muted loop playsinline>
+    <source src="http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+
+                        <!-- <img class="img-fluid position-absolute w-100 h-100" src="img/Spectrics_Solutions_logo.png" alt="" style="object-fit: cover;"> -->
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+    <h6 class="section-title bg-white text-start text-primary pe-3">About Us</h6>
+    <h1 class="mb-4">Welcome to <span class="text-primary">Spectrics Solutions</span></h1>
+    <p class="mb-4">At Spectrics Solutions, we are committed to empowering businesses and institutions through innovative software, intuitive design, and reliable technology solutions. Our focus is to deliver value-driven services that enhance efficiency and growth.</p>
+    <p class="mb-4">With a dedicated team of developers, designers, and strategists, we provide custom solutions tailored to your specific needs—whether it’s enterprise software, school ERPs, or cutting-edge web applications.</p>
+    <div class="row gy-2 gx-4 mb-4">
+        <div class="col-sm-6">
+            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>End-to-End IT Services</p>
+        </div>
+        <div class="col-sm-6">
+            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Customized ERP Solutions</p>
+        </div>
+        <div class="col-sm-6">
+            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Expert Team & Support</p>
+        </div>
+        <div class="col-sm-6">
+            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>On-Time Delivery</p>
+        </div>
+        <div class="col-sm-6">
+            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Transparent Workflow</p>
+        </div>
+        <div class="col-sm-6">
+            <p class="mb-0"><i class="fa fa-arrow-right text-primary me-2"></i>Client-Centric Approach</p>
+        </div>
+    </div>
+    <a class="btn btn-primary py-3 px-5 mt-2" href="#contact">Read More</a>
+</div>
+
+            </div>
+        </div>
+    </div>
+    <!-- About End -->
+
+
+<!-- Service Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+            <h6 class="section-title bg-white text-center text-primary px-3">Features</h6>
+            <h1 class="mb-5">Features and Modules</h1>
+        </div>
+
+        <!-- Tabs -->
+        <ul class="nav nav-tabs justify-content-center mb-4 border-0" id="featureTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+    <button class="nav-link fs-5 active border-0 border-bottom border-primary border-3 text-primary" id="all-tab" data-bs-toggle="tab" data-bs-target="#allServices" type="button" role="tab">All Services</button>
+</li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link fs-5 border-0  text-primary" id="key-features-tab" data-bs-toggle="tab" data-bs-target="#keyFeatures" type="button" role="tab">Key Features</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link fs-5 border-0 text-primary" id="admin-tab" data-bs-toggle="tab" data-bs-target="#admin" type="button" role="tab">Admin</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link fs-5 border-0 text-primary" id="parents-tab" data-bs-toggle="tab" data-bs-target="#parents" type="button" role="tab">Parents</button>
+            </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="featureTabsContent">
+            <!-- Key Features -->
+            <div class="tab-pane" id="keyFeatures">
+                <div class="row g-4">
+                    <div class="col-lg-4 col-sm-6">
+                        <div class="service-item rounded pt-3">
+                            <div class="p-4">
+                                <i class="fa fa-3x fa-home text-primary mb-4"></i>
+                                <h5>Homepage Overview</h5>
+                                <p>Engaging welcome message, school values, and highlights.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6">
+                        <div class="service-item rounded pt-3">
+                            <div class="p-4">
+                                <i class="fa fa-3x fa-info-circle text-primary mb-4"></i>
+                                <h5>About Us</h5>
+                                <p>School vision, mission, principal’s message, and philosophy.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6">
+                        <div class="service-item rounded pt-3">
+                            <div class="p-4">
+                                <i class="fa fa-3x fa-book-open text-primary mb-4"></i>
+                                <h5>Programs & Curriculum</h5>
+                                <p>Details on Playgroup to Sr. KG with methodology and activities.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6">
+                        <div class="service-item rounded pt-3">
+                            <div class="p-4">
+                                <i class="fa fa-3x fa-file-signature text-primary mb-4"></i>
+                                <h5>Admission & Enquiry</h5>
+                                <p>Online enquiry and registration with admin alerts and tracking.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6">
+                        <div class="service-item rounded pt-3">
+                            <div class="p-4">
+                                <i class="fa fa-3x fa-images text-primary mb-4"></i>
+                                <h5>Gallery</h5>
+                                <p>Photos and videos from school events and celebrations.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6">
+                        <div class="service-item rounded pt-3">
+                            <div class="p-4">
+                                <i class="fa fa-3x fa-calendar text-primary mb-4"></i>
+                                <h5>Events Calendar</h5>
+                                <p>Display of important dates, holidays, and announcements.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6">
+                        <div class="service-item rounded pt-3">
+                            <div class="p-4">
+                                <i class="fa fa-3x fa-comment-dots text-primary mb-4"></i>
+                                <h5>Testimonials</h5>
+                                <p>Authentic feedback and success stories from parents.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6">
+                        <div class="service-item rounded pt-3">
+                            <div class="p-4">
+                                <i class="fa fa-3x fa-blog text-primary mb-4"></i>
+                                <h5>Blog / Articles</h5>
+                                <p>Parenting tips, educational insights, newsletters, and updates.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6">
+                        <div class="service-item rounded pt-3">
+                            <div class="p-4">
+                                <i class="fa fa-3x fa-handshake text-primary mb-4"></i>
+                                <h5>Franchise Enquiry</h5>
+                                <p>Online form for potential business partners and investors.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6">
+                        <div class="service-item rounded pt-3">
+                            <div class="p-4">
+                                <i class="fa fa-3x fa-map-marker-alt text-primary mb-4"></i>
+                                <h5>Contact Info & Maps</h5>
+                                <p>Phone, email, and integrated directions via Google Maps.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6">
+                        <div class="service-item rounded pt-3">
+                            <div class="p-4">
+                                <i class="fa fa-3x fa-lock text-primary mb-4"></i>
+                                <h5>Secure Login Portals</h5>
+                                <p>Dedicated admin and parent logins with role-based access.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin -->
+            <div class="tab-pane" id="admin" role="tabpanel">
+                <div class="row g-4">
+    <div class="col-lg-4 col-sm-6">
+        <div class="service-item rounded pt-3">
+            <div class="p-4">
+                <i class="fa fa-3x fa-chart-pie text-primary mb-4"></i>
+                <h5>Dashboard Insights</h5>
+                <p>Real-time overview of student count, fees, attendance, and activity.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-sm-6">
+        <div class="service-item rounded pt-3">
+            <div class="p-4">
+                <i class="fa fa-3x fa-users text-primary mb-4"></i>
+                <h5>Student Management</h5>
+                <p>Create/edit profiles, assign roll numbers, manage documents.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-sm-6">
+        <div class="service-item rounded pt-3">
+            <div class="p-4">
+                <i class="fa fa-3x fa-user-tie text-primary mb-4"></i>
+                <h5>Staff Management</h5>
+                <p>Maintain directory of teachers and staff, assign roles, track attendance and leaves.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-sm-6">
+        <div class="service-item rounded pt-3">
+            <div class="p-4">
+                <i class="fa fa-3x fa-graduation-cap text-primary mb-4"></i>
+                <h5>Academic Management</h5>
+                <p>Define subjects, upload syllabus, assign class-wise worksheets, and set timetables.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-sm-6">
+        <div class="service-item rounded pt-3">
+            <div class="p-4">
+                <i class="fa fa-3x fa-check-square text-primary mb-4"></i>
+                <h5>Attendance System</h5>
+                <p>Daily marking for students and staff with reports and alert notifications.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-sm-6">
+        <div class="service-item rounded pt-3">
+            <div class="p-4">
+                <i class="fa fa-3x fa-credit-card text-primary mb-4"></i>
+                <h5>Fee Management</h5>
+                <p>Create fee structures, generate receipts, monitor payments, and send reminders.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-sm-6">
+        <div class="service-item rounded pt-3">
+            <div class="p-4">
+                <i class="fa fa-3x fa-calendar-alt text-primary mb-4"></i>
+                <h5>Calendar & Events</h5>
+                <p>Schedule and notify about holidays, events, and parent-teacher meetings.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-sm-6">
+        <div class="service-item rounded pt-3">
+            <div class="p-4">
+                <i class="fa fa-3x fa-image text-primary mb-4"></i>
+                <h5>Media Gallery Manager</h5>
+                <p>Upload and publish approved photos and videos for parent viewing.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-sm-6">
+        <div class="service-item rounded pt-3">
+            <div class="p-4">
+                <i class="fa fa-3x fa-comments text-primary mb-4"></i>
+                <h5>Communication Center</h5>
+                <p>Bulk messaging via SMS, WhatsApp, or Email—targeted by class, role, or student.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-sm-6">
+        <div class="service-item rounded pt-3">
+            <div class="p-4">
+                <i class="fa fa-3x fa-chart-line text-primary mb-4"></i>
+                <h5>Reports & Analytics</h5>
+                <p>Exportable reports on attendance, payments, enquiries, and more.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-sm-6">
+        <div class="service-item rounded pt-3">
+            <div class="p-4">
+                <i class="fa fa-3x fa-user-plus text-primary mb-4"></i>
+                <h5>Admission & Enquiry Tracker</h5>
+                <p>Manage all incoming leads, follow-ups, and admission conversion status.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+            </div>
+
+            <!-- Parents -->
+            <div class="tab-pane" id="parents" role="tabpanel">
+                <div class="row g-4">
+    <div class="col-lg-4 col-sm-6">
+        <div class="service-item rounded pt-3">
+            <div class="p-4">
+                <i class="fa fa-3x fa-tachometer-alt text-primary mb-4"></i>
+                <h5>Dashboard Overview</h5>
+                <p>Real-time updates on attendance, homework, fees, and events.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-sm-6">
+        <div class="service-item rounded pt-3">
+            <div class="p-4">
+                <i class="fa fa-3x fa-book text-primary mb-4"></i>
+                <h5>Homework & Daily Diary</h5>
+                <p>Multimedia class updates, activities, and assignments.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-sm-6">
+        <div class="service-item rounded pt-3">
+            <div class="p-4">
+                <i class="fa fa-3x fa-file-alt text-primary mb-4"></i>
+                <h5>Syllabus & Worksheets</h5>
+                <p>Access and download class-specific lesson plans and worksheets.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-sm-6">
+        <div class="service-item rounded pt-3">
+            <div class="p-4">
+                <i class="fa fa-3x fa-calendar-alt text-primary mb-4"></i>
+                <h5>Timetable</h5>
+                <p>Weekly schedule for subjects and activities.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-sm-6">
+        <div class="service-item rounded pt-3">
+            <div class="p-4">
+                <i class="fa fa-3x fa-credit-card text-primary mb-4"></i>
+                <h5>Fee Management</h5>
+                <p>View due fees, make payments, and download receipts.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-sm-6">
+        <div class="service-item rounded pt-3">
+            <div class="p-4">
+                <i class="fa fa-3x fa-utensils text-primary mb-4"></i>
+                <h5>Meal Planner</h5>
+                <p>View daily or weekly menus with optional dietary notes.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-sm-6">
+        <div class="service-item rounded pt-3">
+            <div class="p-4">
+                <i class="fa fa-3x fa-user-check text-primary mb-4"></i>
+                <h5>Attendance Tracking</h5>
+                <p>Check daily attendance and receive absentee alerts.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-sm-6">
+        <div class="service-item rounded pt-3">
+            <div class="p-4">
+                <i class="fa fa-3x fa-calendar-check text-primary mb-4"></i>
+                <h5>Event & Holiday Calendar</h5>
+                <p>Interactive calendar of upcoming school activities.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-sm-6">
+        <div class="service-item rounded pt-3">
+            <div class="p-4">
+                <i class="fa fa-3x fa-image text-primary mb-4"></i>
+                <h5>Media Albums</h5>
+                <p>Browse and save event or classroom photo/video galleries.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-sm-6">
+        <div class="service-item rounded pt-3">
+            <div class="p-4">
+                <i class="fa fa-3x fa-file-signature text-primary mb-4"></i>
+                <h5>Leave Application</h5>
+                <p>Apply for child leave and track approval status.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-sm-6">
+        <div class="service-item rounded pt-3">
+            <div class="p-4">
+                <i class="fa fa-3x fa-headset text-primary mb-4"></i>
+                <h5>Feedback & Support</h5>
+                <p>Submit feedback or communicate directly with the school.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+            </div>
+
+            <!-- All Services -->
+<div class="tab-pane show active" id="allServices" role="tabpanel">
+    <div class="row g-4">
+       <div class="col-lg-3 col-sm-6">
+                        <div class="shadow rounded pt-3">
+                            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                                <i class="fa fa-3x fa-home text-primary mb-4"></i>
+                                <h5>Homepage Overview</h5>
+                                <!-- <p>Engaging welcome message, school values, and highlights.</p> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="shadow rounded pt-3">
+                            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                                <i class="fa fa-3x fa-info-circle text-primary mb-4"></i>
+                                <h5>About Us</h5>
+                                <!-- <p>School vision, mission, principal’s message, and philosophy.</p> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="shadow rounded pt-3">
+                            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                                <i class="fa fa-3x fa-book-open text-primary mb-4"></i>
+                                <h5>Programs & Curriculum</h5>
+                                <!-- <p>Details on Playgroup to Sr. KG with methodology and activities.</p> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="shadow rounded pt-3">
+                            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                                <i class="fa fa-3x fa-file-signature text-primary mb-4"></i>
+                                <h5>Admission & Enquiry</h5>
+                                <!-- <p>Online enquiry and registration with admin alerts and tracking.</p> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="shadow rounded pt-3">
+                            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                                <i class="fa fa-3x fa-images text-primary mb-4"></i>
+                                <h5>Gallery</h5>
+                                <!-- <p>Photos and videos from school events and celebrations.</p> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="shadow rounded pt-3">
+                            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                                <i class="fa fa-3x fa-calendar text-primary mb-4"></i>
+                                <h5>Events Calendar</h5>
+                                <!-- <p>Display of important dates, holidays, and announcements.</p> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="shadow rounded pt-3">
+                            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                                <i class="fa fa-3x fa-comment-dots text-primary mb-4"></i>
+                                <h5>Testimonials</h5>
+                                <!-- <p>Authentic feedback and success stories from parents.</p> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="shadow rounded pt-3">
+                            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                                <i class="fa fa-3x fa-blog text-primary mb-4"></i>
+                                <h5>Blog / Articles</h5>
+                                <!-- <p>Parenting tips, educational insights, newsletters, and updates.</p> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="shadow rounded pt-3">
+                            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                                <i class="fa fa-3x fa-handshake text-primary mb-4"></i>
+                                <h5>Franchise Enquiry</h5>
+                                <!-- <p>Online form for potential business partners and investors.</p> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="shadow rounded pt-3">
+                            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                                <i class="fa fa-3x fa-map-marker-alt text-primary mb-4"></i>
+                                <h5>Contact Info & Maps</h5>
+                                <!-- <p>Phone, email, and integrated directions via Google Maps.</p> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-sm-6">
+                        <div class="shadow rounded pt-3">
+                            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                                <i class="fa fa-3x fa-lock text-primary mb-4"></i>
+                                <h5>Secure Login Portals</h5>
+                                <!-- <p>Dedicated admin and parent logins with role-based access.</p> -->
+                            </div>
+                        </div>
+                    </div>
+                        <div class="col-lg-3 col-sm-6">
+        <div class="shadow rounded pt-3">
+            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                <i class="fa fa-3x fa-chart-pie text-primary mb-4"></i>
+                <h5>Dashboard Insights</h5>
+                <!-- <p>Real-time overview of student count, fees, attendance, and activity.</p> -->
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+        <div class="shadow rounded pt-3">
+            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                <i class="fa fa-3x fa-users text-primary mb-4"></i>
+                <h5>Student Management</h5>
+                <!-- <p>Create/edit profiles, assign roll numbers, manage documents.</p> -->
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+        <div class="shadow rounded pt-3">
+            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                <i class="fa fa-3x fa-user-tie text-primary mb-4"></i>
+                <h5>Staff Management</h5>
+                <!-- <p>Maintain directory of teachers and staff, assign roles, track attendance and leaves.</p> -->
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+        <div class="shadow rounded pt-3">
+            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                <i class="fa fa-3x fa-graduation-cap text-primary mb-4"></i>
+                <h5>Academic Management</h5>
+                <!-- <p>Define subjects, upload syllabus, assign class-wise worksheets, and set timetables.</p> -->
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+        <div class="shadow rounded pt-3">
+            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                <i class="fa fa-3x fa-check-square text-primary mb-4"></i>
+                <h5>Attendance System</h5>
+                <!-- <p>Daily marking for students and staff with reports and alert notifications.</p> -->
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+        <div class="shadow rounded pt-3">
+            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                <i class="fa fa-3x fa-credit-card text-primary mb-4"></i>
+                <h5>Fee Management</h5>
+                <!-- <p>Create fee structures, generate receipts, monitor payments, and send reminders.</p> -->
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+        <div class="shadow rounded pt-3">
+            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                <i class="fa fa-3x fa-calendar-alt text-primary mb-4"></i>
+                <h5>Calendar & Events</h5>
+                <!-- <p>Schedule and notify about holidays, events, and parent-teacher meetings.</p> -->
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+        <div class="shadow rounded pt-3">
+            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                <i class="fa fa-3x fa-image text-primary mb-4"></i>
+                <h5>Media Gallery Manager</h5>
+                <!-- <p>Upload and publish approved photos and videos for parent viewing.</p> -->
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+        <div class="shadow rounded pt-3">
+            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                <i class="fa fa-3x fa-comments text-primary mb-4"></i>
+                <h5>Communication Center</h5>
+                <!-- <p>Bulk messaging via SMS, WhatsApp, or Email—targeted by class, role, or student.</p> -->
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+        <div class="shadow rounded pt-3">
+            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                <i class="fa fa-3x fa-chart-line text-primary mb-4"></i>
+                <h5>Reports & Analytics</h5>
+                <!-- <p>Exportable reports on attendance, payments, enquiries, and more.</p> -->
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+        <div class="shadow rounded pt-3">
+            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                <i class="fa fa-3x fa-user-plus text-primary mb-4"></i>
+                <h5>Admission & Enquiry Tracker</h5>
+                <!-- <p>Manage all incoming leads, follow-ups, and admission conversion status.</p> -->
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+        <div class="shadow rounded pt-3">
+            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                <i class="fa fa-3x fa-tachometer-alt text-primary mb-4"></i>
+                <h5>Dashboard Overview</h5>
+                <!-- <p>Real-time updates on attendance, homework, fees, and events.</p> -->
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+        <div class="shadow rounded pt-3">
+            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                <i class="fa fa-3x fa-book text-primary mb-4"></i>
+                <h5>Homework & Daily Diary</h5>
+                <!-- <p>Multimedia class updates, activities, and assignments.</p> -->
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+        <div class="shadow rounded pt-3">
+            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                <i class="fa fa-3x fa-file-alt text-primary mb-4"></i>
+                <h5>Syllabus & Worksheets</h5>
+                <!-- <p>Access and download class-specific lesson plans and worksheets.</p> -->
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+        <div class="shadow rounded pt-3">
+            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                <i class="fa fa-3x fa-calendar-alt text-primary mb-4"></i>
+                <h5>Timetable</h5>
+                <!-- <p>Weekly schedule for subjects and activities.</p> -->
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+        <div class="shadow rounded pt-3">
+            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                <i class="fa fa-3x fa-credit-card text-primary mb-4"></i>
+                <h5>Fee Management</h5>
+                <!-- <p>View due fees, make payments, and download receipts.</p> -->
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+        <div class="shadow rounded pt-3">
+            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                <i class="fa fa-3x fa-utensils text-primary mb-4"></i>
+                <h5>Meal Planner</h5>
+                <!-- <p>View daily or weekly menus with optional dietary notes.</p> -->
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+        <div class="shadow rounded pt-3">
+            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                <i class="fa fa-3x fa-user-check text-primary mb-4"></i>
+                <h5>Attendance Tracking</h5>
+                <!-- <p>Check daily attendance and receive absentee alerts.</p> -->
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+        <div class="shadow rounded pt-3">
+            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                <i class="fa fa-3x fa-calendar-check text-primary mb-4"></i>
+                <h5>Event & Holiday Calendar</h5>
+                <!-- <p>Interactive calendar of upcoming school activities.</p> -->
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+        <div class="shadow rounded pt-3">
+            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                <i class="fa fa-3x fa-image text-primary mb-4"></i>
+                <h5>Media Albums</h5>
+                <!-- <p>Browse and save event or classroom photo/video galleries.</p> -->
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+        <div class="shadow rounded pt-3">
+            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                <i class="fa fa-3x fa-file-signature text-primary mb-4"></i>
+                <h5>Leave Application</h5>
+                <!-- <p>Apply for child leave and track approval status.</p> -->
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+        <div class="shadow rounded pt-3">
+            <div class="p-4 d-flex flex-column justify-content-center align-items-center">
+                <i class="fa fa-3x fa-headset text-primary mb-4"></i>
+                <h5>Feedback & Support</h5>
+                <!-- <p>Submit feedback or communicate directly with the school.</p> -->
+            </div>
+        </div>
+    </div>
+
+
+
+    </div>
+</div>
+
+        </div>
+    </div>
+</div>
+<!-- Service End -->
+
+<!-- image  -->
+ <div class="container-xxl py-5">
+        <div class="container">
+            <div class="text-center pb-4 wow fadeInUp" data-wow-delay="0.1s">
+                <h6 class="section-title bg-white text-center text-primary px-3">Image</h6>
+                <h1 class="mb-5">This is how it Looks</h1>
+            </div>
+            <img src="{% static 'extracss/img/portfolio.png' %}" alt="" class="img-fluid">
+        </div>
+    </div>
+<!-- image  -->
+
+
+    <!-- Process Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="text-center pb-4 wow fadeInUp" data-wow-delay="0.1s">
+                <h6 class="section-title bg-white text-center text-primary px-3">Users</h6>
+                <h1 class="mb-5">Who is it for?</h1>
+            </div>
+            <div class="row gy-5 gx-4 justify-content-center">
+
+                <!-- Admin -->
+                <div class="col-lg-6 col-sm-6 text-center pt-4 wow fadeInUp" data-wow-delay="0.3s">
+    <div class="position-relative border border-primary pt-5 pb-4 px-5">
+        <div class="d-inline-flex align-items-center justify-content-center bg-primary rounded-circle position-absolute top-0 start-50 translate-middle shadow"
+            style="width: 100px; height: 100px;">
+            <i class="fa fa-user-shield fa-3x text-white"></i>
+        </div>
+        <h3 class="mt-4">Admin</h3>
+        <hr class="w-25 mx-auto bg-primary mb-2">
+        <hr class="w-50 mx-auto bg-primary mt-0">
+        <p class="mb-0">
+            Admins hold the authority to oversee and configure the entire system. From managing student admissions, tracking fee collections, and setting academic calendars to assigning roles for staff and communicating with parents — everything is streamlined through the dashboard.
+        </p>
+        <p class="mt-3 mb-0">
+            Features include:
+            <ul class="text-start d-inline-block mt-2">
+                <li>Real-time dashboard for analytics & insights</li>
+                <li>Student and staff database management</li>
+                <li>Academic content and schedule control</li>
+                <li>Multi-channel communication: SMS, email, WhatsApp</li>
+                <li>Custom role permissions and login security</li>
+                <!-- <li>Reports export for compliance & auditing</li> -->
+            </ul>
+        </p>
+    </div>
+</div>
+
+
+                <!-- Teachers -->
+                <!-- <div class="col-lg-4 col-sm-6 text-center pt-4 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="position-relative border border-primary pt-5 pb-4 px-5">
+                        <div class="d-inline-flex align-items-center justify-content-center bg-primary rounded-circle position-absolute top-0 start-50 translate-middle shadow"
+                            style="width: 100px; height: 100px;">
+                            <i class="fa fa-chalkboard-teacher fa-3x text-white"></i>
+                        </div>
+                        <h5 class="mt-4">Teachers</h5>
+                        <hr class="w-25 mx-auto bg-primary mb-1">
+                        <hr class="w-50 mx-auto bg-primary mt-0">
+                        <p class="mb-0">Teachers can manage attendance, assign homework, share study materials, track
+                            performance, and communicate with parents and students.</p>
+                    </div>
+                </div> -->
+
+                <!-- Parents -->
+                <div class="col-lg-6 col-sm-6 text-center pt-4 wow fadeInUp" data-wow-delay="0.7s">
+    <div class="position-relative border border-primary pt-5 pb-4 px-5">
+        <div class="d-inline-flex align-items-center justify-content-center bg-primary rounded-circle position-absolute top-0 start-50 translate-middle shadow"
+            style="width: 100px; height: 100px;">
+            <i class="fa fa-users fa-3x text-white"></i>
+        </div>
+        <h3 class="mt-4">Parents</h3>
+        <hr class="w-25 mx-auto bg-primary mb-2">
+        <hr class="w-50 mx-auto bg-primary mt-0">
+        <p class="mb-0">
+            Parents play a key role in their child’s education and development. Our platform empowers them with real-time access to academic and extracurricular updates, ensuring they stay actively involved.
+        </p>
+        <p class="mt-3 mb-0">
+            Features include:
+            <ul class="text-start d-inline-block mt-2">
+                <li>Live attendance tracking and absentee alerts</li>
+                <li>Daily homework and activity diary updates</li>
+                <li>Instant fee updates with payment history and receipts</li>
+                <li>School event calendar and reminders</li>
+                <li>Downloadable syllabus, worksheets, and class materials</li>
+                <li>Direct communication with teachers and school staff</li>
+            </ul>
+        </p>
+    </div>
+</div>
+
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Process Start -->
+
+    <!-- clients start  -->
+    <div class="container-fluid py-5">
+        <div class="container-fluid">
+            <div class="text-center pb-4 wow fadeInUp" data-wow-delay="0.1s">
+                <h6 class="section-title bg-white text-center text-primary px-3">Clients</h6>
+                <h1 class="mb-3">Companies Using this Software</h1>
+            </div>
+            <div class="slider">
+                <div class="item"><a href=""><img alt="logo"
+                            src="data:image/png;base64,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"></a>
+                </div>
+                <div class="item"><a href=""><img alt="logo"
+                            src="data:image/png;base64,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"></a>
+                </div>
+                <div class="item"><a href=""><img alt="logo"
+                            src="data:image/png;base64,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"></a>
+                </div>
+                <div class="item"><a href=""><img alt="logo"
+                            src="data:image/jpeg;base64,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"></a>
+                </div>
+                <div class="item"><a href=""><img alt="logo"
+                            src="data:image/png;base64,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"></a>
+                </div>
+                <div class="item"><a href=""><img alt="logo"
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyw9aQHdmE6LC27jruQPwHTRXQcHwZQNeUSA&s"></a>
+                </div>
+                <div class="item"><a href=""><img alt="logo"
+                            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYIAAACCCAMAAAB8Uz8PAAAA8FBMVEX///9ChfTqQzX7vAU0qFM6gfTm9OrL59IZokIlpUk/g/T7uQA1f/SLsPdZkvXqQTO5z/rpNybqPS7pNCJonPZwvYMvfPMtpk7pMh/3+v/+9fSxyvpwoPbk7f3vdGv/+/vt8/7D1vtkmfbwgHibu/mkwfnxiIH73tzV4/zuamD1rqnJ2vvrTkFNjPXX5PyTtvj61NH/+/DtX1T3wLzykov86ef5y8j8z1x+qff0pZ/sVEf80Wr+8dP5zcr92o795rD+7sb94aD0p6H8yEL/9+P2s6/+78vymJL81YH7wiTtZVr80GH81Xr+6Lf8xTT93pg8jP8AAAASEElEQVR4nO1da1vayhYWerLPPjEQEjw5QW7hKgoogihqrVbrprpb+///zUkIl1lrrgnG3UfzfujTB8KYyTtr1nVWdnaioFQ97vX6veOqF+lnKV4D1UK7MjScDTLNXLlX+qdv66PAK8yGjqFpGRK6rhmO0WynNCQOr1wxDPj0SSI0Z3hy/E/f47tGb6YbOu/5L6E5zcIHEoU//kvi3wn/tUbT0GQELGTBGHY+DAl//Pm/Df5MloJG01F5/iGMYTnRm/l98Mef/9rgP0lScFyR7kCIhGYvwdv5ffBWFJRONK4K5m5HWu4j7EZvREEvr6QDMLT8BzCO3oaCdsQ9aCMIxvvXCG9BQWnPiEdAwIGTS+SefiO8AQXVjEAL6PrmXzaM5jtXCMlT0ONuQrq28ZI132PmEKENvQRu6/dB4hQ0HM7j14aVduO4uljiJe+4X57lM0zHTdeqr39bvxGSpqDB9MY0Ld85pveXaqGSoWRGz7xvBpKmoM9iwMjkuLam18lDEt49AwlTwNADQfjHE/2m1MgTBpQ+fO8MJEtBNUMxoGknnvR35bUN9QEYSJSCUp6yRo2mkrvrzcIN7CMwkCgFM4oBp6P620KwhX0IBpKkoIx9Yl2LEPqsDrWPwUCCFFSxHtAyXpTfl5rv3hYKkRwFe2gb0oYRAw0l7xXv5jdGYhSUkVes5d95qCc2kqLAw3rgnQd6tkBSFJxga+hj7OtxkBAFVRT1NBqvNfL7Q0IU5KAQGCevNfA7RDIUICHQU1UsQDIUtKEQaP1XGvddIhEKSkPIwOx1hn2nSIQCmCl7/xH/7ZAIBRWwD2nvvgZiOyRBgQfic7qeCoEQSVBQABRolVcZVBHT88d5t1Wrtc6OJgcxxzi9u/1yfXFx8fePr7d/xRyjV+jkZpVZrtOQLsAIFNRHk8tuLZzdVHQhzBMYb2YO7T+2LLdoWfYCVtF1x5ejiGOc3l5/2gV4+nIXcYxqp+kEh4gWMBx9JvZLVSkYza9cf3rr2Znd8zrvWugURA2QxkR9cugWbTMLYFvu4FK4XCB+XvjP/BOC/8n3z8pDlApNB5bi6JqTWZ6WaDT31mi2l79QomD/MutacHam7dpz9uSqwB56G2Xs32HRzrJgWm5LbUc6/fpEPf41Cxd3SmOUykNm1Y6RWdTGlh19DWP1YBQomM4t9PzXk+uySIDZsrfYh+pHWeYdrlcL8z4RbrkELElQkITGkFs9a+xV4aPRlCmo39vc6ZmW/Uj/AsSHdN2T3/mWGD0X+QSEJNhHkjG+PYgICEn4IhnDm4kKyLVMPx4FB+LpmW5tH/8kT96Hnld7jFvg3mJvQfA+D6n7JPH1k4yBgISXb6Ix+kPxIRZd6xdiUPBoy6ZnZ/FOC03SpFVBvSURgdV9DgTG0Q8FAhb4yR+jo3CGosl6MmIK5grTs+1z8JsS0MZJH9HYH1sqBGSD3WjCG0S6CW0E4StvjLbCUUZwhRoFXaUFZlqAg2NIQbLaeH8g34Q298nh4EWZAZ+DX+wxTiKfYlGioFtUXV+kjPegTapQPVfJqwOmoOtX6gxwOVCXAb4cdKKfI1KhYO4qzy1LGH0NqAvAI2Mjr+nKcEA12CGLAXPhPpoMATZthofwN5uBXYaTFn7B0AcFJgN64B1vQ8E5gwHTd4yLvo+Mp2eP65zb0RR843yEs4BGgfjhGaUHghvMHnbPurUri/KVA51M2UVfGA/af/gP1z+uL57YNFB2UZV+0LphZPZyJ7nZkNdwQ07BvosnYNrFbPdoMpnc12w8PevsjSjQiKrUCVZVPgGH6/BVfXRmUh6N1UJ/+zMjHvFyu37If32nrdXdBzRGiZqAZuQLq/BcqT9jyoKcgmck4/50zjZiPGpBY9wsrlUyokDOQDQKNoUA+wMqIoS84PrRAJPgInXwQj1g7AXTXjNWyZQqNiqweJbps0kpmKBtyLbnUIYPDsHs7KvVVpSwFGz8DLwNWWPa8t/v4tgW3Ip+oce7+0Tv9KffKUEAW1EPV25mCtQYDLdNRkE9izaaMa3IzsDsivfLj2Oo4ygUrPPQB2gvLHaZodsJvuyS+PIbJQKnrDF+4suuyW8rqFahycoQeLjEVkrBPVxhVo01PbAM11ZRH1KgkDKLRME6AdSCO2Vxzhn9BtpGpkmIAVrf8NES+Iw5IDYrON+MtseW+1IFC4uYgjrcZikltrwK2ITW8hlAv8BQOFIQiwIkBIQ9gHGDrtyIwSmWAe4YiIPdH5uvUKKcWzKFlbaEggkQAvuQM+oIikG4vGC6QKWSMdZGNEe3yE0g7ewcgUvNwfrSr1AIXpi7UIifSB+sLz1Gupgv9cd6lAAFWN6rZ4uxPzkEy6u4DFxD77jN/C1AHHW8f2WCWxQmBGpgz3LXxtsDfKzCPDGM5G18ZFi6adCaeIMOO4DJpGAKRBfbcSEO5gMUJLafw2/AI9MVkvdxjNIbYLGtbQE24Hzs7vLjb/Cp/hCOgTatlW8Aq9a0PdEQcCsSU/BISi5zGzqvMRI5bmgUIr0jnNgCQ8cQAkxy6ZqdATm9EiYDsOFgLz9FjrEwGYDt193lTtSHMi/WfMBeF1MABNe9wSPt3w/oGMVmeXWgfpLH6RoFMcjxlsHv+pj8+9al5C8gsV76DxfgmfKsoRWgGOzehp+CcxR6UzyER4qMkALgdppXSNH5jjE7k2m77uJSaKUZyudceaiS4y3V+5S8BdOWpoah7RZmMdEzlaaGr0kx2P0eftgk9xahJghAKg4hBQfk/Cxgb9cfBy5LAIIA0nipM2DORrYy5ACUOqFQgRgi12LbAJh4dmhjQ1XwIh3jDlwfKoMSeW96xoswFSEFEzJP4BL5mOmZxU7imJbZ3bjPMHm8dT0j2Nic0OwGrqN0H0KryrxafHYLVrVsH6IU8uIzkJ+SrzbyBJ6QAtLkNq115HFyyBMAa/xI6kN4ukDbdifaIxkdhp8BbVxUKJkjAy5mcfER0MarvV0EENIL9TFUsPKzRMTqFFLQJea3Mjaml/4OxBGAFnoE0D/eupyO9GhWnhkZnWAmYjBA4NddzAlEJ3YVikdBcifUHUBCpaoA1HoKKSANIvvZV7H1m1aRXc1lF68YBYPwhIfCnYkAVMFKpEj1ag4UCrVARMld/ACo108KhVpQbO6Cj4DAK/R3OFGkgJyfr+qmR2PODmTZtQkrMAB3oi1LiYD7ucxb1p8ZgioE2LnchdjAjKXEKwgA4hlh/hLcnIL93VGkAMxv3OUUC9rFwZyzA1Rh3GQrMQDup75MPwC3gDKbWQAhpdAxAG6BCgW3tPKITMHmyYgogG6PyVHB7uGEv/gqsLR4G20A0g+rOOmHkgImzKJ9JlSB0G1XMRW4gL7PqjAM6gIFCro0BVvqggUFJxF1QTuGLmDAdq8eZZPGsfHYPdiRq+0tPwYWkfmPWESLH0CLSB6Yj2MRUQJguS0qaESjAMUg/lYEg4vrsOt2foG7+Og1/IIyy1wToBnDL4DP33ZNxUMrTSQGMY8ewxC7s9brlxG94ynDO/76Ct4x2HHlgXkyTiek4JJdKes7AYfn/OEhUEY14yikbmj04JGhjSydkzEUuyYdiBUj+rxVjCi83nPY98edjyIF54xaUtO2sjwblAncG9CJUWLtDQEDRNAVrmpxziwA2FutMMGzXaQ0TPDALIy0hrmtHCml7NAgDMR0wvioZhCcyN5BqYlo9NZfoXyB7AyNSr5AnDTj5QugVSrbbknChBTUryAFQSFj9DO8VLFxVDnwEAMGuZehrJlkecxh1mx5dbSs2Vdm1qwAo9XiqHBfPWsGS3TM58cI50Y3wIUzGSeSe1DFjWZBXTssOpaIwRQUptmrkhyoDFZJGA5OnwBfq9yxpzPzwWzsqeeOQcIgWxTrYO4CxO3pglpLTzgUiT5+8QQMc8CCUok2gEtqU46ACkqF2gBWfW3KSqHOEzpAjQgVFPtg1ZhjoZh3Wzw/DVtFQaNM1QZpHfwmA9xHAVaUCo2iRwvStZ4Oqih9ENQRQXOI2LVQ1xlB8ytkXEjqiKBnUBTZ3RPXGvAOcTHOnhgzTzDYCtUmXYqMttkDGDyE+VWAkc27EpWUCnwD/pWoSE6gkXHtqZiCEVw3Lt/9vPGvNC2eIMxoDrRMW2Y9e4x3oNHRVujDm9x1cgArlEGuH5205FpF354QBcSehfpCGzx1kEPPQlbWC8NEm+wlxmhRM2vaWY4gUPXEIQkeZ7gA3olOv06F0V8QiYFZZFeV3pjQ1wfiQlVW/80cg6rqJS/DtaIGWw4wA1IKRtA74+UG15XjZpEjCHT//OCvGxWeTmhUWO+zYTbU6eLzBc+MhTJHh4VQdSY+5rT7xNDJ+BACsl/x23pY78PzmrRelB3xQKE6k1nVSM7P5hzrxe7VigSnUkZ3WuqVKw7z/LTGLE3YR2cgsraLjqHsnA9wrAXNA5mai80I+Qd39Ckb1AkBW9+6k/PgFR3GoWQpBVO8etwaXmPnA6QxqCvCG+ScB9UNx8nPTjrlQqFcbucqQ4f9/HkMMM6aZS3rbLS2d6b3V9R5OcpywpZOcNbs+m49xulX+lAyddaMtr41J7exTqvtDOsRyM+aHeEDl7ZbO98ssukRNT/TZe9WOX5ngOBY6KJsVBO8AtPglufgrSjs0VOb3x/dX7aucP+eYA50pp8+xbQ4cPn9y69fX66fmCcuqb2qwbA6HL3iL69OezZ04p64ZCRu7KL13L08Orqftwb0/EyX0ZVlAcrGjwSDHwKujxlhddO2LR+sfCs8o77EBfN4cdiRi/kNI7PQZixz3V9fhuDgsQIF+1l6fsvpMefHsUgCyHqUCBkQRTWi9D/gnb4/jdL/gNcBgWF9y6By+p4OmIrAOQwVwuMpBBl0TRzbmzLWCZeBIltMT4W9oDADnEhS9Akq9aAYReCAfSBwg7LoXaNcGNL3HU+Vu1Bwu4DsnEboxMLpAqImBzE6sYxMxfn5boEsm1CdRXjx/fImDakj7e9Fh2rNSmxbkPJm6wMGA4IMc479Mk+AGP2IDtTWmOny9cAG/XwkEnRnT+2V39j7YqI4FsZSWZ0oaALEp9EKsp5QRqyuXPs1hfnZFs8WQmiw2xeyCVAOqu7ciJoDhnfo8qN4IT7LFcLutSCSGuA4L9qMdK0Rsz3gkazzm+mKFxhAf89RsVA1ZxglzVmfs4te1wQ8KyT9fonb0+0+KVQadThdV3wYw9gdGnemNXZV+5IAi+sOsFE90fj3Ga4Ww5lFLf2adhmOWHiDtjtWKHzycfqD04Eo8BKeFOqMfHg55uR0LawgiUlB0ISSs8hMn4B5tKx+gH5uGNBAS4Pua2BNnzXi1H3tXw4sC/WBMk3bsvHpBwGCZrEsZ1m1UWwAr51BLOi6oS2DRoCClcOj1jD5oOvPBfdy8L20q6PoBCxwXJ4NMwvncdltKwhUaJlhpRO79DFo6jzOWsWwJdeirbM96Apqj5n4/OuFaMi1+M/FrUQHYPhLTDeWM/OnlWmWveU3ZP2jyqF4gPp5d2CvOnIH07Oyz5dxW6OH8HqNoLt508deZXZSbvQ86W9kmI4e563D8Xj8XOve38S7v9O/bn9cPDy8vDw8XH+5U+9WTaLaaC9mVsl1+t7mY7KOKNZR1OnN0Vnt8NmfXms+GUVcXil2YNXRloePUsQDee7C2WLLTREXpTyhpVU6NaV4bYD3D6cv/UwCfYk1TcYndGHTlhRx4HWGjiSmQiaZtzn8lYKF3kw3ZMd7wWsnZXSliIRSeRiW3ohtfdIkTd+395qo5oxVmFrY86RKBihTVfB6KDXJCglRWS+oqEr6vQ4fCrA/oNbkcXAS5TBIiiiowgSI1vSYl7VhE7v05bevCfSGc23IiDyUZqgfQRqdeE14sPdPRjdwSWmpgAqp3va9nx8A1Ds8tEyut1YJpWonj4srVF4vkyIK8BnrIPmar7TLhXLnpJLXqMqK9A3Qr44S6xTFomCZWVO6VXOgFGxUGYlwPpx0G0oAuH+7kIE0XZYIjhXKGZcMxGqIkkKOquAVZgT0lIHkUBKWM64YSJP2iaItq+vV5cX6KbZDj9E0gCBAy6SbUPIo5HkFsz4BuTQ6+hYoNSq0NxzUNebbKQFvhmq5knHWNaW+k+xkmu1e6hC/LbzjcntW2VsUy7bLx94/fT8pUqRIkeKj4f8B5+VJb+tD1QAAAABJRU5ErkJggg=="></a>
+                </div>
+                <div class="item"><a href=""><img alt="logo"
+                            src="data:image/png;base64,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"></a>
+                </div>
+                <div class="item"><a href=""><img alt="logo"
+                            src="data:image/png;base64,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"></a>
+                </div>
+                <div class="item"><a href=""><img alt="logo"
+                            src="data:image/jpeg;base64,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"></a>
+                </div>
+                <div class="item"><a href=""><img alt="logo"
+                            src="data:image/png;base64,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"></a>
+                </div>
+                <div class="item"><a href=""><img alt="logo"
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyw9aQHdmE6LC27jruQPwHTRXQcHwZQNeUSA&s"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- clients end -->
+
+    <!-- Testimonial Start -->
+    <div class="container-xxl py-5 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="container">
+            <div class="text-center">
+                <h6 class="section-title bg-white text-center text-primary px-3">Testimonial</h6>
+                <h1 class="mb-5">What Our Clients Say</h1>
+            </div>
+            <div class="owl-carousel testimonial-carousel position-relative">
+
+                <!-- Testimonial 1 -->
+                <div class="testimonial-item bg-white text-center border p-4">
+                    <img class="bg-white rounded-circle shadow p-1 mx-auto mb-3" src="img/testimonial-1.jpg"
+                        style="width: 80px; height: 80px;">
+                    <h5 class="mb-0">Priya Mehta</h5>
+                    <p>Mumbai, India</p>
+                    <p class="mb-0">The platform is extremely user-friendly and has made daily school operations
+                        seamless. Our teachers and parents love it!</p>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-item bg-white text-center border p-4">
+                    <img class="bg-white rounded-circle shadow p-1 mx-auto mb-3" src="img/testimonial-2.jpg"
+                        style="width: 80px; height: 80px;">
+                    <h5 class="mb-0">Rahul Sharma</h5>
+                    <p>Ahmedabad, India</p>
+                    <p class="mt-2 mb-0">We've seen a huge improvement in communication and attendance tracking since
+                        implementing this system. Highly recommend it!</p>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-item bg-white text-center border p-4">
+                    <img class="bg-white rounded-circle shadow p-1 mx-auto mb-3" src="img/testimonial-4.jpg"
+                        style="width: 80px; height: 80px;">
+                    <h5 class="mb-0">Sofia Patel</h5>
+                    <p>London, UK</p>
+                    <p class="mt-2 mb-0">The interface is intuitive and packed with features that cater to
+                        administrators, teachers, and parents alike. Brilliant tool!</p>
+                </div>
+
+                <!-- Testimonial 4 -->
+                <div class="testimonial-item bg-white text-center border p-4">
+                    <img class="bg-white rounded-circle shadow p-1 mx-auto mb-3" src="img/testimonial-3.jpg"
+                        style="width: 80px; height: 80px;">
+                    <h5 class="mb-0">David Johnson</h5>
+                    <p>Dubai, UAE</p>
+                    <p class="mt-2 mb-0">From admissions to reports — everything is centralized and easy to manage. The
+                        support team is also fantastic!</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonial End -->
+
+    <!-- Package Start -->
+    <div class="container-xxl py-5 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="d-flex justify-content-center mb-5 flex-wrap gap-5">
+
+            <!-- Hobby Plan -->
+            <section class="cards-info rounded-2 overflow-hidden border">
+                <section class="prices text-center p-5">
+                    <h4 class="fw-bold mb-3">Basic</h4>
+                    <h1 class="fw-bold mb-2 text-primary">$29</h1>
+                    <h5 class="mb-5">per month</h5>
+                    <a href="#"
+                        class="text-decoration-none p-2 rounded-2 text-white fw-bold d-block m-auto bg-primary">Get
+                        Started</a>
+                </section>
+                <section class="features p-5 bg-white">
+                    <ul class="list-unstyled">
+                        <li class="d-flex gap-2 mb-3 align-items-center"><i class="fa fa-solid fa-check fs-5"></i> Up to
+                            250 Students</li>
+                        <li class="d-flex gap-2 mb-3 align-items-center"><i class="fa fa-solid fa-check fs-5"></i> 5
+                            Staff Accounts</li>
+                        <li class="d-flex gap-2 mb-3 align-items-center"><i class="fa fa-solid fa-check fs-5"></i>
+                            Attendance Tracking</li>
+                        <li class="d-flex gap-2 mb-3 align-items-center"><i class="fa fa-solid fa-check fs-5"></i> Email
+                            Alerts</li>
+                        <li class="d-flex gap-2 mb-3 align-items-center"><i class="fa fa-solid fa-check fs-5"></i> Basic
+                            Reports</li>
+                        <li class="d-flex gap-2 mb-3 align-items-center"><i class="fa fa-solid fa-check fs-5"></i> API
+                            Access</li>
+                    </ul>
+                </section>
+            </section>
+
+            <!-- Startup Plan -->
+            <section class="cards-info rounded-2 overflow-hidden border">
+                <section class="prices text-center p-5">
+                    <h4 class="fw-bold mb-3">Professional</h4>
+                    <h1 class="fw-bold mb-2 text-primary">$99</h1>
+                    <h5 class="mb-5">per month</h5>
+                    <a href="#"
+                        class="text-decoration-none p-2 rounded-2 text-white fw-bold d-block m-auto bg-primary">Get
+                        Started</a>
+                </section>
+                <section class="features p-5 bg-white">
+                    <ul class="list-unstyled">
+                        <li class="d-flex gap-2 mb-3 align-items-center"><i class="fa fa-solid fa-check fs-5"></i> Up to
+                            1,000 Students</li>
+                        <li class="d-flex gap-2 mb-3 align-items-center"><i class="fa fa-solid fa-check fs-5"></i> 10
+                            Staff Accounts</li>
+                        <li class="d-flex gap-2 mb-3 align-items-center"><i class="fa fa-solid fa-check fs-5"></i>
+                            Real-time Notifications</li>
+                        <li class="d-flex gap-2 mb-3 align-items-center"><i class="fa fa-solid fa-check fs-5"></i>
+                            Custom Branding (CSS)</li>
+                        <li class="d-flex gap-2 mb-3 align-items-center"><i class="fa fa-solid fa-check fs-5"></i>
+                            Student & Staff Analytics</li>
+                        <li class="d-flex gap-2 mb-3 align-items-center"><i class="fa fa-solid fa-check fs-5"></i>
+                            Advanced API Access</li>
+                        <li class="d-flex gap-2 mb-3 align-items-center"><i class="fa fa-solid fa-check fs-5"></i>
+                            Single Sign-On (SSO)</li>
+                    </ul>
+                </section>
+            </section>
+
+            <!-- Enterprise Plan -->
+            <section class="cards-info rounded-2 overflow-hidden border">
+                <section class="prices text-center p-5">
+                    <h4 class="fw-bold mb-3">Enterprise</h4>
+                    <h1 class="fw-bold mb-2 text-primary">$399</h1>
+                    <h5 class="mb-5">per month</h5>
+                    <a href="#"
+                        class="text-decoration-none p-2 rounded-2 text-white fw-bold d-block m-auto bg-primary">Get
+                        Started</a>
+                </section>
+                <section class="features p-5 bg-white">
+                    <ul class="list-unstyled">
+                        <li class="d-flex gap-2 mb-3 align-items-center"><i class="fa fa-solid fa-check fs-5"></i>
+                            5,000+ Students</li>
+                        <li class="d-flex gap-2 mb-3 align-items-center"><i class="fa fa-solid fa-check fs-5"></i> 25+
+                            Staff Accounts</li>
+                        <li class="d-flex gap-2 mb-3 align-items-center"><i class="fa fa-solid fa-check fs-5"></i> All
+                            Notifications (Email/SMS/Webhook)</li>
+                        <li class="d-flex gap-2 mb-3 align-items-center"><i class="fa fa-solid fa-check fs-5"></i> Full
+                            Customization (HTML/CSS/JS)</li>
+                        <li class="d-flex gap-2 mb-3 align-items-center"><i class="fa fa-solid fa-check fs-5"></i>
+                            Dedicated Account Manager</li>
+                        <li class="d-flex gap-2 mb-3 align-items-center"><i class="fa fa-solid fa-check fs-5"></i>
+                            Enterprise API & Integrations</li>
+                        <li class="d-flex gap-2 mb-3 align-items-center"><i class="fa fa-solid fa-check fs-5"></i> SSO +
+                            Role Management</li>
+                        <li class="d-flex gap-2 mb-3 align-items-center"><i class="fa fa-solid fa-check fs-5"></i>
+                            Component-Level Access</li>
+                        <li class="d-flex gap-2 mb-3 align-items-center"><i class="fa fa-solid fa-check fs-5"></i>
+                            Annual Billing / Invoice Support</li>
+                    </ul>
+                </section>
+            </section>
+
+        </div>
+    </div>
+    <!-- Package End -->
+
+
+
+    <!-- Booking Start -->
+    <div class="container-xxl py-5 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="container">
+            <div class="booking p-5">
+                <div class="row g-5 align-items-center">
+
+                    <!-- Contact Text -->
+                    <div class="col-md-6 text-white">
+                        <h6 class="text-white text-uppercase">Contact Us</h6>
+                        <h1 class="text-white mb-4">Schedule Your Free Demo Today!</h1>
+                        <p class="mb-4">
+                            Discover how our platform can simplify school operations, improve communication, and enhance
+                            productivity for all stakeholders.
+                        </p>
+                        <p class="mb-4">
+                            Book a personalized demo session and let our experts walk you through the features tailored
+                            to your institution’s needs—no commitment required!
+                        </p>
+                        <a class="btn btn-outline-light py-3 px-5 mt-2" href="#">Learn More</a>
+                    </div>
+
+                    <!-- Booking Form -->
+                    <div class="col-md-6">
+                        <h1 class="text-white mb-4">Book a Demo</h1>
+                        <form>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control bg-transparent" id="name"
+                                            placeholder="Your Name">
+                                        <label for="name">Your Name</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="email" class="form-control bg-transparent" id="email"
+                                            placeholder="Your Email">
+                                        <label for="email">Your Email</label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <input type="tel" class="form-control bg-transparent" id="phone"
+                                            placeholder="Phone Number">
+                                        <label for="phone">Phone Number</label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <textarea class="form-control bg-transparent" placeholder="Your Message"
+                                            id="message" style="height: 100px"></textarea>
+                                        <label for="message">How can we help you?</label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <button class="btn btn-outline-light w-100 py-3" type="submit">Request a
+                                        Demo</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Start -->
+
+    <!-- Footer Start -->
+    <div class="container-fluid bg-primary text-light footer pt-5 mt-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container py-5">
+            <div class="row g-5">
+                <!-- <div class="col-lg-3 col-md-6">
+                    <div>
+                        <img src="./img/Spectrics_Solutions_logo.png" alt="" class="img-fluid">
+                    </div>
+                </div> -->
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="text-white mb-3">Company</h4>
+                    <a class="btn btn-link" href="">About Us</a>
+                    <a class="btn btn-link" href="">Contact Us</a>
+                    <a class="btn btn-link" href="">Privacy Policy</a>
+                    <a class="btn btn-link" href="">Terms & Condition</a>
+                    <a class="btn btn-link" href="">FAQs & Help</a>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="text-white mb-3">Contact</h4>
+                    <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>913, The Capital 2, Science City,
+                        Ahmedabad, Gujarat 380060</p>
+                    <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+91 9081431434</p>
+                    <p class="mb-2"><i class="fa fa-envelope me-3"></i>info@spectricssolutions.com</p>
+                    <div class="d-flex pt-2">
+                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-x-twitter"></i></a>
+                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-facebook-f"></i></a>
+                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-youtube"></i></a>
+                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="text-white mb-3">Newsletter</h4>
+                    <p>Dolor amet sit justo amet elitr clita ipsum elitr est.</p>
+                    <div class="position-relative mx-auto" style="max-width: 400px;">
+                        <input class="form-control border-primary w-100 py-3 ps-4 pe-5" type="text"
+                            placeholder="Your email">
+                        <button type="button"
+                            class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2">SignUp</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="container">
+            <div class="copyright">
+                <div class="row">
+                    <div class="col-md-12 text-center mb-3 mb-md-0">
+                        &copy; <a class="border-bottom" href="#">Spectrics Solutions</a>, All Right Reserved.
+
+                    </div>
+                    <!-- <div class="col-md-6 text-center text-md-end">
+                        <div class="footer-menu">
+                            <a href="">Home</a>
+                            <a href="">Cookies</a>
+                            <a href="">Help</a>
+                            <a href="">FQAs</a>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+    <!-- Curved Text -->
+    <!-- <div class="whatsapp-text-wrapper">
+  <svg viewBox="0 0 220 100" class="whatsapp-curved-text">
+    <path id="whatsapp-curve" d="M 10,90 A 100,100 0 0,1 210,90" fill="transparent" />
+    <text>
+      <textPath href="#whatsapp-curve" startOffset="50%" text-anchor="middle" class="curved-text">
+        Connect Us Now! Join Us Now
+      </textPath>
+    </text>
+  </svg>
+</div> -->
+
+    <!-- WhatsApp Button (your existing code) -->
+    <a href="" class="btn-whatsapp-pulse">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+
+
+    <!-- Back to Top -->
+    <!-- <a href="#" class="btn btn-lg btn-primary btn-lg-square rounded-circle back-to-top p-4 bg-success border-success"><i class="bi bi-whatsapp"></i></a> -->
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/tempusdominus/js/moment.min.js"></script>
+    <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>

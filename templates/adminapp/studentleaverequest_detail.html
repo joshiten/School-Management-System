@@ -1,0 +1,199 @@
+{% extends 'adminapp/master.html' %} 
+{% load static %} 
+{% block content %}
+
+
+{% if messages %}
+<div id="popup-messages" style="display: none;">
+    {% for message in messages %}
+    <p>{{ message }}</p>
+    {% endfor %}
+</div>
+{% endif %}
+
+        <section class="section">
+          <div class="section-body">
+                <div class="card">
+                    <div class="page-title">
+                        <div class="row m-3">
+                            <div class="col-12 col-sm-10">
+                                <h3><span><a class = "text-decoration-none" href="{% url 'adminapp:studentleaverequest_list' %}"><span class="icon-preview">
+                                    <i class="fas fa-arrow-left"></i>
+                                </span></a></span>Student-Leave Request Detail</h3>
+                                
+                            </div>
+                    
+                            <div class="col-12 col-sm-2 d-flex justify-content-end">
+                                <a href="{% url 'adminapp:studentleaverequest_list' %}" class="btn btn-icon icon-left btn-primary"><i class="fas fa-file"></i>Leaves List</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-sm-6 pr-0">
+                            <div class="card-body border-right">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered">
+                                        <tr >
+                                            <td colspan="1">
+                                                <span>Status</span>
+                                            </td>
+                                          
+                                            <td colspan="6">
+                                                {% if data.status == "pending" %}
+                                                <span class="badge badge-primary float-right">Pending</span><br>
+                                                {% elif data.status == "approved" %}
+                                                <span class="badge badge-success float-right">Approved</span><br>
+                                                {% elif data.status == "rejected" %}
+                                                <span class="badge badge-danger float-right">Rejected</span><br>
+                                                {% endif %}
+                                                <span class=" float-right">{% if data.feedback %}Feedback : {{data.feedback}} {% endif %}</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="1">
+                                                <span>Student</span>
+                                            </td>
+                                            <td colspan="6">
+                                                <span class=" float-right">{{data.student.first_name}} {{data.student.last_name}}</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="1">
+                                                <span>First Guardian Name</span>
+                                            </td>
+                                            <td colspan="6">
+                                                <span class="float-right">{{data.student.firstparent_name}}({{data.student.firstparent_relation}})</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="1">
+                                                <span>First Guardian Contact</span>
+                                            </td>
+                                            <td colspan="6">
+                                                <span class="float-right">{{data.student.firstparent_phone}} : {{data.student.firstparent_email}}</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="1">
+                                                <span>Second Guardian Name</span>
+                                            </td>
+                                            <td colspan="6">
+                                                <span class=" float-right">{{data.student.secondparent_name}}({{data.student.secondparent_relation}})</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="1">
+                                                <span>Second Guardian Contact</span>
+                                            </td>
+                                            <td colspan="6">
+                                                <span class="float-right">{{data.student.secondparent_phone}} : {{data.student.secondparent_email}}</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="1">
+                                                <span>Leave Between</span>
+                                            </td>
+                                            <td colspan="6">
+                                                <span class=" float-right">{{data.from_date|date:'Y-m-d'}} : {{data.to_date|date:'Y-m-d'}} = {{data.get_days}} Days</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="1">
+                                                <span>Remarks</span>
+                                            </td>
+                                            {% if data.reason %}
+                                            <td colspan="6">
+                                                <span class=" float-right">{{data.reason}}</span>
+                                            </td>
+                                            {% endif %}
+                                        </tr>
+                                    </table>
+                                        
+                                    
+                                </div>
+
+                        </div>
+                        
+                    </div>
+                    <div class="col-12 col-sm-6 p-0">
+                            <div class="card-body card-form">
+                            <form method="post">
+                                {% csrf_token %}
+                                <h4 class="card-title my-4">Follow Up</h4>
+                                <hr>
+                                <div class="card-body">
+                                    
+                                    <div class="row">
+                                        <div class="form-group col-lg-6">
+                                            <label for="Status">Status</label>
+                                            <select class="form-control" name="status" required>
+                                                <option value="">Select Option</option>
+                                                <option value="pending">Pending</option>
+                                                <option value="approved">Approved</option>
+                                                <option value="rejected">Rejected</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-lg-6">
+                                            <label for="remarks">Remarks</label>
+                                            <input type="text" class="form-control" name="feedback" id="remarks" placeholder="Remarks" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="card-footer d-flex justify-content-end ">
+                                    <button type="submit" class="btn btn-primary btn-md ">Submit</button>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+          </div>
+        </section>
+
+
+        
+  {% comment %} ------------------------------DELETE MODAL ----------------------------------------------  {% endcomment %}
+
+  <div class="modal fade" id="deleteConfirmationModal" tabindex="-1" role="dialog"
+  aria-labelledby="deleteConfirmationModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title" id="deleteConfirmationModalLabel">Confirm Delete</h5>
+              <button type="button" class="close" onclick="showCancelConfirmationModal()" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+              </button>
+          </div>
+          <div class="modal-body">
+              Are you sure you want to delete this Admission Enquiry ?
+          </div>
+          <div class="modal-footer">
+            <form id="deleteForm" method="post">
+              {% csrf_token %}
+              <button type="button" class="btn btn-secondary" onclick="showCancelConfirmationModal()">Cancel</button>
+              <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
+          </div>
+      </div>
+  </div>
+  </div>
+
+<script>
+    function showDeletemodal(itemId) {
+        console.log('Delete button clicked');
+        console.log(itemId);
+        var deleteUrl = "/adminapp/followup_delete/" + itemId + "/";
+        $('#deleteForm').attr('action', deleteUrl);
+        $('#deleteConfirmationModal').modal('show');
+        }
+        function showCancelConfirmationModal() {
+        $('#deleteConfirmationModal').modal('hide');
+    }
+</script>
+
+
+{% endblock %}

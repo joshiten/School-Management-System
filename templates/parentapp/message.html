@@ -1,0 +1,123 @@
+{% extends 'parentapp/master.html' %}
+{% load static %} 
+{% block content %} 
+
+    <!-- Section 1 Start -->
+    <div class="container-fluid page-header py-5 wow fadeIn position-relative" data-wow-delay="0.1s">
+        <div class="img-bg position-absolute "></div>
+        <div class="container text-center py-5">
+            <h1 class="display-2 text-white mb-4">Messages</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <!-- <li class="breadcrumb-item"><a href="./index.html" class="text-decoration-none text-primary1">Home</a></li> -->
+                    <!-- <li class="breadcrumb-item"><a href="#" class="text-decoration-none text-primary1">Pages</a></li> -->
+                    <!-- <li class="breadcrumb-item text-white" aria-current="page">Events</li> -->
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <!-- Section 1 End -->
+
+    <!-- Section 2 Start -->
+     <div class="container-fluid py-5 about bg-light">
+        <div class="container">
+            <div class="d-flex justify-content-center">
+                <h4 class=" text-primary1 mb-4 me-3 border-bottom1 border-2 d-inline-block p-2 title-border-radius ">Messages</h4>
+            </div>
+                
+            <div class="container my-4">
+                <div class="row g-5  align-items-center msg-profile-img">
+                    <div class="col-12 wow fadeIn right-sidebar" data-wow-delay="0.1s">
+                        <div class="right-sidebar-item" style="min-height: 500px;">
+                            {% for ab in messages_data %}
+                                {% if ab.to_user == request.user %}
+                                <div class="row d-flex recieved-msg">
+                                    <div class="col-1 ms-3 me-0 pe-0">
+                                        <div class="btn btn-primary1 btn-sm-square rounded-circle text-white p-3 m-3 flex-column">
+                                            <span class="fw-bold">{{ab.from_user.username|slice:"1"}}</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-8 ms-0 ps-0">
+                                        <div class="btn btn-primary1 btn-border-radius text-white p-2 m-3 mb-0">
+                                            <span>{{ab.message}}</span>
+                                            <div  class="me-0 mb-0">
+                                                <p  class="mb-0 text-light" style="text-align: start;"><small>{{ab.created_at|date:'d-M'}} {{ab.created_at|time}}</small></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% else %}
+                                <div class="row d-flex send-msg" style="flex-direction: row-reverse;">
+                                    <div class="col-1 me-3 ms-0 ps-0">
+                                        <div class="btn btn-primary1 btn-sm-square rounded-circle text-white p-3 m-3 flex-column">
+                                            <span class="fw-bold">{{ab.from_user.username|slice:"1"}}</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-8 me-0 pe-0" style="text-align: end;">
+                                        <div class="btn btn-primary1 btn-border-radius text-white p-2 m-3 mb-0">
+                                            <span>{{ab.message}}</span>
+                                            <div  class="me-3 mb-0">
+                                                <p  class="mb-0 text-light" style="text-align: end;"><small>{{ab.created_at|date:'d-M'}} {{ab.created_at|time}}</small></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-icon f-right">
+            <button class="btn btn-primary1 btn-sm-square rounded-circle text-white p-4 m-5 position-fixed"  style="bottom: 20px; right: 20px; z-index: 1000;" onclick="openModal()"><i class="fa fa-plus" style="font-size: 25px;"></i></button>
+        </div>
+                
+    </div>
+    <!-- Section 2 End -->
+
+   
+
+
+    <div class="modal" id="myModal">
+        <div class="modal-content">
+          <div class="modal-header"><span>Send Message</span> <i class="fa fa-close f-right" onclick="closeModal()"></i></div>
+          <div class="modal-body"><div class="wow fadeIn" data-wow-delay="0.3s">
+            <form method="post" action="">
+                {% csrf_token %}
+                {% comment %} <label class="text-dark1">To:</label> {% endcomment %}
+                {% comment %} <input type="date" class="w-100 form-control py-3 mb-3 border-primary" placeholder="Enter Your Child Date of Birth" required> {% endcomment %}
+                <input type="hidden" name="from_user" value="{{request.user}}">
+                <input type="hidden" name="to_user" value="{{admin_user}}">
+                <textarea name="message" class="w-100 form-control mb-3 border-primary" rows="8" cols="10" placeholder="Message"></textarea>
+                <button class="w-100 btn btn-primary form-control py-3 border-primary text-white bg-primary1" type="submit">Submit</button>
+            </form>
+        </div></div>
+          {% comment %} <button class="close-btn" >Close</button> {% endcomment %}
+        </div>
+      </div>
+
+
+<script>
+    const modal = document.getElementById("myModal");
+
+    function openModal() {
+      modal.style.display = "flex";
+    }
+
+    function closeModal() {
+      modal.style.display = "none";
+    }
+
+    // Close modal when clicking outside of it
+    window.onclick = function(event) {
+      if (event.target === modal) {
+        closeModal();
+      }
+    };
+
+
+    </script>
+
+
+{% endblock %}

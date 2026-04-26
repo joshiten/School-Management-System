@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receipt</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .receipt {
+            width: 1000px;
+            margin: 20px 20px;
+            padding: 20px;
+            border: 2px solid black;
+        }
+        .header {
+            text-align: right;
+            font-weight: bold;
+            font-size: 90px;
+            color: #9bb931;
+            /* font-size: 55px;   */
+            
+        }
+        .sub-header {
+            font-size: 20px;
+            text-transform: uppercase;
+            letter-spacing: 7px;
+            color: black;
+            text-decoration: none;
+            margin: 0px;
+            text-align: right;
+            position: absolute;
+            right: 30px;
+            top: 153px;
+        }
+        .details, .fees {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .details td {
+            padding: 5px;
+        }
+        .fees td {
+            border: 1px solid black;
+            padding: 5px;
+        }
+        .total {
+            text-align: right;
+            font-weight: bold;
+        }
+        .footer {
+            margin-top: 10px;
+            font-size: 14px;
+            padding-left: 20px;
+            padding-right: 20px;
+
+        }
+        .logo{
+            height: 200px;
+            width: 200px;
+        }
+        .head{
+            display: flex;
+            align-items : center;
+        }
+        .head-content{
+            width: 100%;
+            margin-top: 15px;
+            /* text-align: center; */
+        }
+        .address {
+            font-size: 18px;
+            text-transform: none;
+            margin-top: 10px;
+            text-align: right;
+        }
+        .receipt-title{
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #555;
+            margin-top: 15px;
+        }
+        .footer div p{
+            margin: 5px;
+        }
+        b{
+            font-size: 18px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="receipt">
+        <div class="head">
+            <img class="logo" src="{% static 'parentapp/images/lilylogo.svg' %}" alt="">
+            <div class="head-content">
+                <div class="header">Lily<span style="color: #f38a53;"> Lotus</span></div>
+                <div class="sub-header">Preschool</div>
+                <div class="address">
+                    <p style="margin-top: 0px; padding: 0px">Vitthal Park Society, Malgodown Rd, <br> Shraddhadip Society, Mehsana <br> Call : 9737370996 </p>
+                </div>
+            </div>
+        </div>
+        <div  class="receipt-title">RECEIPT</div>
+        <table class="details">
+            <tr>
+                <td colspan="2">Received From: {{received_from}}</td>
+                <td style="text-align:right;">Date: {{date}}</td>
+            </tr>
+            <tr>
+                <td colspan="2">G.R No: {{gr_number}}</td>
+                <td style="text-align:right;">Class: {{class_name}}</td>
+            </tr>
+            <tr>
+                <td>Cash/Cheque No: {{cheque_number}}</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td colspan="2">Bank: {{bank}}</td>
+            </tr>
+        </table>
+        <table class="fees">
+            <tr>
+                <td>1. Admission Fee</td>
+                <td>{{ admission_fee }}</td>
+            </tr>
+            <tr>
+                <td>2. Caution Money (Refundable)</td>
+                <td>{{ caution_fee }}</td>
+            </tr>
+            <tr>
+                <td>3. Stationery Fee</td>
+                <td>{{ stationary_fee }}</td>
+            </tr>
+            <tr>
+                <td>4. Tuition Fee + Activity Fee</td>
+                <td>{{ tution_fee }}</td>
+            </tr>
+            <tr>
+                <td>5. Camp / Outing Fee</td>
+                <td>{{ camp_fee }}</td>
+            </tr>
+            <tr>
+                <td>6. Sports Fee</td>
+                <td>{{ sports_fee }}</td>
+            </tr>
+            <tr>
+                <td>7. Function Charges</td>
+                <td>{{ function_fee }}</td>
+            </tr>
+            <tr>
+                <td>8. Transport Fee</td>
+                <td>{{ transport_fee }}</td>
+            </tr>
+            <tr>
+                <td>9. Lunch Fee</td>
+                <td>{{ lunch_fee }}</td>
+            </tr>
+            <tr>
+                <td>10. Other</td>
+                <td>{{ other_fee }}</td>
+            </tr>
+            <tr>
+                <td class="total">Total</td>
+                <td>{{total}}</td>
+            </tr>
+            <tr>
+                <td colspan="2">Re. In Words: {{total_in_words}}</td>
+            </tr>
+        </table>
+        <div class="footer">
+            <div style="text-align: center;">
+                <p> <b style="font-size: large;">Lily Lotus <span style="font-size: x-small;">Preschool</span></b></p>
+                <p style=" margin-top: 70px;"> Sign & Stamp</p>
+            </div>
+            <div>
+                <p>* I Understand And Accept The Fees Structure.</p>
+                <p>* Fee Paid Is Not Refundable.</p>
+                <p>* Keep In Store.</p>
+            </div>
+            <div style="text-align: center;">
+                <p> <b style="font-size: large;">Parents   </b></p>
+                <p style=" margin-top: 70px;"> Signature</p>
+            </div>
+        </div>
+</body>
+</html>

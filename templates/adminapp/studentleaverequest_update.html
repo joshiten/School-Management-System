@@ -1,0 +1,57 @@
+{% extends "adminapp/master.html" %}
+{% load static %} 
+{% block content %} 
+
+  <section class="section">
+    <div class="section-body">
+      <div class="row">
+        <div class="col-12 col-md-12 col-lg-12">
+          <div class="card">
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %} 
+            <div class="card-header pt-3">
+              <h3><span><a class ="text-decoration-none" href="{% url 'adminapp:studentleaverequest_list' %}"><span class="icon-preview">
+                <i class="fas fa-arrow-left"></i>
+            </span></a></span>Student-Leave Request Update</h3>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label>Student</label>
+                <select class="form-control" name="student">
+                    <option value="">Select One</option>
+                    {% for ab in student %}
+                    <option {% if form.student.value == ab.id %} selected {% endif %} value="{{ab.id}}">{{ab.first_name}} {{ab.last_name}}</option>
+                    {% endfor %}
+                  </select>
+              </div>
+
+              
+              <div class="form-group">
+                <label>From Date</label>
+                <input type="date" name="from_date" value="{{form.from_date.value|date:'Y-m-d'}}" class="form-control">
+              </div>
+
+              <div class="form-group">
+                <label>To Date</label>
+                <input type="date" name="to_date" value="{{form.to_date.value|date:'Y-m-d'}}" class="form-control">
+              </div>
+              
+              <div class="form-group">
+                <label>Reason</label>
+                <textarea class="form-control" placeholder="Enter Reason" name="reason">{{form.reason.value}}</textarea>
+              </div>
+              
+            </div>
+            <div class="card-footer text-right">
+              <button class="btn btn-primary mr-1" type="submit">Submit</button>
+              <a href="{% url 'adminapp:studentleaverequest_list' %}" class="btn btn-danger">Close</a>
+            </div>
+          </form>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+{% endblock %} 

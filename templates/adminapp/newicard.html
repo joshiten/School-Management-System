@@ -1,0 +1,174 @@
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+    {% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: rgb(235, 234, 234);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .icard {
+            height: 300px;
+            width: 500px;
+            background-color: white;
+            border: none;
+            border-radius: 6px;
+        }
+        .card-header {
+            background-color: #ddd;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 80px;
+        }
+        .card-header .logo {
+            padding: 25px;
+        }
+        .card-header .logo img {
+            height: 70px;
+            width: 70px;
+        }
+        .card-header .card-title {
+            text-align: center;
+            width: 100%;
+        }
+        .text-primary {
+            margin: 0;
+            font-size: 20px;
+            color: #993399;
+        }
+        .text-secondary {
+            color: #f1b900;
+        }
+        .card-title p {
+            margin: 5px 0 0;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+        .text-dark {
+            color: rgb(57, 61, 114) !important;
+        }
+        .icard-body {
+            display: flex;
+            justify-content: space-between;
+            height: 170px;
+        }
+        .icard-body .profile-img {
+            width: 25%;
+            padding: 10px;
+        }
+        .icard-body .profile-img img {
+            height: 100px;
+            width: 100px;
+            border-radius: 50%;
+        }
+        .info {
+            width: 75%;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .info p {
+            font-size: 12px;
+            margin: 5px;
+        }
+        .card-footer {
+            background-color: #ddd;
+            height: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <div class="icard">
+            <div class="card-header">
+                <div class="logo">
+                    <img src="{% static 'adminapp/assets/img/lilylogo.svg' %}" alt="">
+                </div>
+                <div class="card-title">
+                    <h1 class="text-primary">Lily<span class="text-secondary">Lotus</span><span class="text-dark" style="font-size: x-small;">  Preschool</span></h1>
+                    <p class="text-dark">Little Steps, Big Dreams</p> 
+                </div>
+            </div>
+            <div class="icard-body">
+                <div class="profile-img info">
+                    {% if student.image %} 
+                    <img src="{{ student.image.url }}" alt="Profile Picture">
+                    {% else %}
+                    <img src="{% static 'adminapp/assets/img/user.png' %}" alt="Profile Picture">
+                    {% endif %}
+                    <p><strong>Blood Group:</strong> {{student.bloodgroup.name}}</p>
+                </div>
+                <div class="info">
+                    <p><strong>Name:</strong> {{student.first_name}} {{student.last_name}}</p>
+                    <p><strong>Std:</strong> {{student.standard.name}}</p>
+                    <p><strong>Registration ID:</strong> {{student.admission_id}}</p>
+                    <p><strong>Phone:</strong> {{student.firstparent_phone}}</p>
+                    <p><strong>Address:</strong> {{student.address}}</p>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="info">
+                    <p><strong>Principal:</strong> Hiten Joshi</p>
+                </div>
+            </div>
+        </div>
+        <hr>
+    </div>
+</body>
+</html> {% endcomment %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ID Card</title>
+</head>
+<body style="background-color: rgb(235, 234, 234); display: flex; justify-content: center; align-items: center;">
+    <div>
+        <div class="icard" style="height: 300px; width: 500px; background-color: white; border: none; border-radius: 6px;">
+            <div class="card-header" style="background-color: #ddd; display: flex; justify-content: space-around; align-items: center; height: 80px;">
+                <div class="logo" style="padding: 25px;">
+                    <img src="{% static 'adminapp/assets/img/lilylogo.svg' %}" alt="" style="height: 70px; width: 70px;">
+                </div>
+                <div class="card-title" style="text-align: center; width: 100%;">
+                    <h1 class="text-primary" style="margin: 0; font-size: 20px; color: #993399;">Lily<span class="text-secondary" style="color: #f1b900;">Lotus</span><span class="text-dark" style="font-size: x-small; color: rgb(57, 61, 114) !important;">  Preschool</span></h1>
+                    <p class="text-dark" style="margin: 5px 0 0; font-size: 10px; letter-spacing: 2px; color: rgb(57, 61, 114) !important;">Little Steps, Big Dreams</p> 
+                </div>
+            </div>
+            <div class="icard-body" style="display: flex; justify-content: space-between; height: 170px;">
+                <div class="profile-img info" style="width: 25%; padding: 10px;">
+                    {% if student.image %} 
+                    <img src="{{ student.image.url }}" alt="Profile Picture" style="height: 100px; width: 100px; border-radius: 50%;">
+                    {% else %}
+                    <img src="{% static 'adminapp/assets/img/user.png' %}" alt="Profile Picture" style="height: 100px; width: 100px; border-radius: 50%;">
+                    {% endif %}
+                    <p style="font-size: 12px; margin: 5px;"><strong>Blood Group:</strong> {{student.bloodgroup.name}}</p>
+                </div>
+                <div class="info" style="width: 75%; padding: 10px; display: flex; flex-direction: column; justify-content: center;">
+                    <p style="font-size: 12px; margin: 5px;"><strong>Name:</strong> {{student.first_name}} {{student.last_name}}</p>
+                    <p style="font-size: 12px; margin: 5px;"><strong>Std:</strong> {{student.standard.name}}</p>
+                    <p style="font-size: 12px; margin: 5px;"><strong>Registration ID:</strong> {{student.admission_id}}</p>
+                    <p style="font-size: 12px; margin: 5px;"><strong>Phone:</strong> {{student.firstparent_phone}}</p>
+                    <p style="font-size: 12px; margin: 5px;"><strong>Address:</strong> {{student.address}}</p>
+                </div>
+            </div>
+            <div class="card-footer" style="background-color: #ddd; height: 50px;">
+                <div class="info">
+                    <p style="font-size: 12px; margin: 5px;"><strong>Principal:</strong> Hiten Joshi</p>
+                </div>
+            </div>
+        </div>
+        <hr>
+    </div>
+</body>
+</html>

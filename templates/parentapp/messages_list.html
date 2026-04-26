@@ -1,0 +1,180 @@
+{% extends 'parentapp/master.html' %}
+{% load static %} 
+{% block content %} 
+
+
+    <!-- Section 1 Start -->
+    <div class="container-fluid page-header py-5 wow fadeIn position-relative" data-wow-delay="0.1s">
+        <div class="img-bg position-absolute "></div>
+        <div class="container text-center py-5">
+            <h1 class="display-2 text-white mb-4">Messages</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center mb-0">
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <!-- Section 1 End -->
+
+    <!-- Section 2 Start -->
+    
+     <div class="container-fluid py-5 about bg-light">
+        <div class="container">
+            <div class="d-flex justify-content-center">
+                {% comment %} <h4 class=" text-primary1 mb-4 me-3 border-bottom1 border-2 d-inline-block p-2 title-border-radius ">
+                    Mark all as Read</h4>
+                <h4 class=" text-primary1 mb-4 me-3 border-bottom1 border-2 d-inline-block p-2 title-border-radius ">
+                    Starred Messages</h4>
+                <h4 class=" text-primary1 mb-4 me-3 border-bottom1 border-2 d-inline-block p-2 title-border-radius ">
+                    Unread Messages</h4>
+                <h4 class=" text-primary1 mb-4 me-3 border-bottom1 border-2 d-inline-block p-2 title-border-radius ">
+                    Archived Messages</h4> {% endcomment %}
+            </div>
+            <div class="container my-4">
+                <div class="row g-5  align-items-center msg-profile-img">
+                    <div class="col-lg-2 wow fadeIn text-center" data-wow-delay="0.1s">
+                        <img src="{% static 'parentapp/images/photo-galary-3.jpg' %}" alt="Image 3">
+                    </div>
+                    <div class="col-lg-8 wow fadeIn" data-wow-delay="0.3s">
+                        <!-- <h4 class=" text-primary1 mb-4 border-bottom1 border-2 d-inline-block p-2 title-border-radius ">Our
+                            Vision</h4> -->
+                        <div><h4 class="text-dark1 mb-1">We Discover Ingenious </h4></div>
+                        <p class="text-dark mb-4">At Lily Lotus Preschool, our vision is to be a beacon of excellence in
+                            early childhood education, inspiring young minds to embrace creativity, curiosity, and a
+                            lifelong love for learning.
+                        </p>
+                    </div>
+                    <div class="col-lg-2 wow fadeIn" data-wow-delay="0.3s">
+                        <div class="d-flex flex-column">
+                        <span class="text-dark1">Dec 23 </span>
+                        </div>
+                        <div><i class="fa fa-expand f-right"></i></div>
+                    </div>
+                </div>
+                <div class="row g-5  align-items-center msg-profile-img">
+                    <div class="col-lg-2 wow fadeIn text-center" data-wow-delay="0.1s">
+                        <img src="{% static 'parentapp/images/photo-galary-1.jpg' %}" alt="Image 1">
+                    </div>
+                    <div class="col-lg-8 wow fadeIn" data-wow-delay="0.3s">
+                        <div><h4 class="text-dark1 mb-1">We Discover Ingenious </h4></div>
+                        <p class="text-dark mb-4">At Lily Lotus Preschool, our vision is to be a beacon of excellence in
+                            early childhood education, inspiring young minds to embrace creativity, curiosity, and a
+                            lifelong love for learning.
+                        </p>
+                    </div>
+                    <div class="col-lg-2 wow fadeIn" data-wow-delay="0.3s">
+                        <div class="d-flex flex-column">
+                        <span class="text-dark1">Dec 23 </span>
+                        </div>
+                        <div><i class="fa fa-expand f-right"></i></div>
+                    </div>
+                </div>
+                <div class="row g-5  align-items-center msg-profile-img">
+                    <div class="col-lg-2 wow fadeIn text-center" data-wow-delay="0.1s">
+                        <img src="{% static 'parentapp/images/photo-galary-2.jpg' %}" alt="Image 2">
+                    </div>
+                    <div class="col-lg-8 wow fadeIn" data-wow-delay="0.3s">
+                      
+                        <div><h4 class="text-dark1 mb-1">We Discover Ingenious </h4></div>
+                        <p class="text-dark mb-4">At Lily Lotus Preschool, our vision is to be a beacon of excellence in
+                            early childhood education, inspiring young minds to embrace creativity, curiosity, and a
+                            lifelong love for learning.
+                        </p>
+                    </div>
+                    <div class="col-lg-2 wow fadeIn" data-wow-delay="0.3s">
+                        
+                        <div class="d-flex flex-column">
+                        <span class="text-dark1">Dec 23 </span>
+                        </div>
+                        <div><i class="fa fa-expand f-right" onclick="openModal1()"></i></div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        <!-- <button class="btn btn-primary1 px-5 py-3 btn-border-radius text-white f-right" onclick="openModal()">Send message</button> -->
+        <div class="footer-icon f-right">
+            <button class="btn btn-primary1 btn-sm-square rounded-circle text-white p-4 m-5 position-fixed"  style="bottom: 20px; right: 20px; z-index: 1000;" onclick="openModal()"><i class="fa fa-plus" style="font-size: 25px;"></i></button>
+        </div>
+                <div class="modal" id="myModal">
+                    <div class="modal-content">
+                      <div class="modal-header"><span>Send Message</span> <i class="fa fa-close f-right" onclick="closeModal()"></i></div>
+                      <div class="modal-body"><div class="wow fadeIn" data-wow-delay="0.3s">
+                        <form action="">
+                            
+                            <label class="text-dark1">To:</label>
+                            <input type="date" class="w-100 form-control py-3 mb-3 border-primary" placeholder="Enter Your Child Date of Birth" required>
+                            
+                            <textarea class="w-100 form-control mb-3 border-primary" rows="8" cols="10" placeholder="Message"></textarea>
+
+                            <button class="w-100 btn btn-primary form-control py-3 border-primary text-white bg-primary1" type="submit">Submit</button>
+                        </form>
+                    </div></div>
+                      <!-- <button class="close-btn" >Close</button> -->
+                    </div>
+                  </div>
+    </div>
+
+    <!-- Section 2 End -->
+    <div class="modal" id="myModal1">
+        <div class="modal-content">
+          <div class="modal-header"><span class="text-dark1">We Discover Ingenious </span> <i class="fa fa-close f-right" onclick="closeModal1()"></i></div>
+          <div class="modal-body"><div class="wow fadeIn" data-wow-delay="0.3s">
+            <p class="text-dark mb-4">At Lily Lotus Preschool, our vision is to be a beacon of excellence in
+                early childhood education, inspiring young minds to embrace creativity, curiosity, and a
+                lifelong love for learning.
+            </p>
+            <p class="text-dark mb-4">At Lily Lotus Preschool, our vision is to be a beacon of excellence in
+                early childhood education, inspiring young minds to embrace creativity, curiosity, and a
+                lifelong love for learning.
+            </p>
+          </div>
+          <div class="modal-footer justify-content-between">
+             <h6>From: Khushi</h6>
+             <p>24 December 2024</p>
+          </div>
+
+    </div>
+        </div>
+      </div>
+
+
+<script>
+    const modal = document.getElementById("myModal");
+
+    function openModal() {
+      modal.style.display = "flex";
+    }
+
+    function closeModal() {
+      modal.style.display = "none";
+    }
+
+    // Close modal when clicking outside of it
+    window.onclick = function(event) {
+      if (event.target === modal) {
+        closeModal();
+      }
+    };
+
+
+    const modal1 = document.getElementById("myModal1");
+
+    function openModal1() {
+      modal1.style.display = "flex";
+    }
+
+    function closeModal1() {
+      modal1.style.display = "none";
+    }
+
+    // Close modal when clicking outside of it
+    window.onclick = function(event) {
+      if (event.target === modal1) {
+        closeModal1();
+      }
+    };
+</script>
+
+  
+{% endblock %}

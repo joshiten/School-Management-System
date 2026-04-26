@@ -1,0 +1,319 @@
+{% extends "adminapp/master.html" %}
+{% load static %} 
+{% block content %} 
+
+  <section class="section">
+    <div class="section-body">
+      <div class="row">
+        <div class="col-12 col-md-12 col-lg-12">
+          <div class="card">
+          <form method="post" enctype="multipart/form-data" id="emailForm">
+            {% csrf_token %} 
+            <div class="card-header pt-3">
+                <h3><span><a class = "text-decoration-none" href="{% url 'adminapp:student_list' %}"><span class="icon-preview">
+                  <i class="fas fa-arrow-left"></i>
+              </span></a></span>Student Update</h3>
+            </div>
+            <div class="card-body row">
+                <div class="form-group col-4">
+                    <label>Admission Number</label>
+                    {% if admission__data_id %}
+                    <input type="text" value="{{admission__data_id}}" class="form-control" disabled>
+                    <input type="hidden" name="admission_id" value="{{admission__data_id}}">
+                    {% elif form.admission_id.value %}
+                    <input type="text" value="{{form.admission_id.value}}" class="form-control" disabled>
+                    <input type="hidden" name="admission_id" value="{{form.admission_id.value}}">
+                    {% endif %} 
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Admission Date</label>
+                    <input type="date" name="admission_date" value="{{form.admission_date.value|date:'Y-m-d'}}" placeholder="Enter Admission Date"   class="form-control">
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Registration Date</label>
+                    <input type="date" name="register_date" value="{{form.register_date.value|date:'Y-m-d'}}" placeholder="Enter Registration Date"   class="form-control">
+                </div>
+
+                <div class="form-group col-4 d-flex align-items-center">
+                    <div class="form-check d-flex justify-content-center align-items-center">
+                        <input class="form-check-input" name="is_new_student" {% if form.is_new_student.value %} checked {% endif %} type="checkbox" id="defaultCheck1">
+                        <label class="form-check-label" for="defaultCheck1"
+                         style="font-weight: 600; color: #34395e; font-size:12px; letter-spacing: 0.5px;">
+                          Is New Student ?
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>GR Number</label>
+                    <input type="text" name="gr_number" value="{{form.gr_number.value}}" class="form-control" placeholder="Enter GR Number"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>First Name</label>
+                    <input type="text" name="first_name" value="{{form.first_name.value}}" class="form-control" placeholder="Enter First Name"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Last Name</label>
+                    <input type="text" name="last_name" value="{{form.last_name.value}}" class="form-control"placeholder="Enter Last Name"  >
+                </div>
+                
+                <div class="form-group col-4">
+                    <label>Standard</label>
+                    <select class="form-control"  name="standard">
+                        <option value="">Select One</option>
+                        {% for ab in standard %} 
+                        <option {% if form.standard.value == ab.id %} selected {% endif %} value="{{ab.id}}"  >{{ab.name}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Profile Image</label>
+                    <span>Current File: {% if form.image.value %} {{form.image.value}} {% else %} No File added {% endif %}</span>
+                    <input type="file" name="image" value="{{form.image.value}}"  class="form-control"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Gender</label>
+                    <select class="form-control"  name="gender">
+                        <option value="">Select One</option>
+                        <option {% if form.gender.value == "Male" %} selected {% endif %} value="Male">Male</option>
+                        <option {% if form.gender.value == "Female" %} selected {% endif %} value="Female">Female</option>
+                    </select>
+                </div>
+                
+                <div class="form-group col-4">
+                    <label>Date of Birth</label>
+                    <input type="date" name="birth_date" value="{{form.birth_date.value|date:'Y-m-d'}}"   class="form-control">
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Aadhar Number</label>
+                    <input type="number" name="aadhar_number" value="{{form.aadhar_number.value}}"   class="form-control">
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Aadhar Image</label>
+                    <span>Current File: {% if form.aadhar_image.value %} {{form.aadhar_image.value}} {% else %} No File added {% endif %}</span>
+                    <input type="file" name="aadhar_image" value="{{form.aadhar_image.value}}"   class="form-control">
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Birth Certificate</label>
+                    <span>Current File: {% if form.birth_certificate.value %} {{form.birth_certificate.value}} {% else %} No File added {% endif %}</span>
+                    <input type="file" name="birth_certificate" value="{{form.birth_certificate.value}}"   class="form-control">
+                </div>
+
+                <div class="form-group col-4">
+                    <label>First Guardian Name</label>
+                    <input type="name" name="firstparent_name" value="{{form.firstparent_name.value|default:''}}" placeholder="Enter First Guardian Name" class="form-control">
+                </div>
+
+                <div class="form-group col-4">
+                    <label>First Guardian Relation</label>
+                    <select class="form-control"  name="firstparent_relation"  >
+                        <option value="">Select One</option>
+                        <option {% if form.firstparent_relation.value == "father" %} selected {% endif %} value="father">Father</option>
+                        <option {% if form.firstparent_relation.value == "mother" %} selected {% endif %} value="mother">Mother</option>
+                        <option {% if form.firstparent_relation.value == "spouse" %} selected {% endif %} value="spouse">Spouse</option>
+                        <option {% if form.firstparent_relation.value == "other" %} selected {% endif %} value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>First Guardian Occupation</label>
+                    <input type="text" name="firstparent_occupation" value="{{form.firstparent_occupation.value}}"  class="form-control" placeholder="Enter First Guardian Occupation"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>First Guardian Email</label>
+                    <input type="email" name="firstparent_email" value="{{form.firstparent_email.value|default:''}}"  class="form-control" placeholder="Enter First Guardian Email"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>First Guardian Phone</label>
+                    <input type="number" name="firstparent_phone" value="{{form.firstparent_phone.value}}"  class="form-control" placeholder="Enter First Guardian Phone"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Second Guardian Name</label>
+                    <input type="name" name="secondparent_name"  value="{{form.secondparent_name.value}}" class="form-control" placeholder="Enter Second Guardian Name"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Second Guardian Relation</label>
+                    <select class="form-control"  name="secondparent_relation"  >
+                        <option value="">Select One</option>
+                        <option {% if form.secondparent_relation.value == "father" %} selected {% endif %} value="father">Father</option>
+                        <option {% if form.secondparent_relation.value == "mother" %} selected {% endif %} value="mother">Mother</option>
+                        <option {% if form.secondparent_relation.value == "spouse" %} selected {% endif %} value="spouse">Spouse</option>
+                        <option {% if form.secondparent_relation.value == "other" %} selected {% endif %} value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Second Guardian Occupation</label>
+                    <input type="text" name="secondparent_occupation"  value="{{form.secondparent_occupation.value}}" class="form-control"   placeholder="Enter Second Guardian Occupation">
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Second Guardian Email</label>
+                    <input type="email" name="secondparent_email" value="{{form.secondparent_email.value|default:''}}"  class="form-control"   placeholder="Enter Second Guardian Email">
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Second Guardian Phone</label>
+                    <input type="number" name="secondparent_phone" value="{{form.secondparent_phone.value}}"  class="form-control"   placeholder="Enter Second Guardian Phone">
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Emergency Contact</label>
+                    <input type="number" name="emergency_contact" value="{{form.emergency_contact.value}}"  class="form-control"   placeholder="Enter Emergency Contact">
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Roll Number</label>
+                    <input type="number" name="roll_number"  value="{{form.roll_number.value}}" class="form-control"   placeholder="Enter Roll Number">
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Mother Tongue</label>
+                    <input type="text" name="mother_tongue" value="{{form.mother_tongue.value}}" placeholder="Enter Mother Tongue"   class="form-control">
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Nationality</label>
+                    <select class="form-control"  name="nationality"  >
+                        <option value="">Select One</option>
+                        {% for ab in nationality %}
+                        <option {% if form.nationality.value == ab.id %} selected {% endif %} value="{{ab.id}}">{{ab.name}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Caste</label>
+                    <select class="form-control"  name="caste"  >
+                        <option value="">Select One</option>
+                        {% for ab in caste %}
+                        <option {% if form.caste.value == ab.id %} selected {% endif %} value="{{ab.id}}">{{ab.name}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Religion</label>
+                    <select class="form-control"  name="religion"  >
+                        <option value="">Select One</option>
+                        {% for ab in religion %}
+                        <option {% if form.religion.value == ab.id %} selected {% endif %} value="{{ab.id}}">{{ab.name}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Blood Group</label>
+                    <select class="form-control"  name="bloodgroup"  >
+                        <option value="">Select One</option>
+                        {% for ab in bloodgroup %}
+                        <option {% if form.bloodgroup.value == ab.id %} selected {% endif %} value="{{ab.id}}">{{ab.name}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Description</label>
+                    <textarea class="form-control" name="remarks"  >{{form.remarks.value}}</textarea>
+                </div>
+            </div>
+              
+            <div class="card-body">
+                {% for ab in inline %}
+                <div class="form-row" id="detailRow_1">
+                    <div class="form-group col-lg-2">
+                        <label for="name2">Health Issue</label>
+                        <a href="#" style="color: white;" class="btn btn-icon btn-danger btn-sm px-2 py-1 remove-detail" data-placement="top" data-detail-id="1" ><i class="fas fa-times"  ></i></a>
+                        <input type="text" class="form-control" id="name_1" name="health_issue" value="{{ab.health_issue}}" placeholder="Health Issue">
+                    </div>
+                </div>
+                {% endfor %}
+                <div id="detailContainer"></div>
+                <div class="form-row">
+    
+                    <div class="col-lg-3">
+                        <button type="button" class="btn btn-primary" id="addnewstud">Add New</button>
+                    </div>
+                </div>
+                <hr>
+            </div>
+            <div class="card-footer text-right">
+              <button class="btn btn-primary mr-1" type="submit">Submit</button>
+              <a href="{% url 'adminapp:student_list' %}" class="btn btn-danger">Close</a>
+            </div>
+          </form>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    let studentCount = 1; // Start from 1 since we already have the first input fields
+    const addButton = document.getElementById('addnewstud');
+    const detailContainer = document.getElementById('detailContainer');
+
+    addButton.addEventListener('click', function() {
+      studentCount++; // Increment student count
+
+      const newRow = document.createElement('div');
+      newRow.classList.add('form-row');
+      newRow.setAttribute('id', 'detailRow_' + studentCount);
+
+      newRow.innerHTML = `
+        <div class="form-group col-lg-2">
+          <label for="name${studentCount}">Health Issue</label>
+          <a href="#" style="color: white;" class="btn btn-icon btn-danger btn-sm px-2 py-1 remove-detail" data-placement="top" data-detail-id="${studentCount}">
+            <i class="fas fa-times"></i>
+          </a>
+          <input type="text" class="form-control" id="name_${studentCount}" name="health_issue" placeholder="Name">
+        </div>
+
+      `;
+
+      detailContainer.appendChild(newRow);
+
+      const removeButton = newRow.querySelector('.remove-detail');
+      removeButton.addEventListener('click', function(e) {
+        e.preventDefault();
+        newRow.remove();
+      });
+    });
+  });
+</script>
+
+{% comment %} ------------------------- Image upload alert script ---------------------- {% endcomment %}
+<script>
+    function validateImageSize(input) {
+        const maxKB = 50;
+        const file = input.files[0];
+        if (file && file.size > maxKB * 1024) {
+            alert("Image must be less than " + maxKB + " KB.");
+            input.value = "";
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('input[type="file"]').forEach(input => {
+            input.addEventListener('change', () => validateImageSize(input));
+        });
+    });
+</script>
+
+
+{% endblock %}

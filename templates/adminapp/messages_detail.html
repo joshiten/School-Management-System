@@ -1,0 +1,117 @@
+{% extends 'adminapp/master.html' %}
+{% load static %}
+{% block content %}
+
+  <style>
+    .activity::before{
+        content: none !important;
+        color: red;
+    }
+    .send{
+        display: flex;
+        flex-direction: row-reverse;
+    }
+    .send .activity-detail {
+        margin-right: 20px !important;
+   
+    }
+        .send .activity-detail::before {
+        content: none !important;
+        
+    }
+    .activities .send .activity-detail::after {
+        content: "\f0da";
+        font-family: "Font Awesome 5 Free";
+        font-weight: 900;
+        font-size: 20px;
+        position: absolute;
+        color: #fff;
+        right: -8px;
+        top: 10px;
+    }
+    .sendmessagebtn{
+        position: fixed;
+        z-index: 100;
+        bottom: 65px;
+        right: 50px;
+        padding: 12px;
+    }
+
+  </style>
+
+
+  <section class="section">
+    <div class="section-body">
+        <div class="d-flex align-items-center">
+            <a href="{% url 'adminapp:messages_list' %}"><i class="fas fa-arrow-left section-title m-3 mb-0" style="color:#555556"></i></a>
+            <h3 class="section-title badge badge-pill badge-primary px-5 text-white">{{user_data}}</h3>
+        </div>
+        
+      <div class="row">
+        <div class="col-12">
+          <div class="activities">
+            {% for ab in messages_data %}
+            {% if ab.from_user == request.user %}
+            <div class="activity send">
+              <div class="activity-icon bg-primary text-white">
+                {{ab.from_user.username|slice:'1'}}
+              </div>
+              <div class="activity-detail">
+                <div class="mb-2">
+                  <span class="text-job">{{ab.created_at|date:'d/m'}}, {{ab.created_at|time:'H:i A'}}</span>
+                </div>
+                <p>{{ab.message}}</p>
+              </div>
+            </div>
+            {% else %}
+            <div class="activity received">
+              <div class="activity-icon bg-primary text-white">
+                {{ab.from_user.username|slice:'1'}}
+              </div>
+              <div class="activity-detail">
+                <div class="mb-2">
+                  <span class="text-job">{{ab.created_at|date:'d/m'}}, {{ab.created_at|time:'H:i A'}}</span>
+                </div>
+                <p>{{ab.message}}</p>
+              </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+            
+          </div>
+        </div>
+      </div>
+    </div>
+      <div class="rounded-circle bg-primary text-white sendmessagebtn px-3" data-toggle="modal" data-target="#sendmessageModal">
+        <i class="fas fa-comment-alt"></i>
+      </div>
+      
+  </section>
+      
+      <div class="modal fade" id="sendmessageModal" tabindex="-1" role="dialog" aria-labelledby="formModal"
+      aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="formModal">Message</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <form method="post">
+              {% csrf_token %}
+              <div class="form-group">
+                <label>Message</label>
+                <input type="hidden" name="from_user" value="{{request.user}}">
+                <input type="hidden" name="to_user" value="{{user_data}}">
+                <textarea type="textarea" class="form-control" name="message"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary m-t-15 waves-effect float-right">Send</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      </div>
+
+{% endblock %}

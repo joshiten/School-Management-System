@@ -1,0 +1,108 @@
+{% extends 'userapp/master.html' %}
+{% load static %}
+{% block content %} 
+
+    <!-- Section 1 Start -->
+    <div class="container-fluid page-header py-5 wow fadeIn position-relative" data-wow-delay="0.1s">
+        <div class="img-bg position-absolute "></div>
+        <div class="container text-center py-5">
+            <h1 class="display-2 text-white mb-4">Career</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <li class="breadcrumb-item"><a href="{% url 'userapp:userindex' %}" class="text-decoration-none text-primary1">Home</a></li>
+                    <li class="breadcrumb-item text-white" aria-current="page">Career</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <!-- Section 1 End -->
+
+    <!-- Section 2 Start  -->
+
+    <div class="container-fluid py-5">
+        <div class="container py-5" style="background: linear-gradient(rgba(72, 176, 255, 0.05), rgba(72, 182, 255, 0.2)) !important;">
+            <div class="p-5 rounded">
+                <div class=" wow fadeIn" data-wow-delay="0.1s" style="max-width: 700px;">
+                    <h4 class="text-primary1 mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius">Work With Us</h4>
+                    <h1 class="display-3 text-dark1 mb-4">Shaping Young Minds Together</h1>
+                </div>
+                <div class="row g-5">
+                    <div class="col-lg-6 wow fadeIn" data-wow-delay="0.3s">
+                        <form id="emailForm" method="post" enctype="multipart/form-data">
+                            {% csrf_token %} 
+                            <input type="text" name="first_name" class="w-100 form-control py-3 mb-3 border-primary" placeholder="Your First Name" required>
+                            <input type="text" name="last_name" class="w-100 form-control py-3 mb-3 border-primary" placeholder="Your Last Name" required>
+                            <span id="error-message" style="color:red; display:none;">Please enter a valid email address.</span>
+                            <input type="email" id="email" name="email" class="w-100 form-control py-3 mb-3 border-primary" placeholder="Your Email" required>
+                            <input type="date" name="birthdate" class="w-100 form-control py-3 mb-3 border-primary" required>
+                            <input type="text" name="education" class="w-100 form-control py-3 mb-3 border-primary" placeholder="Your Qualification" required>
+                            <span id="phone-error-message" style="color:red; display:none;">Please enter a valid 10-digit phone number.</span>
+                            <input type="number" id="phone" name="phone" class="w-100 form-control py-3 mb-3 border-primary" placeholder="Your Number" required>
+                            <select class="w-100 form-select py-3 mb-3 border-primary" name="position" required>
+                                <option value="" >- Applying For -</option>
+                                {% for ab in positions %}
+                                <option value="{{ab.id}}">{{ab.name}}</option>
+                                {% endfor %}
+                            </select>
+                            <input type="file" id="image" name="image" class="w-100 form-control py-3 mb-3 border-primary" required>
+                            <span id="image-error-message" style="color:red; display:none;">Please upload a valid image (JPG, JPEG, PNG).</span>
+                            <button class="w-100 btn btn-primary form-control py-3 border-primary text-white bg-primary1" type="submit">Submit</button>
+                        </form>
+                    </div>
+                    <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
+                        <div class="h-100 rounded d-flex align-items-center">
+                            <img src="{% static 'parentapp/images/pre-school-1.png' %}" alt="" style="width: 100%; height: auto;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Section 2 End -->
+
+
+    <script>
+        document.getElementById('emailForm').addEventListener('submit', function(event) {
+            var email = document.getElementById('email').value;
+            var phone = document.getElementById('phone').value;
+            var image = document.getElementById('image').files[0]; 
+        
+            var emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            var phoneRegex = /^\d{10}$/; 
+            var validImageTypes = ['image/jpeg', 'image/png', 'image/jpg'];
+        
+            var valid = true;
+        
+            if (!emailRegex.test(email)) {
+                event.preventDefault();
+                document.getElementById('error-message').style.display = 'inline';
+                valid = false;
+            } else {
+                document.getElementById('error-message').style.display = 'none';
+            }
+        
+            if (!phoneRegex.test(phone)) {
+                event.preventDefault(); 
+                document.getElementById('phone-error-message').style.display = 'inline';
+                valid = false;
+            } else {
+                document.getElementById('phone-error-message').style.display = 'none';
+            }
+        
+            if (image) {
+                if (!validImageTypes.includes(image.type)) {
+                    event.preventDefault(); 
+                    document.getElementById('image-error-message').style.display = 'inline';
+                    valid = false;
+                } else {
+                    document.getElementById('image-error-message').style.display = 'none';
+                }
+            } else {
+                event.preventDefault(); 
+                document.getElementById('image-error-message').style.display = 'inline';
+                valid = false;
+            }
+        
+        });
+    </script>
+{% endblock %}

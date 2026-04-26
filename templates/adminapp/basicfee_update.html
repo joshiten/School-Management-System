@@ -1,0 +1,114 @@
+{% extends "adminapp/master.html" %}
+{% load static %} 
+{% block content %} 
+
+  <section class="section">
+    <div class="section-body">
+      <div class="row">
+        <div class="col-12 col-md-12 col-lg-12">
+          <div class="card">
+          <form method="post">
+            {% csrf_token %} 
+            <div class="card-header">
+              <h4>Basic Fee Update</h4>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label>Name</label>
+                <input type="text" name="name" value="{{form.name.value}}" class="form-control"   placeholder="Enter Name">
+              </div>
+              
+              <div class="form-group">
+                <label>Standard</label>
+                <select class="form-control" name="standard"  >
+                    {% for ab in standard %}
+                    <option value="{{ab.id}}" {% if form.standard.value == ab.id %} selected {% endif %}>{{ab.name}}</option>
+                    {% endfor %}
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Term</label>
+                <select class="form-control " name="term"  >
+                    <option value="">Select One</option>
+                    <option value="Term 1" {% if form.term.value == "Term 1" %} selected {% endif %}>Term 1</option>
+                    <option value="Term 2" {% if form.term.value == "Term 2" %} selected {% endif %}>Term 2</option>
+                </select>
+              </div>
+
+              <div class="form-group col-4 d-flex align-items-center">
+                  <div class="form-check d-flex justify-content-center align-items-center">
+                      <input class="form-check-input" name="for_new_student" {% if form.for_new_student.value %} checked {% endif %}  type="checkbox" id="defaultCheck1">
+                      <label class="form-check-label" for="defaultCheck1"
+                        style="font-weight: 600; color: #34395e; font-size:12px; letter-spacing: 0.5px;">
+                        For New Student ? 
+                      </label>
+                  </div>
+              </div>
+
+              <div class="form-group">
+                <label>Admission Fee</label>
+                <input type="number" name="admission_fee" value="{{form.admission_fee.value}}" class="form-control"   placeholder="Enter Registeration Fee">
+              </div>
+
+              <div class="form-group">
+                <label>Caution Fee</label>
+                <input type="number" name="caution_fee" value="{{form.caution_fee.value}}" class="form-control"   placeholder="Enter Caution Fee">
+              </div>
+
+              <div class="form-group">
+                <label>Stationary Fee</label>
+                <input type="number" name="stationary_fee" value="{{form.stationary_fee.value}}" class="form-control"   placeholder="Enter Stationary Fee">
+              </div>
+
+              <div class="form-group">
+                <label>Function Fee</label>
+                <input type="number" name="function_fee" value="{{form.function_fee.value}}" class="form-control"   placeholder="Enter Function Fee">
+              </div>
+
+              <div class="form-group">
+                <label>Tution Fee</label>
+                <input type="number" name="tution_fee" value="{{form.tution_fee.value}}" class="form-control"   placeholder="Enter Tution Fee">
+              </div>
+
+              <div class="form-group">
+                <label>Camp/Outing Fee</label>
+                <input type="number" name="camp_fee"  class="form-control"  value="{{form.camp_fee.value}}"  placeholder="Enter Camp/Outing Fee">
+              </div>
+
+              <div class="form-group">
+                <label>Transport Fee</label>
+                <input type="number" name="transport_fee"  class="form-control"  value="{{form.transport_fee.value}}"  placeholder="Enter Transport Fee">
+              </div>
+
+              <div class="form-group">
+                <label>Sports Fee</label>
+                <input type="number" name="sports_fee"  class="form-control"  value="{{form.sports_fee.value}}"  placeholder="Enter Sports Fee">
+              </div>
+
+              <div class="form-group">
+                <label>Lunch Fee</label>
+                <input type="number" name="lunch_fee"  class="form-control"  value="{{form.lunch_fee.value}}"  placeholder="Enter Lunch Fee">
+              </div>
+
+              <div class="form-group">
+                <label>Other Fee</label>
+                <input type="number" name="other_fee"  class="form-control"   value="{{form.other_fee.value}}" placeholder="Enter other Fee">
+              </div>
+              
+            </div>
+            <div class="card-footer text-right">
+              <button class="btn btn-primary mr-1" type="submit">Submit</button>
+              <a href="{% url 'adminapp:basicfee_list' %}" class="btn btn-danger">Close</a>
+            </div>
+          </form>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+{% endblock %}

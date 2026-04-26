@@ -1,0 +1,68 @@
+{% extends 'parentapp/master.html' %}
+{% load static %} 
+{% block content %} 
+
+
+    <!-- Section 1 Start -->
+    <div class="container-fluid page-header py-5 wow fadeIn position-relative" data-wow-delay="0.1s">
+        <div class="img-bg position-absolute "></div>
+        <div class="container text-center py-5">
+            <h1 class="display-2 text-white mb-4">Holiday</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <!-- <li class="breadcrumb-item"><a href="./index.html" class="text-decoration-none text-primary1">Home</a></li> -->
+                    <!-- <li class="breadcrumb-item"><a href="#" class="text-decoration-none text-primary1">Pages</a></li> -->
+                    <!-- <li class="breadcrumb-item text-white" aria-current="page">Events</li> -->
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <!-- Section 1 End -->
+
+   <!-- Section 2 Start -->
+    
+   <div class="container-fluid py-5 about bg-light">
+    <div class="container">
+      
+        <div class="container my-4">
+            <div class="row g-5 ">
+                <div class="col-lg-3" data-wow-delay="0.1s">
+                    <div class="left-sidebar service-item">
+                        <div class="current_year text-dark1">{{current_date|date:'Y'}} </div>
+                        {% for month_num, month_name in months %}
+                        <a href="?month={{ month_num }}">
+                            <button class="btn btn-primary1 px-5 mb-2 btn-border-radius text-white 
+                            {% if selected_month == month_num  %} active {% endif %}
+                            {% if not selected_month and current_month == month_num %} active {% endif %}">
+                                {{ month_name|slice:":3" }}
+                            </button>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="col-lg-9 wow fadeIn right-sidebar" data-wow-delay="0.3s">
+                    {% for ab in holidays %} 
+                        <div class="right-sidebar-item">
+                                <div class="footer-icon f-left">
+                                    <div class="btn btn-primary1 btn-lg-square rounded-circle text-white holiday-date flex-column justify-content-center">
+                                        <h6 class="mt-2 mb-0">{{ab.date|date:'d'}}</h6>
+                                        <span class="mb-2"> {{ab.date|date:'M'}}</span>
+                                    </div>
+                                </div>
+                            <h4 class="text-dark1 mb-1">{{ab.name}} </h4>
+                            <p class="text-dark">{{ab.description}}
+                            </p>
+                        </div>
+                    {% empty %}
+                    <h6>No Data Available</h6>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Section 2 End -->
+
+
+{% endblock %}

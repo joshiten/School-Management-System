@@ -1,0 +1,433 @@
+{% extends 'adminapp/master.html' %} 
+{% load static %} 
+{% block content %}
+
+
+{% if messages %}
+<div id="popup-messages" style="display: none;">
+    {% for message in messages %}
+    <p>{{ message }}</p>
+    {% endfor %}
+</div>
+{% endif %}
+
+        <section class="section">
+          <div class="section-body">
+                <div class="card">
+                    <div class="page-title">
+                        <div class="row m-3">
+                            <div class="col-12 col-sm-10 px-2">
+                                <h3><span><a class = "text-decoration-none" href="{% url 'adminapp:studentfeedetail_list' %}"><span class="icon-preview">
+                                    <i class="fas fa-arrow-left"></i>
+                                </span></a></span> Student Fee Details</h3>
+                                {% comment %} <h4 class="text-dark">Student-Fee Management</h4> {% endcomment %}
+                            </div>
+                    
+                            <div class="col-12 col-sm-2 d-flex justify-content-end">
+                                <a href="{% url 'adminapp:studentfeedetail_list' %}" class="btn btn-icon icon-left btn-primary"><i class="fas fa-file"></i>Fees List</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-sm-6 pr-0">
+                            <div class="card-body border-right">
+                                <div class="table-responsive">
+                                    <h4> Student Details </h4>
+                                    <table class="table table-bordered">
+                                        {% comment %} <tr>
+                                            <td colspan="1">
+                                                <span>Status</span>
+                                            </td>
+                                            <td colspan="6">
+                                                {% if data.status == "Pending" %}
+                                                <span class="badge badge-primary float-right">Pending</span><br>
+                                                {% elif data.status == "approved" %}
+                                                <span class="badge badge-success float-right">Approved</span><br>
+                                                {% elif data.status == "rejected" %}
+                                                <span class="badge badge-danger float-right">Rejected</span><br>
+                                                {% endif %}
+                                                <span class=" float-right">{% if data.feedback %}Feedback : {{data.feedback}} {% endif %}</span>
+                                            </td>
+                                        </tr> {% endcomment %}
+                                        <tr>
+                                            <td colspan="1">
+                                                <span>Student Image</span>
+                                            </td>
+                                            <td colspan="6">
+                                                <span class=" float-right">{% if data.image %}<img src="{{data.image.url}}" height="100px" width="100px">{% else %} No Image{% endif %}</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="1">
+                                                <span>Student</span>
+                                            </td>
+                                            <td colspan="6">
+                                                <span class=" float-right">{{data.first_name}} {{data.last_name}}</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="1">
+                                                <span>Standard</span>
+                                            </td>
+                                            <td colspan="6">
+                                                <span class="float-right">{{data.standard.name}}</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="1">
+                                                <span>First Guardian Name</span>
+                                            </td>
+                                            <td colspan="6">
+                                                <span class="float-right">{{data.firstparent_name}}({{data.firstparent_relation}})</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="1">
+                                                <span>First Guardian Contact</span>
+                                            </td>
+                                            <td colspan="6">
+                                                <span class="float-right">{{data.firstparent_phone}} : {{data.firstparent_email}}</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="1">
+                                                <span>Second Guardian Name</span>
+                                            </td>
+                                            <td colspan="6">
+                                                <span class=" float-right">{{data.secondparent_name}}({{data.secondparent_relation}})</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="1">
+                                                <span>Second Guardian Contact</span>
+                                            </td>
+                                            <td colspan="6">
+                                                <span class="float-right">{{data.secondparent_phone}} : {{data.secondparent_email}}</span>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th>Fee Name</th>
+                                                <th>Term 1</th>
+                                                <th>Term 2</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                    <td>Admission Fee</td>
+                                                    <td>
+                                                        {% if  basicfee_term_1.admission_fee %}
+                                                            {{ basicfee_term_1.admission_fee }}
+                                                        {% else %}
+                                                            -
+                                                        {% endif %}
+                                                    </td>
+                                                    <td>
+                                                        {% if basicfee_term_2.admission_fee %}
+                                                            {{ basicfee_term_2.admission_fee }}
+                                                        {% else %}
+                                                            -
+                                                        {% endif %}
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Caution Fee</td>
+                                                    <td>
+                                                        {% if  basicfee_term_1.caution_fee %}
+                                                        {{ basicfee_term_1.caution_fee }}
+                                                        {% else %}
+                                                            -
+                                                        {% endif %}
+                                                    </td>
+                                                    <td>
+                                                        {% if basicfee_term_2.caution_fee %}
+                                                            {{ basicfee_term_2.caution_fee }}
+                                                        {% else %}
+                                                        -
+                                                        {% endif %}
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Stationary Fee</td>
+                                                    <td>
+                                                        {% if  basicfee_term_1.stationary_fee %}
+                                                            {{ basicfee_term_1.stationary_fee }}
+                                                        {% else %}
+                                                            -
+                                                        {% endif %}
+                                                    </td>
+                                                    <td>
+                                                        {% if basicfee_term_2.stationary_fee %}
+                                                            {{ basicfee_term_2.stationary_fee }}
+                                                        {% else %}
+                                                            -
+                                                        {% endif %}
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Tution Fee</td>
+                                                    <td>
+                                                        {% if  basicfee_term_1.tution_fee %}
+                                                            {{ basicfee_term_1.tution_fee }}
+                                                        {% else %}
+                                                            -
+                                                        {% endif %}
+                                                    </td>
+                                                    <td>
+                                                        {% if basicfee_term_2.tution_fee %}
+                                                            {{ basicfee_term_2.tution_fee }}
+                                                        {% else %}
+                                                            -
+                                                        {% endif %}
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Function Fee</td>
+                                                    <td>
+                                                        {% if  basicfee_term_1.function_fee %}
+                                                            {{ basicfee_term_1.function_fee }}
+                                                        {% else %}
+                                                            -
+                                                        {% endif %}
+                                                    </td>
+                                                    <td>
+                                                        {% if basicfee_term_2.function_fee %}
+                                                            {{ basicfee_term_2.function_fee }}
+                                                        {% else %}
+                                                        -
+                                                        {% endif %}
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Camp/Outing Fee</td>
+                                                    <td>
+                                                        {% if  basicfee_term_1.camp_fee %}
+                                                            {{ basicfee_term_1.camp_fee }}
+                                                        {% else %}
+                                                            -
+                                                        {% endif %}
+                                                    </td>
+                                                    <td>
+                                                        {% if basicfee_term_2.camp_fee %}
+                                                            {{ basicfee_term_2.camp_fee }}
+                                                        {% else %}
+                                                        -
+                                                        {% endif %}
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Sports Fee</td>
+                                                    <td>
+                                                        {% if  basicfee_term_1.sports_fee %}
+                                                            {{ basicfee_term_1.sports_fee }}
+                                                        {% else %}
+                                                            -
+                                                        {% endif %}
+                                                    </td>
+                                                    <td>
+                                                        {% if basicfee_term_2.sports_fee %}
+                                                            {{ basicfee_term_2.sports_fee }}
+                                                        {% else %}
+                                                        -
+                                                        {% endif %}
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Transport Fee</td>
+                                                    <td>
+                                                        {% if  basicfee_term_1.transport_fee %}
+                                                            {{ basicfee_term_1.transport_fee }}
+                                                        {% else %}
+                                                            -
+                                                        {% endif %}
+                                                    </td>
+                                                    <td>
+                                                        {% if basicfee_term_2.transport_fee %}
+                                                            {{ basicfee_term_2.transport_fee }}
+                                                        {% else %}
+                                                        -
+                                                        {% endif %}
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Lunch Fee</td>
+                                                    <td>
+                                                        {% if  basicfee_term_1.lunch_fee %}
+                                                            {{ basicfee_term_1.lunch_fee }}
+                                                        {% else %}
+                                                            -
+                                                        {% endif %}
+                                                    </td>
+                                                    <td>
+                                                        {% if basicfee_term_2.lunch_fee %}
+                                                            {{ basicfee_term_2.lunch_fee }}
+                                                        {% else %}
+                                                        -
+                                                        {% endif %}
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Other Fee</td>
+                                                    <td>
+                                                        {% if  basicfee_term_1.other_fee %}
+                                                            {{ basicfee_term_1.other_fee }}
+                                                        {% else %}
+                                                            -
+                                                        {% endif %}
+                                                    </td>
+                                                    <td>
+                                                        {% if basicfee_term_2.other_fee %}
+                                                            {{ basicfee_term_2.other_fee }}
+                                                        {% else %}
+                                                        -
+                                                        {% endif %}
+                                                    </td>
+                                                </tr>
+                                                
+                                                <tr>
+                                                    <td>Total Fee</td>
+                                                    <td>{{ total_term_1 }}</td>
+                                                    <td>{{ total_term_2 }}</td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 p-0">
+                            <div class="card-body card-form">
+                            <h4 class="card-title my-4">Payment Details</h4>
+                            <hr>
+                            <table  class="table table-bordered">
+                                <tr>
+                                    <td>Term 1 </td>
+                                    <td>
+                                        Status : 
+                                        {% if term_1_status == "Pending" %}
+                                        <span class="badge badge-primary">Pending</span><br>
+                                        {% else %}
+                                        <span class="badge badge-success">Paid</span><br>
+                                        {% endif %}
+                                    </td>
+                                    {% comment %} {% if term_1_status == "Paid" %}
+                                    <td>Download Receipt:<a href=""><button class="btn btn-primary">Download</button></a></td>
+                                    {% endif %} {% endcomment %}
+                                </tr>
+                                <tr>
+                                    <td>Term 2 </td>
+                                    <td>
+                                        Status : 
+                                        {% if term_2_status == "Pending" %}
+                                        <span class="badge badge-primary">Pending</span><br>
+                                        {% else %}
+                                        <span class="badge badge-success">Paid</span><br>
+                                        {% endif %}
+                                    </td>
+                                    {% comment %} {% if term_2_status == "Paid" %}
+                                    <td>Download Receipt:<a href=""><button class="btn btn-primary">Download</button></a></td>
+                                    {% endif %} {% endcomment %}
+                                </tr>
+                            </table>
+                            <h6 class="card-title my-4">Add Payment Details</h6>
+
+                            <form method="post">
+                                {% csrf_token %}
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="form-group col-lg-12">
+                                            <label for="Status">Term</label>
+                                            <input type="hidden" name="student" value="{{data.id}}">
+                                            <select class="form-control" name="term" required>
+                                                <option value="">Select Option</option>
+                                                <option value="Term 1">Term 1</option>
+                                                <option value="Term 2">Term 2</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-lg-12">
+                                            <label for="Status">Payment</label>
+                                            <select class="form-control" name="pay_mode">
+                                                <option value="">Select Option</option>
+                                                <option value="Cash">Cash</option>
+                                                <option value="Cheque">Cheque</option>
+                                                <option value="Card Payment">Card Payment</option>
+                                                <option value="Online Payment">Online Payment</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-lg-12">
+                                            <label for="Status">Is Paid ?</label>
+                                            <div class="form-check">
+                                              <input class="form-check-input" type="radio" value="on" name="is_paid" id="exampleRadios1">
+                                              <label class="form-check-label" for="exampleRadios1"> Yes </label>
+                                            </div>  
+                                            <div class="form-check">
+                                              <input class="form-check-input" type="radio" value="off" name="is_paid" id="exampleRadios2" >
+                                              <label class="form-check-label" for="exampleRadios2"> No</label>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="form-group col-lg-12">
+                                            <label for="remarks">Any Remarks</label>
+                                            <input type="text" class="form-control" name="description" id="remarks" placeholder="Remarks">
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="card-footer d-flex justify-content-end ">
+                                    <button type="submit" class="btn btn-primary btn-md ">Submit</button>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+          </div>
+        </section>
+
+
+        
+  {% comment %} ------------------------------DELETE MODAL ----------------------------------------------  {% endcomment %}
+
+  <div class="modal fade" id="deleteConfirmationModal" tabindex="-1" role="dialog"
+  aria-labelledby="deleteConfirmationModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title" id="deleteConfirmationModalLabel">Confirm Delete</h5>
+              <button type="button" class="close" onclick="showCancelConfirmationModal()" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+              </button>
+          </div>
+          <div class="modal-body">
+              Are you sure you want to delete this Admission Enquiry ?
+          </div>
+          <div class="modal-footer">
+            <form id="deleteForm" method="post">
+              {% csrf_token %}
+              <button type="button" class="btn btn-secondary" onclick="showCancelConfirmationModal()">Cancel</button>
+              <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
+          </div>
+      </div>
+  </div>
+  </div>
+
+<script>
+    function showDeletemodal(itemId) {
+        console.log('Delete button clicked');
+        console.log(itemId);
+        var deleteUrl = "/adminapp/followup_delete/" + itemId + "/";
+        $('#deleteForm').attr('action', deleteUrl);
+        $('#deleteConfirmationModal').modal('show');
+        }
+        function showCancelConfirmationModal() {
+        $('#deleteConfirmationModal').modal('hide');
+    }
+</script>
+
+
+{% endblock %}

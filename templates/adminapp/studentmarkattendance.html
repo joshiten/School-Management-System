@@ -1,0 +1,192 @@
+{% extends 'adminapp/master.html' %}
+{% load static %} 
+{% load custom_filters %}
+{% block content %}
+
+
+{% if messages %}
+<div id="popup-messages" style="display: none;">
+    {% for message in messages %}
+    <p>{{ message }}</p>
+    {% endfor %}
+</div>
+{% endif %}
+
+    <style>
+        h4 {
+            color: #009efb !important;
+            font-family: Rubik, sans-serif; 
+            font-weight: 400;
+            font-size: x-large !important;
+        }
+
+        .card .card-header1 {
+            border-bottom-color: #f9f9f9;
+            line-height: 30px;
+            -ms-grid-row-align: center;
+            align-self: center;
+            width: 100%;
+            padding: 25px 25px;
+            margin-bottom: -50px;
+            display: flex;
+        }
+
+        .p-4 {
+            padding: 1.5rem !important;
+        }
+
+        tr {
+            border-bottom: 1px solid #eeeeee;
+        }
+    </style>
+
+
+        <section class="section">
+                    <div class="section-body">
+                        <div class="card">
+                            <div class="card-header1">
+                                <div class="form-group col-12 col-sm-6">
+                                    <h3>List Attendance </h3>
+                                </div>
+                                <div class="form-group col-12 col-sm-6">
+                                    <div class="action-buttons pull-right">
+                                        <a href="{% url 'adminapp:studentmark_attendance' %}"><button class="btn btn-primary btn-sm" style="border-radius: 0.2rem;">
+                                            <i class="fas fa-check"></i> <span class="d-none d-sm-inline">Mark
+                                                Attendance</span>
+                                        </button></a>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="card-body">
+                                <div class="card-body p-4">
+                                    <form id="filterForm" method="get" action="">
+                                        <div class="row ">
+                                            <div class="col-12 col-sm-3">
+                                                <div class="form-group">
+                                                    <label>Standard</label>
+                                                    <select class="form-control select2" name="standard" >
+                                                        {% for ab in standard %}
+                                                        <option value="{{ab.id}}" {% if ab.id in categorys %} selected {% endif %}>{{ab.name}}</option>
+                                                        {% endfor %}
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="col-12 col-sm-3">
+                                                <div class="form-group"><label for="">Month</label>
+                                                    <input type="month" class="form-control" value="" name="month" id="monthInput">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <button type="submit" class="btn btn-primary pull-right ">Filter</button>
+                                        </div>
+                                    </form>
+                                </div>
+                                {% if days_in_month %}
+                                <div class="row m-t-20" id="attendaceTable">
+                                    <div class="col-12">
+                                        <div class="row mt-2">
+                                            <div class="col-12">
+                                                <span class="mr-2"><i class="fas fa-check text-success"></i> Present</span>
+                                                <span class="mr-2"><i class="fas fa-history text-info"></i> Late</span>
+                                                <span class="mr-2"><i class="fas fa-coffee text-warning"></i> Half Day</span>
+                                                <span><i class="fas fa-times text-danger"></i> Absent</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="table-responsive font-90pc p-2">
+                                            <table class="table table-sm table-bordered attendance-table">
+                                                <thead id="attendanceHeader">
+                                                    <tr>
+                                                        <th>Students </th>
+                                                        {% for day in days_in_month %}
+                                                        <th class="date-cell">{{ day }}</th>
+                                                        {% endfor %}
+                                                        <th class="text-center font-weight-bold">P</th>
+                                                        <th class="text-center font-weight-bold">L</th>
+                                                        <th class="text-center font-weight-bold">HD</th>
+                                                        <th class="text-center font-weight-bold">A</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="attendanceBody">
+                                                    {% if students %} 
+                                                    {% for student in students %}
+                                                    <tr id="emp-{{ student.id }}">
+                                                        <td>
+                                                            {{ student.first_name }} {{ student.last_name }} ({{ student.admission_id }})
+                                                        </td>
+                                                        {% for day in days_in_month %}
+                                                        <td class="text-center">
+                                                            {% with attendance_data|get_item:student.id as student_attendance %}
+                                                                {% if student_attendance and student_attendance|get_item:day == 'present' %}
+                                                                <i class="fas fa-check text-success"></i>
+                                                                {% elif student_attendance and student_attendance|get_item:day == 'late' %}
+                                                                <i class="fas fa-history text-info"></i>
+                                                                {% elif student_attendance and student_attendance|get_item:day == 'halfday' %}
+                                                                <i class="fas fa-coffee text-warning"></i>
+                                                                {% elif student_attendance and student_attendance|get_item:day == 'absent' %}
+                                                                <i class="fas fa-times text-danger"></i>
+                                                                {% else %}
+                                                                -
+                                                                {% endif %}
+                                                            {% endwith %}
+                                                        </td> 
+                                                        {% endfor %}
+                                                        <td class="text-center font-weight-bold">
+                                                            {{ attendance_counts|get_item:student.id|get_item:"present"|default:0 }}
+                                                        </td>
+                                                        <td class="text-center font-weight-bold">
+                                                            {{ attendance_counts|get_item:student.id|get_item:"late"|default:0 }}
+                                                        </td>
+                                                        <td class="text-center font-weight-bold">
+                                                            {{ attendance_counts|get_item:student.id|get_item:"halfday"|default:0 }}
+                                                        </td>
+                                                        <td class="text-center font-weight-bold">
+                                                            {{ attendance_counts|get_item:student.id|get_item:"absent"|default:0 }}
+                                                        </td>
+                                                    </tr>
+                                                    {% endfor %}
+                                                    {% else %}
+                                                    <tr>
+                                                        <td>No Students Available</td>
+                                                    </tr>
+                                                    {% endif %}
+                                                </tbody>
+                                            </table> 
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </section>
+        
+       
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        
+        <script>
+            function getDaysInMonth(year, month) {
+                return new Date(year, month, 0).getDate();
+            }
+        
+            document.addEventListener('DOMContentLoaded', function () {
+                const monthInput = document.getElementById('monthInput');
+                const now = new Date();
+                const year = now.getFullYear();
+                const month = (now.getMonth() + 1).toString().padStart(2, '0');
+                monthInput.value = `${year}-${month}`;
+        
+            });
+        
+        </script>
+        
+
+
+
+{% endblock %}
+    

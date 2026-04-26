@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<!-- index.html  21 Nov 2019 03:44:50 GMT -->
+<head>
+  <meta charset="UTF-8">
+  <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
+  <title>Lily Lotus</title>
+  <!-- General CSS Files -->
+  <link rel="stylesheet" href="{% static 'adminapp/assets/css/app.min.css' %}">
+  <link rel="stylesheet" href="{% static 'adminapp/assets/bundles/izitoast/css/iziToast.min.css' %}">
+  <link rel="stylesheet" href="{% static 'adminapp/assets/bundles/summernote/summernote-bs4.css' %}">
+
+  <!-- Template CSS -->
+  <link rel="stylesheet" href="{% static 'adminapp/assets/css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'adminapp/assets/css/components.css' %}">
+  <!-- Custom style CSS -->
+  <link rel="stylesheet" href="{% static 'adminapp/assets/css/custom.css' %}">
+  <link rel='shortcut icon' type='image/x-icon' href="{% static 'parentapp/images/lilylogo.svg' %}"/>
+  
+  <!-- Extra links -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.12.1/css/jquery.dataTables.min.css">
+  <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+  <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/2.2.3/css/buttons.dataTables.min.css">
+  <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/buttons/2.2.3/js/dataTables.buttons.min.js"></script>
+  <script type="text/javascript" charset="utf8" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+  <script type="text/javascript" charset="utf8" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
+  <script type="text/javascript" charset="utf8" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/vfs_fonts.js"></script>
+  <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/buttons/2.2.3/js/buttons.html5.min.js"></script>
+  <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/buttons/2.2.3/js/buttons.print.min.js"></script>
+  <style>
+    .sidebar-mini .main-sidebar .sidebar-brand>a img {
+      /* display: none; */
+      height: 60px;
+      width: 60px;
+      position: fixed;
+      top: 7px;
+      left: 4px;
+      z-index: 100;
+  }
+  .dropdown.open .dropdown-menu {
+    display: block !important; /* Override any default display styles */
+  }
+  .active{
+    background-color: #E7E7E7;
+  }
+  </style>
+</head>
+
+<body>
+
+  {% if messages %}
+  <div id="popup-messages" style="display: none;">
+    {% for message in messages %}
+      <p>{{ message }}</p>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="loader"></div>
+  <div id="app">
+    <div class="main-wrapper main-wrapper-1">
+      <div class="navbar-bg"></div>
+      <nav class="navbar navbar-expand-lg main-navbar sticky">
+        <div class="form-inline mr-auto">
+          <ul class="navbar-nav mr-3">
+            <li><a href="#" data-toggle="sidebar" class="nav-link nav-link-lg
+									collapse-btn"> <i data-feather="align-justify"></i></a></li>
+            <li><a href="#" class="nav-link nav-link-lg fullscreen-btn">
+                <i data-feather="maximize"></i>
+              </a></li>
+          </ul>
+        </div>
+        <ul class="navbar-nav navbar-right">
+          <li class="dropdown dropdown-list-toggle"><a href="#" data-toggle="dropdown"
+              class="nav-link nav-link-lg message-toggle"><i data-feather="mail"></i>
+              <span class="badge headerBadge1">
+                {{unseen_message_count}} </span> </a>
+            <div class="dropdown-menu dropdown-list dropdown-menu-right pullDown">
+              <div class="dropdown-header">
+                Messages
+                <div class="float-right">
+                </div>
+              </div>
+              <div class="dropdown-list-content dropdown-list-message">
+                {% for ab in users %}
+                <a href="{% url 'adminapp:messages_list' %}" class="dropdown-item"> 
+                  <span class="dropdown-item-desc"> 
+                    <span class="message-user">-> </span>
+                    <span class="message-user">{{ab.first_name}} {{ab.last_name}}</span>
+                    <span class="time messege-text">{{ab.firstparent_email}}</span>
+                  </span> 
+                </a> 
+                {% endfor %}
+              </div>
+              <div class="dropdown-footer text-center">
+                <a href="{% url 'adminapp:messages_list' %}">View All <i class="fas fa-chevron-right"></i></a>
+              </div>
+            </div>
+          </li>
+          {% comment %} <li class="dropdown dropdown-list-toggle"><a href="#" data-toggle="dropdown"
+              class="nav-link notification-toggle nav-link-lg"><i data-feather="bell" class="bell"></i>
+            </a>
+            <div class="dropdown-menu dropdown-list dropdown-menu-right pullDown">
+              <div class="dropdown-header">
+                Notifications
+                <div class="float-right">
+                  <a href="#">Mark All As Read</a>
+                </div>
+              </div>
+              <div class="dropdown-list-content dropdown-list-icons">
+                <a href="#" class="dropdown-item dropdown-item-unread"> <span
+                    class="dropdown-item-icon bg-primary text-white"> <i class="fas
+												fa-code"></i>
+                  </span> <span class="dropdown-item-desc"> Template update is
+                    available now! <span class="time">2 Min
+                      Ago</span>
+                  </span>
+                </a> <a href="#" class="dropdown-item"> <span class="dropdown-item-icon bg-info text-white"> <i class="far
+												fa-user"></i>
+                  </span> <span class="dropdown-item-desc"> <b>You</b> and <b>Dedik
+                      Sugiharto</b> are now friends <span class="time">10 Hours
+                      Ago</span>
+                  </span>
+                </a> <a href="#" class="dropdown-item"> <span class="dropdown-item-icon bg-success text-white"> <i
+                      class="fas
+												fa-check"></i>
+                  </span> <span class="dropdown-item-desc"> <b>Kusnaedi</b> has
+                    moved task <b>Fix bug header</b> to <b>Done</b> <span class="time">12
+                      Hours
+                      Ago</span>
+                  </span>
+                </a> <a href="#" class="dropdown-item"> <span class="dropdown-item-icon bg-danger text-white"> <i
+                      class="fas fa-exclamation-triangle"></i>
+                  </span> <span class="dropdown-item-desc"> Low disk space. Let's
+                    clean it! <span class="time">17 Hours Ago</span>
+                  </span>
+                </a> <a href="#" class="dropdown-item"> <span class="dropdown-item-icon bg-info text-white"> <i class="fas
+												fa-bell"></i>
+                  </span> <span class="dropdown-item-desc"> Welcome to Otika
+                    template! <span class="time">Yesterday</span>
+                  </span>
+                </a>
+              </div>
+              <div class="dropdown-footer text-center">
+                <a href="#">View All <i class="fas fa-chevron-right"></i></a>
+              </div>
+            </div>
+          </li> {% endcomment %}
+          <li class="dropdown"><a href="#" data-toggle="dropdown"
+              class="nav-link dropdown-toggle nav-link-lg nav-link-user"> 
+              {% comment %} <img alt="image" src="assets/img/user.png" class="user-img-radious-style"> {% endcomment %}
+                 <span class="d-sm-none d-lg-inline-block" style="color:black">{{request.user}}</span>
+                </a>
+            <div class="dropdown-menu dropdown-menu-right pullDown">
+              <div class="dropdown-title">Hello {{request.user}}</div>
+              {% comment %} <a href="profile.html" class="dropdown-item has-icon"> <i class="far fa-user"></i> Profile {% endcomment %}
+              </a> <a href="{% url 'adminapp:adminreset' %}" class="dropdown-item has-icon"> <i class="fas fa-bolt"></i>
+                Change Password
+              </a> 
+              {% comment %} <a href="#" class="dropdown-item has-icon"> <i class="fas fa-cog"></i>Settings </a> {% endcomment %}
+              <div class="dropdown-divider"></div>
+              <form method="post" action="{% url 'adminapp:adminlogout' %}">
+                {% csrf_token %}
+                <button type="submit" class="dropdown-item has-icon text-danger"> <i class="fas fa-sign-out-alt"></i>
+                  Logout
+                </button>
+              </form>
+            </div>
+          </li>
+        </ul>
+      </nav>
+      <div class="main-sidebar sidebar-style-2">
+        <aside id="sidebar-wrapper">
+          <div class="sidebar-brand">
+            <a href="{% url 'adminapp:adminindex' %}">
+              <img src="{% static 'parentapp/images/lilylogo.svg' %}" class=" logoimg bg-white ">
+              <span class="logo-name"></span>
+            </a>
+          </div>
+          <ul class="sidebar-menu mt-4">
+            <li class="dropdown {% if request.resolver_match.view_name == 'adminapp:adminindex' %} active {% endif %}">
+              <a href="{% url 'adminapp:adminindex' %}" class="nav-link"><i data-feather="monitor"></i><span>Dashboard</span></a>
+            </li>
+            <li class="dropdown {% if request.resolver_match.view_name == 'adminapp:admissionenquiry_list' %} active
+                                {% elif request.resolver_match.view_name == 'adminapp:generate_receipt' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:generate_receipt_student' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:dailyphotos_list' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:studentfeedetail_list' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:studentleaverequest_list' %} active  
+                                {% endif %}">
+              <a href="#" class="menu-toggle nav-link has-dropdown"><i
+                  data-feather="briefcase"></i><span>Reception</span></a>
+              <ul class="dropdown-menu">
+                <li><a class="nav-link" href="{% url 'adminapp:admissionenquiry_list' %}">Admission Enquiry</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:generate_receipt' %}">Generate Receipt</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:generate_receipt_student' %}">Generate Receipt (Student)</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:dailyphotos_list' %}">Daily Image Upload</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:studentfeedetail_list' %}">Fee Management</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:studentleaverequest_list' %}">Student Leave Request</a></li>
+              </ul>
+            </li>
+            <li class="dropdown {% if request.resolver_match.view_name == 'adminapp:course_list' %} active
+                                {% elif request.resolver_match.view_name == 'adminapp:standard_list' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:timetable_list' %} active 
+                                {% endif %}">
+              <a href="#" class="menu-toggle nav-link has-dropdown"><i data-feather="command"></i><span>Academics</span></a>
+              <ul class="dropdown-menu">
+                <li><a class="nav-link" href="{% url 'adminapp:course_list' %}">Courses(Subject)</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:standard_list' %}">Classes(Standard)</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:timetable_list' %}">Time Table</a></li>
+              </ul>
+            </li>
+            <li class="dropdown {% if request.resolver_match.view_name == 'adminapp:student_add' %} active
+                                {% elif request.resolver_match.view_name == 'adminapp:student_list' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:idcard_generation' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:studentlist_attendance' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:studentparent_login' %} active 
+                                {% endif %}">
+              <a href="#" class="menu-toggle nav-link has-dropdown"><i data-feather="mail"></i><span>Students</span></a>
+              <ul class="dropdown-menu">
+                <li><a class="nav-link" href="{% url 'adminapp:student_add' %}">Registration</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:student_list' %}">Student List </a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:idcard_generation' %}">ID Card Generation</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:studentlist_attendance' %}">Attendance Track</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:studentparent_login' %}">Parent Login Portal</a></li>
+              </ul>
+            </li>
+            <li class="dropdown {% if request.resolver_match.view_name == 'adminapp:staff_list' %} active
+                                {% elif request.resolver_match.view_name == 'adminapp:staffcareer_list' %} active 
+                                {% endif %}">
+              <a href="#" class="menu-toggle nav-link has-dropdown"><i
+                  data-feather="pie-chart"></i><span>Staff CRUD</span></a>
+              <ul class="dropdown-menu">
+                <li><a class="nav-link" href="{% url 'adminapp:staff_list' %}">Staff List</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:staffcareer_list' %}">Career List(Requests)</a></li>
+              </ul>
+            </li>
+            <li class=" {% if request.resolver_match.view_name == 'adminapp:meal_list' %} active
+                                {% endif %}">
+              <a href="{% url 'adminapp:meal_list' %}" class="nav-link "><i data-feather="copy"></i><span>Meal</span></a>
+              {% comment %} <ul class="dropdown-menu">
+                <li><a class="nav-link" href="{% url 'adminapp:breakfast_list' %}">Breakfast</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:snacks_list' %}">Snacks</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:lunch_list' %}">Lunch</a></li>
+              </ul> {% endcomment %}
+            </li>
+            <li class="dropdown {% if request.resolver_match.view_name == 'adminapp:holiday_list' %} active
+                                {% elif request.resolver_match.view_name == 'adminapp:event_list' %} active 
+                                {% endif %}">
+              <a href="#" class="menu-toggle nav-link has-dropdown"><i
+                  data-feather="shopping-bag"></i><span>Calender</span></a>
+              <ul class="dropdown-menu">
+                <li><a class="nav-link" href="{% url 'adminapp:holiday_list' %}">Holidays</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:event_list' %}">Events</a></li>
+              </ul>
+            </li>
+            <li class="dropdown {% if request.resolver_match.view_name == 'adminapp:assignment_list' %} active
+                                {% elif request.resolver_match.view_name == 'adminapp:worksheet_list' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:syllabus_list' %} active 
+                                {% endif %}">
+              <a href="#" class="menu-toggle nav-link has-dropdown"><i data-feather="layout"></i><span>Study Materials</span></a>
+              <ul class="dropdown-menu">
+                <li><a class="nav-link" href="{% url 'adminapp:assignment_list' %}">Assignments</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:worksheet_list' %}">Worksheet</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:syllabus_list' %}">Syllabus</a></li>
+              </ul>
+            </li>
+            <li><a class="nav-link" href="{% url 'adminapp:messages_list' %}"><i data-feather="file"></i><span>Send Message</span></a></li>
+            <li><a class="nav-link" href="{% url 'adminapp:feedback_list' %}"><i data-feather="grid"></i><span>Feedback</span></a></li>
+            {% comment %} <li class="menu-header">Others</li> {% endcomment %}
+            <li class="dropdown {% if request.resolver_match.view_name == 'adminapp:basicdetails_list' %} active
+                                {% elif request.resolver_match.view_name == 'adminapp:franchiseenquiry_list' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:basicimages_list' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:userabout_list' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:aboutparameter_list' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:userwedo_list' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:whychooseus_list' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:foundationalskills_list' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:classtiming_list' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:services_list' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:founders_list' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:position_list' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:programs_list' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:blog_list' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:testimonial_list' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:testimonialvideo_list' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:idcardtemplate_list' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:basicfee_list' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:nationality_list' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:caste_list' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:religion_list' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:caste_list' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:studenthouse_list' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:bloodgroup_list' %} active 
+                                {% elif request.resolver_match.view_name == 'adminapp:designation_list' %} active 
+                                {% endif %}">
+              <a href="#" class="menu-toggle nav-link has-dropdown"><i data-feather="layout"></i><span>Settings</span></a>
+              <ul class="dropdown-menu">
+                <li><a class="nav-link" href="{% url 'adminapp:franchiseenquiry_list' %}">Franchise Details</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:basicdetails_list' %}">Basic Details</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:basicimages_list' %}">Basic Images</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:userabout_list' %}">User-About Us</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:aboutparameter_list' %}">User-About Parameter</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:userwedo_list' %}">User-What We Do</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:whychooseus_list' %}">User-Why Choose Us</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:foundationalskills_list' %}">User-Foundational Skills</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:classtiming_list' %}">User-Class Timings</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:services_list' %}">User-Services</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:founders_list' %}">User-Founders</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:programs_list' %}">Programs</a></li>
+
+                <li><a class="nav-link" href="{% url 'adminapp:position_list' %}">Position</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:blog_list' %}">Blogs</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:testimonial_list' %}">Testimonials</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:testimonialvideo_list' %}">Testimonials Video</a></li>
+                {% comment %} <li><a class="nav-link" href="{% url 'adminapp:idcardtemplate_list' %}">ID Card Template</a></li> {% endcomment %}
+                <li><a class="nav-link" href="{% url 'adminapp:basicfee_list' %}">Basic Fee</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:nationality_list' %}">Nationality</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:caste_list' %}">Caste</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:religion_list' %}">Religion</a></li>
+                {% comment %} <li><a class="nav-link" href="{% url 'adminapp:studenthouse_list' %}">Student House</a></li> {% endcomment %}
+                <li><a class="nav-link" href="{% url 'adminapp:bloodgroup_list' %}">Blood Group</a></li>
+                <li><a class="nav-link" href="{% url 'adminapp:designation_list' %}">Designation</a></li>
+              </ul>
+            </li>
+          </ul>
+        </aside>
+      </div>
+      <!-- Main Content -->
+      <div class="main-content">
+
+        {% block content %}
+        {% endblock %}
+        
+        <div class="settingSidebar">
+          <a href="javascript:void(0)" class="settingPanelToggle"> <i class="fa fa-spin fa-cog"></i>
+          </a>
+          <div class="settingSidebar-body ps-container ps-theme-default">
+            <div class=" fade show active">
+              <div class="setting-panel-header">Setting Panel
+              </div>
+              <div class="p-15 border-bottom">
+                <h6 class="font-medium m-b-10">Select Layout</h6>
+                <div class="selectgroup layout-color w-50">
+                  <label class="selectgroup-item">
+                    <input type="radio" name="value" value="1" class="selectgroup-input-radio select-layout" checked>
+                    <span class="selectgroup-button">Light</span>
+                  </label>
+                  <label class="selectgroup-item">
+                    <input type="radio" name="value" value="2" class="selectgroup-input-radio select-layout">
+                    <span class="selectgroup-button">Dark</span>
+                  </label>
+                </div>
+              </div>
+              <div class="p-15 border-bottom">
+                <h6 class="font-medium m-b-10">Sidebar Color</h6>
+                <div class="selectgroup selectgroup-pills sidebar-color">
+                  <label class="selectgroup-item">
+                    <input type="radio" name="icon-input" value="1" class="selectgroup-input select-sidebar">
+                    <span class="selectgroup-button selectgroup-button-icon" data-toggle="tooltip"
+                      data-original-title="Light Sidebar"><i class="fas fa-sun"></i></span>
+                  </label>
+                  <label class="selectgroup-item">
+                    <input type="radio" name="icon-input" value="2" class="selectgroup-input select-sidebar" checked>
+                    <span class="selectgroup-button selectgroup-button-icon" data-toggle="tooltip"
+                      data-original-title="Dark Sidebar"><i class="fas fa-moon"></i></span>
+                  </label>
+                </div>
+              </div>
+              <div class="p-15 border-bottom">
+                <h6 class="font-medium m-b-10">Color Theme</h6>
+                <div class="theme-setting-options">
+                  <ul class="choose-theme list-unstyled mb-0">
+                    <li title="white" class="active">
+                      <div class="white"></div>
+                    </li>
+                    <li title="cyan">
+                      <div class="cyan"></div>
+                    </li>
+                    <li title="black">
+                      <div class="black"></div>
+                    </li>
+                    <li title="purple">
+                      <div class="purple"></div>
+                    </li>
+                    <li title="orange">
+                      <div class="orange"></div>
+                    </li>
+                    <li title="green">
+                      <div class="green"></div>
+                    </li>
+                    <li title="red">
+                      <div class="red"></div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="p-15 border-bottom">
+                <div class="theme-setting-options">
+                  <label class="m-b-0">
+                    <input type="checkbox" name="custom-switch-checkbox" class="custom-switch-input"
+                      id="mini_sidebar_setting">
+                    <span class="custom-switch-indicator"></span>
+                    <span class="control-label p-l-10">Mini Sidebar</span>
+                  </label>
+                </div>
+              </div>
+              <div class="p-15 border-bottom">
+                <div class="theme-setting-options">
+                  <label class="m-b-0">
+                    <input type="checkbox" name="custom-switch-checkbox" class="custom-switch-input"
+                      id="sticky_header_setting">
+                    <span class="custom-switch-indicator"></span>
+                    <span class="control-label p-l-10">Sticky Header</span>
+                  </label>
+                </div>
+              </div>
+              <div class="mt-4 mb-4 p-3 align-center rt-sidebar-last-ele">
+                <a href="#" class="btn btn-icon icon-left btn-primary btn-restore-theme">
+                  <i class="fas fa-undo"></i> Restore Default
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="main-footer">
+        <div class="footer-left">
+          Copyright By <a href="https://spectricssolutions.com/">Spectrics Solutions. All Rights Reserved.</a></a>
+          {% comment %} © [Year] Spectrics Solutions. All Rights Reserved. {% endcomment %}
+        </div>
+        <div class="footer-right">
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var messagesDiv = document.getElementById('popup-messages');
+        if (messagesDiv) {
+            var messages = [];
+            var messageElements = messagesDiv.querySelectorAll('p');
+            messageElements.forEach(function (messageElement) {
+                messages.push(messageElement.textContent);
+                console.log("jjjjjjjjjj",messages);
+                console.log("yyyyyyy", messages.forEach);
+            });
+  
+            messages.forEach(function (message) {
+                if (message.startsWith('Error')) {
+                    iziToast.error({
+                        title: 'Error',
+                        message: message,
+                        position: 'topRight'
+                    });
+                } else {
+                    iziToast.success({
+                        title: 'Success',
+                        message: message,
+                        position: 'topRight'
+                    });
+                }
+            });
+        }
+    });
+  </script>
+
+  <!-- General JS Scripts -->
+  <script src="{% static 'adminapp/assets/js/app.min.js' %}"></script>
+  <!-- JS Libraies -->
+  <script src="{% static 'adminapp/assets/bundles/izitoast/js/iziToast.min.js' %}"></script>
+  <script src="{% static 'adminapp/assets/bundles/summernote/summernote-bs4.js' %}"></script>
+  <script src="{% static 'adminapp/assets/bundles/ckeditor/ckeditor.js' %}"></script>
+  <script src="{% static 'adminapp/assets/bundles/jquery-selectric/jquery.selectric.min.js' %}"></script>
+  <script>
+    $(document).ready(function () {
+      // Forcefully remove 'active' from all <li> items in the dropdown menu
+      $('.dropdown-menu li').each(function () {
+        $(this).removeClass('active'); // Explicitly remove the class
+      });
+      // Loop through each <a> in the dropdown menu
+      $('.dropdown-menu li a').each(function () {
+        // Normalize href by comparing without the hash (#) and query parameters
+        if (this.href.split(/[?#]/)[0] === location.href.split(/[?#]/)[0]) {
+          // Add 'active' to the closest <li> parent
+          $(this).closest('li').addClass('active');
+        }
+      });
+      // Ensure all dropdowns are closed on page load (if using Bootstrap or similar)
+      $('.dropdown-menu').removeClass('show'); // Use 'collapse' if needed
+    });
+  </script>
+
+  
+  <!-- Page Specific JS File -->
+  <script src="{% static 'adminapp/assets/js/page/toastr.js' %}"></script>
+  <!-- Template JS File -->
+  <script src="{% static 'adminapp/assets/js/scripts.js' %}"></script>
+  <!-- Custom JS File -->
+  <script src="{% static 'adminapp/assets/js/custom.js' %}"></script>
+  <script src="{% static 'adminapp/assets/bundles/apexcharts/apexcharts.min.js' %}"></script>
+  <script src="{% static 'adminapp/assets/js/page/index.js' %}"></script>
+  {% comment %} <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script> {% endcomment %}
+  
+  <script>
+    "use strict";
+    $("#toastr-2").click(function () {
+      iziToast.success({
+        title: 'Hello, world!',
+        message: 'This awesome plugin is mst',
+        position: 'topRight'
+      });
+    });
+
+    $("#toastr-4").click(function () {
+      iziToast.error({
+        title: 'Hello, world!',
+        message: 'This awesome plugin is made by iziToast',
+        position: 'topRight'
+      });
+    });
+  </script>
+  <script>
+    const dateFields = document.querySelectorAll('input[type="date"]');
+    dateFields.forEach(field => {
+      if (!field.value) {
+        field.value = new Date().toISOString().split('T')[0];
+      }
+    });
+  </script>
+
+</body>
+
+
+<!-- index.html  21 Nov 2019 03:47:04 GMT -->
+</html>

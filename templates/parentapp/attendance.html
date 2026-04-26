@@ -1,0 +1,353 @@
+{% extends 'parentapp/master.html' %}
+{% load static %} 
+{% load custom_filters %}
+{% block content %} 
+  
+  <style>
+    body{
+      overflow-x: hidden;
+    }
+    .table tr td {
+      width: 150px;
+    }
+
+    .table tr th {
+      background-color: #993399 !important;
+      color: white !important;
+    }
+
+    table>:not(caption)>*>* {
+      padding: .5rem .5rem;
+      color: var(--bs-table-color-state, var(--bs-table-color-type, var(--bs-table-color)));
+      background: rgba(153, 51, 153, 0.142) !important;
+      border-bottom-width: var(--bs-border-width);
+      box-shadow: inset 0 0 0 9999px var(--bs-table-bg-state, var(--bs-table-bg-type, var(--bs-table-accent-bg)));
+    }
+
+    .table-striped>tbody>tr:nth-of-type(odd)>* {
+      --bs-table-bg-type: rgba(153, 51, 153, 0.142) !important;
+    }
+
+    .table-striped {
+      width: 70%;
+    }
+
+    table tbody tr td,
+    table thead tr th {
+      color: #993399 !important;
+    }
+
+    /* Override Bootstrap Modal Backdrop */
+    .modal-backdrop.show {
+      background-color: rgba(0, 0, 0, 0.3) !important;
+    }
+
+    /* Add transparency to modal content */
+    .modal-content {
+      background: rgba(255, 255, 255, 0.85);
+      /* Semi-transparent white */
+      border-radius: 10px;
+      /* Optional: for rounded corners */
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      /* Optional: subtle shadow */
+    }
+
+    /* Allow background content visibility */
+    body.modal-open {
+      background-color: transparent !important;
+      /* overflow: hidden; */
+      /* Prevent scrolling when modal is open */
+    }
+
+    .calendar {
+      width: 400px;
+      text-align: center;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #monthYear {
+      margin: 0 auto;
+      font-size: 1.5rem;
+    }
+
+    .days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      margin-top: 10px;
+    }
+
+    /* .dates div:hover{
+      background-color: #993399 !important;
+      color: white;
+    } */
+
+    .days div {
+      font-weight: bold;
+    }
+
+    .dates {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      margin-top: 5px;
+    }
+
+    .dates div {
+      padding: 10px;
+      text-align: center;
+      border: 1px solid #ddd;
+      cursor: pointer;
+    }
+
+    .dates div.empty {
+      background-color: #f9f9f9;
+      cursor: default;
+    }
+
+    .bg-info1 {
+      background-color: #d1ecf1;
+      /* Light blue */
+      border: 1px solid #bee5eb !important;
+    }
+
+    .bg-brown1 {
+      background-color: #f5e6ca;
+      /* Light brown */
+      border: 1px solid #d7bb99 !important;
+    }
+
+    .bg-danger1 {
+      background-color: #f8d7da;
+      /* Light red */
+      border: 1px solid #f5c6cb !important;
+    }
+
+    .bg-success1 {
+      background-color: #d4edda;
+      /* Light green */
+      border: 1px solid #c3e6cb !important;
+    }
+    .bg-secondary2 {
+      background-color:rgba(11, 11, 11, 0.1) !important;
+      /* Light green */
+      border: 1px solidrgba(126, 128, 130, 0.1) !important;
+    }
+    .bg-warning1 {
+      background-color:rgb(255, 237, 210) !important;  /* Orange for late */
+      border: 1px solidrgb(239, 213, 173) !important;
+    }
+  </style>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" />
+
+  <!-- Section 1 Start -->
+  <div class="container-fluid page-header py-5 wow fadeIn position-relative" data-wow-delay="0.1s">
+    <div class="img-bg position-absolute "></div>
+    <div class="container text-center py-5">
+      <h1 class="display-2 text-white mb-4">Attendance</h1>
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb justify-content-center mb-0">
+        </ol>
+      </nav>
+    </div>
+  </div>
+  <!-- Section 1 End -->
+
+  <!-- Section 2 Start -->
+  <div class="container-fluid py-5 about bg-light d-flex justify-content-center flex-column">
+    <div class="mx-auto text-center wow fadeIn" data-wow-delay="0.1s" style="max-width: 700px;">
+      <h4 class="text-primary1 mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius">
+        Attendance</h4>
+      {% comment %} <h1 class="mb-5 display-3 text-dark1">Daily Attendance Overview</h1> {% endcomment %}
+    </div>
+    <div class="calendar w-100">
+      <div class="header mb-5 d-flex flex-column align-items-center">
+        <div class="d-flex justify-content-center align-items-center mb-3">
+          <button id="prev" class="btn btn-primary1 text-white me-2">&laquo;</button>
+          <button id="today" class="btn btn-primary1 text-white mx-2">Current</button>
+          <button id="next" class="btn btn-primary1 text-white ms-2">&raquo;</button>
+        </div>
+        <h2 id="monthYear" class="fs-2 fw-bold text-primary1 text-center"></h2>
+      </div>
+      <div class="days">
+        <div>Sun</div>
+        <div>Mon</div>
+        <div>Tue</div>
+        <div>Wed</div>
+        <div>Thu</div>
+        <div>Fri</div>
+        <div>Sat</div>
+      </div>
+      <div id="dates" class="dates"></div>
+    </div>
+  </div>
+
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  
+
+
+
+  <script>
+    let currentMonth = new Date().getMonth() + 1; 
+    let currentYear = new Date().getFullYear();
+    console.log("currentMonth",currentMonth);
+    console.log("currentYear",currentYear);
+
+    function updateCalendar(month, year) {
+      const monthYearElement = document.getElementById('monthYear');
+      const datesElement = document.getElementById('dates');
+      monthYearElement.innerHTML = `${calendarMonthName(month)} ${year}`;
+  
+      $.ajax({
+        url:"{% url 'parentapp:parent_attendance' %}",     
+        data: {'month': month, 'year': year},  
+        dataType: 'json',
+        type: 'GET',                                                                                                                                                                                                
+     
+        success: function (res) {
+          const attendanceData = res.attendance_data;
+          const numDaysInMonth = res.num_days_in_month;
+          const firstDayOfMonth = new Date(year, month - 1, 1).getDay();
+          datesElement.innerHTML = generateCalendarHTML(attendanceData, numDaysInMonth, firstDayOfMonth);
+        } 
+     });
+    }
+  
+    function calendarMonthName(month) {
+      const months = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ];
+      return months[month - 1];
+    }
+
+    function generateCalendarHTML(attendanceData, numDaysInMonth, firstDayOfMonth) {
+      let html = '';
+      console.log('attendanceData',attendanceData);
+      console.log('numDaysInMonth',numDaysInMonth);
+      console.log('firstDayOfMonth',firstDayOfMonth);
+      for (let i = 0; i < firstDayOfMonth; i++) {
+        html += '<div class="empty"></div>';
+      }
+
+      for (let day = 1; day <= numDaysInMonth; day++) {
+        const dayData = attendanceData[day] || {};
+        const status = dayData.status;
+        let statusClass = 'empty';  // Default to empty if no status available
+
+        // Add class based on attendance status
+        if (status === 'present' || status === 1) {
+            statusClass = 'bg-success1';  // Green for present
+        } else if (status === 'absent' || status === 0) {
+            statusClass = 'bg-danger1';  // Red for absent
+          } else if (status === 'late') {
+            statusClass = 'bg-warning1';  // Orange for late
+        } else if (status === 'holiday') {
+            statusClass = 'bg-secondary2';  // Gray for holiday
+        }
+
+        const title = dayData.remark || '';
+
+        html += `<div class="${statusClass}" title="${title}">${day}</div>`;
+    }
+    
+    return html;
+    }
+  
+    document.getElementById('prev').addEventListener('click', function() {
+      console.log("prev button clicked.........")
+      if (currentMonth === 1) {
+        currentMonth = 12;
+        currentYear -= 1;
+      } else {
+        currentMonth -= 1;
+      }
+      updateCalendar(currentMonth, currentYear);
+    });
+  
+    document.getElementById('next').addEventListener('click', function() {
+      console.log("next button clicked.........")
+      if (currentMonth === 12) {
+        currentMonth = 1;
+        currentYear += 1;
+      } else {
+        currentMonth += 1;
+      }
+      updateCalendar(currentMonth, currentYear);
+    });
+
+    document.getElementById('today').addEventListener('click', function() {
+      // Reset to the current month and year
+      currentMonth = new Date().getMonth() + 1;  // Current month (1-based)
+      currentYear = new Date().getFullYear();  // Current year
+      
+      updateCalendar(currentMonth, currentYear);
+    });
+  
+    updateCalendar(currentMonth, currentYear);
+  </script>
+ 
+  
+
+
+{% comment %} single month data fetched code  {% endcomment %}
+
+{% comment %} <script>
+    // Get attendance data and number of days in the month from Django context
+    const attendanceData = {{ attendance_data|safe }};
+    const numDaysInMonth = {{ num_days_in_month }};
+    const currentMonth = "{{ current_month }}"; // Pass the current month name to JavaScript
+  
+    // Function to generate the calendar
+    function generateCalendar(monthYear) {
+      const monthYearElement = document.getElementById('monthYear');
+      const datesElement = document.getElementById('dates');
+      
+      // Set the month year heading
+      monthYearElement.innerHTML = monthYear;
+  
+      // Generate empty slots for the first week
+      let datesHTML = '';
+      const startDay = new Date(new Date().getFullYear(), new Date().getMonth(), 1).getDay(); // First day of the month
+      
+      // Add empty divs for the initial days of the week that don't belong to the current month
+      for (let i = 0; i < startDay; i++) {
+        datesHTML += `<div class="empty"></div>`; // Empty slot for the start of the month
+      }
+  
+      // Generate days for the current month
+      for (let day = 1; day <= numDaysInMonth; day++) {
+        let statusClass = ''; // To define different colors for the attendance status
+        const attendance = attendanceData[day];
+  
+        if (attendance) {
+          if (attendance.status === 'present') {
+            statusClass = 'bg-success1'; // Green background for present
+          } else if (attendance.status === 'absent') {
+            statusClass = 'bg-danger1'; // Red background for absent
+          } else if (attendance.status === 'late') {
+            statusClass = 'bg-brown1'; // Brown background for late
+          }
+  
+          datesHTML += `<div class="${statusClass}" title="${attendance.remark}">${day}</div>`;
+        } else {
+          datesHTML += `<div>${day}</div>`; // Default background for days without attendance
+        }
+      }
+  
+      datesElement.innerHTML = datesHTML; // Add the days to the calendar
+    }
+  
+    // Initial call to generate the calendar with the current month
+    generateCalendar(currentMonth);
+</script> {% endcomment %}
+ 
+
+{% endblock %}

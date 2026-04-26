@@ -1,0 +1,203 @@
+{% extends "adminapp/master.html" %}
+{% load static %} 
+{% block content %} 
+
+  <section class="section">
+    <div class="section-body">
+      <div class="row">
+        <div class="col-12 col-md-12 col-lg-12">
+          <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h3>Blog List</h3>
+              <div class="section-title align-middle">
+                <a class="btn btn-primary" href="{% url 'adminapp:blog_add' %}">Add Blog</a>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table table-sm" id="report-table" class="table table-striped table-bordered table-hover dataTable no-footer"
+                id="user_datatable_ajax" role="grid" aria-describedby="user_datatable_ajax_info">
+                  <thead>
+                    <tr>
+                      <th scope="col">#</th>
+                      <th scope="col">Date</th>
+                      <th scope="col">Title</th>
+                      <th scope="col">Description</th>
+                      <th scope="col">Image</th>
+                      <th scope="col">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="report-table">
+                    
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  {% comment %} ------------------------------DELETE MODAL ----------------------------------------------  {% endcomment %}
+
+  <div class="modal fade" id="deleteConfirmationModal" tabindex="-1" role="dialog"
+  aria-labelledby="deleteConfirmationModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title" id="deleteConfirmationModalLabel">Confirm Delete</h5>
+              <button type="button" class="close" onclick="showCancelConfirmationModal()" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+              </button>
+          </div>
+          <div class="modal-body">
+              Are you sure you want to delete this Blog ?
+          </div>
+          <div class="modal-footer">
+            <form id="deleteForm" method="post">
+              {% csrf_token %}
+              <button type="button" class="btn btn-secondary" onclick="showCancelConfirmationModal()">Cancel</button>
+              <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
+          </div>
+      </div>
+  </div>
+  </div>
+
+<script>
+    function showDeletemodal(itemId) {
+        console.log('Delete button clicked');
+        console.log(itemId);
+        var deleteUrl = "/adminapp/blog_delete/" + itemId + "/";
+        $('#deleteForm').attr('action', deleteUrl);
+        $('#deleteConfirmationModal').modal('show');
+        }
+        function showCancelConfirmationModal() {
+        $('#deleteConfirmationModal').modal('hide');
+    }
+</script>
+
+
+<script>
+  $('#report-table').DataTable({
+      responsive: true,
+      searching: true,  // Enable the search feature
+      paging: true,  // Enable pagination
+      pageLength: 10,   // Set the default number of rows per page
+      lengthChange: true,
+      // Ajax for pagination
+      processing: true,
+      serverSide: true,
+      ajax: {
+          url: '{% url "adminapp:blogajax" %}',
+          type: 'GET',
+      },
+      columns: [
+          { data: 'id', name: 'id'},
+          { data: 'date', name: 'date' },
+          { data: 'title', name: 'title' },
+          { data: 'description', name: 'description' },
+          { data: 'image', name: 'image',
+          render: function(data, type, row) {
+            if (data) {
+                return `<img src="${data}" alt="Image" style="width: 100px; height: 100px;">`;
+            }
+            return '';  // Return empty if no image data
+          }  
+          },
+          {
+            data: 'actions',
+            name: 'actions',
+            orderable: false, // Disable sorting for Actions
+            searchable: false // Disable search for Actions
+          }
+      ],
+      language: {
+        lengthMenu: "Show _MENU_ entries",
+        info: "Showing _START_ to _END_ of _TOTAL_ entries",
+        infoEmpty: "No entries available",
+        paginate: {
+            previous: "Previous",
+            next: "Next"
+        }
+      },
+      dom: 'Bfrtip',  // Use Bootstrap's Table style with the Buttons control
+      buttons: [
+      {
+        extend: 'copy',
+        text: '<i class="fas fa-copy"></i>', 
+        titleAttr: 'Copy',
+        filename: function() {
+          return 'Lily_Lotus-Blog_List';
+        },
+        title: function() {
+          return 'Blog List';
+        },
+        exportOptions: {
+          columns: [0,1,2,3]  
+        }
+      },
+      {
+        extend: 'csv',
+        text: '<i class="fas fa-file-csv"></i>', 
+        titleAttr: 'CSV',
+        filename: function() {
+          return 'Lily_Lotus-Blog_List';
+        },
+        title: function() {
+          return 'Blog List';
+        },
+        exportOptions: {
+          columns: [0,1,2,3]  
+        }
+      },
+      {
+        extend: 'excel',
+        text: '<i class="fas fa-file-excel"></i>', 
+        titleAttr: 'Excel',
+        filename: function() {
+          return 'Lily_Lotus-Blog_List';
+        },
+        title: function() {
+          return 'Blog List';
+        },
+        exportOptions: {
+          columns: [0,1,2,3]  
+        }
+      },
+      {
+        extend: 'pdf',
+        text: '<i class="fas fa-file-pdf"></i>', 
+        titleAttr: 'PDF',
+        filename: function() {
+          return 'Lily_Lotus-Blog_List';
+        },
+        title: function() {
+          return 'Blog List';
+        },
+        exportOptions: {
+          columns: [0,1,2,3]  
+        }
+      },
+      {
+        extend: 'print',
+        text: '<i class="fas fa-print"></i>', 
+        titleAttr: 'Print',
+        filename: function() {
+          return 'Lily_Lotus-Blog_List';
+        },
+        title: function() {
+          return 'Blog List';
+        },
+        exportOptions: {
+          columns: [0,1,2,3]  
+        }
+      }
+        
+      ]
+  });
+</script>
+
+{% endblock %}

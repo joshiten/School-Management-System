@@ -1,0 +1,225 @@
+{% extends "adminapp/master.html" %}
+{% load static %} 
+{% block content %} 
+
+  <section class="section">
+    <div class="section-body">
+      <div class="row">
+        <div class="col-12 col-md-12 col-lg-12">
+          <div class="card">
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %} 
+            <div class="card-header pt-3">
+                <h3><span><a class = "text-decoration-none" href="{% url 'adminapp:staff_list' %}"><span class="icon-preview">
+                  <i class="fas fa-arrow-left"></i>
+              </span></a></span>Staff Update</h3>
+            </div>
+            <div class="card-body row">
+                <div class="form-group col-4">
+                    <label>Staff Code</label>
+                    <input type="hidden" name="staff_code" value="{{ form.staff_code.value }}">
+                    <input type="number" name="staff_code" value="{{form.staff_code.value }}" disabled class="form-control" placeholder="Enter Staff Code"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>First Name</label>
+                    <input type="text" name="first_name" value="{{form.first_name.value}}" placeholder="Enter First Name"   class="form-control">
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Last Name</label>
+                    <input type="text" name="last_name" value="{{form.last_name.value}}" placeholder="Enter Last Name"   class="form-control">
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Email Address</label>
+                    <input type="email" name="email" value="{{form.email.value}}" placeholder="Enter Email Address"   class="form-control">
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Profile Image</label>{% if form.image.value %} {{form.image.value.url}} {% endif %}
+                    <input type="file" name="image" value="{{form.image.value}}" class="form-control">
+                </div>
+                
+                <div class="form-group col-4">
+                    <label>Birth Date</label>
+                    <input type="date" name="birthdate" value="{{form.birthdate.value|date:'Y-m-d'}}"   class="form-control">
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Phone</label>
+                    <input type="number" name="phone" value="{{form.phone.value}}" placeholder="Enter Phone"   class="form-control">
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Alternate Phone</label>
+                    <input type="number" name="phone2" value="{{form.phone2.value}}" placeholder="Enter Alternate Phone"   class="form-control">
+                </div>
+                
+                <div class="form-group col-4">
+                    <label>Education</label>
+                    <select class="form-control" name="education"  >
+                        <option value="">Select One</option>
+                        <option {% if form.education.value == "SSC" %} selected {% endif %} value="SSC">SSC</option>
+                        <option {% if form.education.value == "HSC" %} selected {% endif %} value="HSC">HSC</option>
+                        <option {% if form.education.value == "Bachelors" %} selected {% endif %} value="Bachelors">Bachelors</option>
+                        <option {% if form.education.value == "Graduate" %} selected {% endif %} value="Graduate">Graduate</option>
+                        <option {% if form.education.value == "Post Graduate" %} selected {% endif %} value="Post Graduate">Post Graduate</option>
+                        <option {% if form.education.value == "Masters" %} selected {% endif %} value="Masters">Masters</option>
+                        <option {% if form.education.value == "Phd" %} selected {% endif %} value="Phd">Phd</option>
+                    </select>                
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Addhar Image</label>{% if form.aadhar_image.value %} {{form.aadhar_image.value.url}} {% endif %}
+                    <input type="file" name="aadhar_image" value="{{form.aadhar_image.value}}"  class="form-control">
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Degree Image</label>{% if form.degree_image %} {{form.degree_image.value.url}} {% endif %}
+                    <input type="file" name="degree_image" value="{{form.degree_image.value}}" class="form-control" >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Father Name</label>
+                    <input type="text" name="father_name" value="{{form.father_name.value}}" placeholder="Enter Father Name"   class="form-control">
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Mother Name</label>
+                    <input type="text" name="mother_name" value="{{form.mother_name.value}}" placeholder="Enter Mother Name"   class="form-control">
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Joining Date</label>
+                    <input type="date" name="joiningdate" value="{{form.joiningdate.value|date:'Y-m-d'}}" class="form-control"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Nationality</label>
+                    <select class="form-control" name="nationality"  >
+                        {% for ab in nationality %}
+                        <option {% if form.nationality.value == ab.id %} selected {% endif %} value="{{ab.id}}">{{ab.name}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Caste</label>
+                    <select class="form-control" name="caste"  >
+                        {% for ab in caste %}
+                        <option {% if form.caste.value == ab.id %} selected {% endif %} value="{{ab.id}}">{{ab.name}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Religion</label>
+                    <select class="form-control" name="religion"  >
+                        {% for ab in religion %}
+                        <option {% if form.religion.value == ab.id %} selected {% endif %} value="{{ab.id}}">{{ab.name}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Blood Group</label>
+                    <select class="form-control" name="bloodgroup"  >
+                        {% for ab in bloodgroup %}
+                        <option {% if form.bloodgroup.value == ab.id %} selected {% endif %} value="{{ab.id}}">{{ab.name}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Designation</label>
+                    <select class="form-control" name="designation"  >
+                        {% for ab in designation %}
+                        <option {% if form.designation.value == ab.id %} selected {% endif %} value="{{ab.id}}">{{ab.name}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Maritial Status</label>
+                    <select class="form-control" name="maritial_status"  >
+                        <option value="">Select One</option>
+                        <option {% if form.maritial_status.value == "Single" %} selected {% endif %} value="Single">Single</option>
+                        <option {% if form.maritial_status.value == "Married" %} selected {% endif %} value="Married">Married</option>
+                        <option {% if form.maritial_status.value == "Divorced" %} selected {% endif %} value="Divorced">Divorced</option>
+                        <option {% if form.maritial_status.value == "Widowed" %} selected {% endif %} value="Widowed">Widowed</option>
+                    </select>                
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Adress</label>
+                    <textarea class="form-control" name="address" placeholder="Enter Address">{{form.address.value}}</textarea>
+                </div>
+
+                <div class="form-group col-4">
+                    <label class="custom-switch mt-2">
+                        <input type="checkbox" name="is_permanent" class="custom-switch-input" {% if form.is_permanent.value == True %} checked {% endif %}>
+                        <span class="custom-switch-indicator"></span>
+                        <span class="custom-switch-description">Is Address Permanent ?</span>
+                      </label>
+                </div>
+
+                <div class="form-group col-4" id="tempAddressDiv" style="display: none;">
+                    <label>Temporary Adress</label>
+                    <textarea class="form-control" placeholder="Enter Temporary Address"> name="temp_address">{{form.temp_address.value}}</textarea>
+                </div>
+
+            </div>
+            <div class="card-footer text-right">
+              <button class="btn btn-primary mr-1" type="submit">Submit</button>
+              <a href="{% url 'adminapp:staff_list' %}" class="btn btn-danger">Close</a>
+            </div>
+          </form>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <script>
+    $(document).ready(function () {
+        toggleTemporaryAddress();
+    
+        $("input[name='is_permanent']").change(function () {
+            toggleTemporaryAddress();
+        });
+    
+        function toggleTemporaryAddress() {
+            if ($("input[name='is_permanent']").prop("checked")) {
+                $("#tempAddressDiv").hide(); 
+            } else {
+                $("#tempAddressDiv").show(); 
+            }
+        }
+    });
+    
+  </script>
+
+  
+{% comment %} ------------------------- Image upload alert script ---------------------- {% endcomment %}
+<script>
+    function validateImageSize(input) {
+        const maxKB = 50;
+        const file = input.files[0];
+        if (file && file.size > maxKB * 1024) {
+            alert("Image must be less than " + maxKB + " KB.");
+            input.value = "";
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('input[type="file"]').forEach(input => {
+            input.addEventListener('change', () => validateImageSize(input));
+        });
+    });
+</script>
+
+{% endblock %}

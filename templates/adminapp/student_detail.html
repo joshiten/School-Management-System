@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+    {% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .receipt {
+            width: 950px;
+            margin: 20px ;
+            {% comment %} padding: 20px; {% endcomment %}
+            border: 2px solid black;
+        }
+        .header {
+            text-align: center;
+            font-weight: bold;
+            font-size: 65px;
+            color: #9bb931;
+            /* font-size: 55px;   */
+            margin-bottom : 0px;
+            
+        }
+        .sub-header {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 7px;
+            color: black;
+            text-decoration: none;
+            margin-top: 0px;
+            text-align: right;
+            position: absolute;
+            right: 250px;
+        }
+        .logo{
+            height: 170px;
+            width: 170px;
+            margin: 50px;
+        }
+        .head{
+            display: flex;
+        }
+        .head-content{
+            width: 100%;
+            margin-top: 30px;
+            /* text-align: center; */
+        }
+        .address {
+            font-size: 12px;
+            text-transform: none;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .address p{
+            margin: 5px;
+        }
+        .receipt-title{
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+            text-transform: uppercase;
+        }
+        
+        .details{
+            display: flex;
+            justify-content: space-between;
+            padding: 30px;
+        }
+        .image img{
+            height: 150px;
+            width: 150px;
+            /* border-radius: 50%; */
+            margin: 10px;
+        }
+        .image{
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+        }
+    </style>
+</head>
+<body>
+    <div class="receipt">
+        <div class="head">
+            <img class="logo" src="{% static 'parentapp/images/lilylogo.svg' %}" alt="">
+            <div class="head-content">
+                <div class="header">Lily<span style="color: #f38a53;"> Lotus</span></div>
+                <div class="sub-header">Preschool</div>
+                <div class="address">
+                    <p>Vitthal Park Society, Malgodown Rd, Shraddhadip Society, Mehsana</p>
+                    <p>Call : 9737370996</p>
+                </div>
+            </div>
+        </div>
+        <div  class="receipt-title">Student Details</div>
+        <div class="details">
+            <div class="info">
+                <p><strong>Name: </strong> {{student.first_name}} {{student.last_name}}</p>
+                <p><strong>Std: </strong>{{student.standard.name}}</p>
+                <p><strong>Roll No.: </strong>{{student.roll_number}}</p>
+                <p><strong>G.R No.: </strong>{{student.gr_number}}</p>
+                <p><strong>D.O.B: </strong>{{student.birth_date}}</p>
+                <p><strong>Address: </strong>{{student.address}}</p>
+                <p><strong>First Parent Name: </strong>{{student.firstparent_name}} {{student.last_name}}</p>
+                <p><strong>Second Parent Name: </strong> {{student.seconparent_name}} {{student.last_name}}</p>
+                <p><strong>First Parent Email: </strong> {{student.firstparent_email}} </p>
+                <p><strong>Second Parent Email: </strong> {{student.secondparent_email}} </p>
+                <p><strong>First Parent Phone: </strong> {{student.firstparent_phone}} </p>
+                <p><strong>Second Parent Phone: </strong> {{student.secondparent_phone}} </p>
+                <p><strong>Caste: </strong> {{student.caste.name}} </p>
+                <p><strong>Religion: </strong> {{student.religion.name}} </p>
+                <p><strong>Blood Group: </strong> {{student.bloodgroup.name}} </p>
+            </div>
+            <div class="image">
+                {% if student.image %}
+                <img src="{{student.image.url}}" alt="">
+                {% else %}
+                Not Available
+                {% endif %}
+                {% if student.aadhar_image %}
+                <img src="{{student.aadhar_image.url}}" alt="No Image">
+                {% else %}
+                Not Available
+                {% endif %}
+                {% if student.birth_certificate %}
+                <img src="{{student.birth_certificate.url}}" alt="">
+                {% else %}
+                Not Available
+                {% endif %}
+            </div>
+        </div>
+ 
+</body>
+</html>

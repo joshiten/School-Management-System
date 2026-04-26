@@ -1,0 +1,91 @@
+{% extends "adminapp/master.html" %}
+{% load static %} 
+{% block content %} 
+
+  <section class="section">
+    <div class="section-body">
+      <div class="row">
+        <div class="col-12 col-md-12 col-lg-12">
+          <div class="card">
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %} 
+            <div class="card-header pt-3">
+              <h3><span><a class = "text-decoration-none" href="{% url 'adminapp:userabout_list' %}"><span class="icon-preview">
+                <i class="fas fa-arrow-left"></i>
+              </span></a></span>User-About Update</h3>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label>About Title</label>
+                <input type="text" name="title" value="{{userabout_data.title}}" class="form-control" placeholder="Enter About Title"  >
+              </div>
+
+              <div class="form-group">
+                <label>Video Background Image</label>
+                <span>Currently : {{userabout_data.video_image}}</span>
+                <input type="file" name="video_image" value="{{userabout_data.video_image}}" class="form-control" >
+              </div>
+
+              <div class="form-group">
+                <label>What We DO-Image</label>
+                <span>Currently : {{userabout_data.wedo_image}}</span>
+                <input type="file" name="wedo_image" value="{{userabout_data.wedo_image}}" class="form-control" >
+              </div>
+
+              <div class="form-group">
+                <label>Video URL</label>
+                <input type="text" name="video_url" value="{{userabout_data.video_url}}" class="form-control" placeholder="Enter Video URL"  >
+              </div>
+
+              <div class="form-group">
+                <label>About Description</label>
+                <input type="text" name="text" value="{{userabout_data.text}}" class="form-control" placeholder="Enter About Description"  >
+              </div>
+
+              <div class="form-group">
+                <label>Mission Title</label>
+                <input type="text" name="mission_title" value="{{userabout_data.mission_title}}" class="form-control" placeholder="Enter Mission Title"  >
+              </div>
+
+              <div class="form-group">
+                <label>Mission Description</label>
+                <input type="text" name="mission" value="{{userabout_data.mission}}" class="form-control" placeholder="Enter Mission Description"  >
+              </div>
+
+              <div class="form-group">
+                <label>Mission Image</label>
+                <span>Currently : {{userabout_data.mission_image}}</span>
+                <input type="file" name="mission_image" value="{{userabout_data.mission_image.url}}" class="form-control" placeholder="Enter Occupation" >
+              </div>
+
+              <div class="form-group">
+                <label>Vision Title</label>
+                <input type="text" name="vision_title" value="{{userabout_data.vision_title}}" class="form-control" placeholder="Enter Mission Title"  >
+              </div>
+
+              <div class="form-group">
+                <label>Vision Description</label>
+                <input type="text" name="vision" value="{{userabout_data.vision}}" class="form-control" placeholder="Enter Mission Description"  >
+              </div>
+
+              <div class="form-group">
+                <label>Vision Image</label>
+                <span>Currently : {{userabout_data.vision_image}}</span>
+                <input type="file" name="vision_image" value="{{userabout_data.vision_image.url}}" class="form-control" placeholder="Enter Occupation" >
+              </div>
+
+              
+            </div>
+            <div class="card-footer text-right">
+              <button class="btn btn-primary mr-1" type="submit">Submit</button>
+              <a href="{% url 'adminapp:userabout_list' %}" class="btn btn-danger">Close</a>
+            </div>
+          </form>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+{% endblock %}

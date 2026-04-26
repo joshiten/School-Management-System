@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+{% load static %} 
+
+
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Parent Portal</title>
+
+
+
+    <!-- Bootstrap Styles -->
+
+    <link rel="stylesheet" href="{% static 'parentapp/bootstrap/scss/bootstrap-grid.css' %}">
+
+    <link rel="stylesheet" href="{% static 'parentapp/bootstrap/scss/bootstrap-grid.css.map' %}">
+
+    <link rel="stylesheet" href="{% static 'parentapp/bootstrap/scss/bootstrap-grid.min.css' %}">
+
+    <link rel="stylesheet" href="{% static 'parentapp/bootstrap/scss/bootstrap-grid.min.css.map' %}">
+
+    <link rel="stylesheet" href="{% static 'parentapp/bootstrap/scss/bootstrap-reboot.css' %}">
+
+    <link rel="stylesheet" href="{% static 'parentapp/bootstrap/scss/bootstrap-reboot.css.map' %}">
+
+    <link rel="stylesheet" href="{% static 'parentapp/bootstrap/scss/bootstrap.min.css' %}">
+
+    <link rel='shortcut icon' type='image/x-icon' href="{% static 'parentapp/images/lilylogo.svg' %}"/>
+
+
+
+    
+
+    <!-- Fonts Links -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet"> 
+
+
+
+    <!-- OWl Carousel links -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+
+
+
+
+
+    <!-- Icon Font Stylesheet -->
+
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+
+
+    <!-- Template Style -->
+
+    <link rel="stylesheet" href="{% static 'parentapp/css/style.css' %}">
+
+    {% comment %} -----------------TOAST_MESSAGES--------------------------- {% endcomment %}
+
+    <style>
+
+        {% comment %} body {
+
+        display: grid;
+
+        place-items: center;
+
+        min-height: 100vh;
+
+        margin: 0;
+
+      } {% endcomment %}
+
+    
+
+      #toast {
+
+        display: flex;
+
+        align-items: center;
+
+        max-width: 400px;
+
+        width: fit-content;
+
+        padding: 10px 14px;
+
+        position: absolute;
+
+        border-radius: 5px;
+
+        overflow: hidden;
+
+        background: white;
+
+        box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+
+        z-index: 5;
+
+        top: 5px;
+
+        left: 50%;
+
+        transform: translateX(-50%);
+
+      }
+
+    
+
+      #icon-wrapper{
+
+        width: 30px;
+
+        height: 30px;
+
+        background: var(--secondary);
+
+        border-radius: 5px;
+
+        box-sizing: border-box;
+
+        padding: 5px;
+
+      }
+
+    
+
+      #icon {
+
+        background: var(--primary);
+
+        border-radius: 50%;
+
+        height: 100%;
+
+        width: 100%;
+
+        position: relative;
+
+      }
+
+      #icon::before, #icon::after {
+
+        position: absolute;
+
+        content: "";
+
+        background: var(--secondary);
+
+        border-radius: 5px;
+
+        top: 50%;
+
+        left: 50%;
+
+      }
+
+    
+
+      #toast-message {
+
+        padding: 5px 20px 5px 10px;
+
+      }
+
+      #toast-message h4, #toast-message p {
+
+        margin: 0;
+
+        line-height: 1.2em;
+
+      }
+
+      #toast-message h4 {
+
+        font-size: 14px;
+
+        font-weight: 600;
+
+        letter-spacing: .05em;
+
+        color: #404040;
+
+      }
+
+      #toast-message p {
+
+        font-size: 10px;
+
+        font-weight: 300;
+
+        letter-spacing: .05em;
+
+        color: #606060;
+
+      }
+
+    
+
+      #toast-close {
+
+        position: relative;
+
+        padding: 12px;
+
+        border: none;
+
+        border-radius: 5px;
+
+        cursor: pointer;
+
+        background: rgba(0,0,0,0);
+
+        transition: background 0.2s ease-in-out;
+
+      }
+
+      #toast-close:hover {
+
+        background: rgba(0,0,0,0.1);
+
+      }
+
+      #toast-close::before, #toast-close::after {
+
+        position: absolute;
+
+        content: '';
+
+        height: 12px;
+
+        width: 1px;
+
+        border-radius: 5px;
+
+        background: #606060;
+
+        top: 50%;
+
+        left: 50%;
+
+        transition: background 0.2s ease-in-out;
+
+      }
+
+      #toast-close:hover::before, #toast-close:hover::after {
+
+        background: #404040;
+
+      }
+
+      #toast-close::before {
+
+        transform: translate(-50%, -50%) rotate(45deg);
+
+      }
+
+      #toast-close::after {
+
+        transform: translate(-50%, -50%) rotate(-45deg);
+
+      }
+
+    
+
+      @keyframes close {
+
+        from {
+
+          top: 5px;
+
+          opacity: 1;
+
+          transform: translateX(-50%) scale(1);
+
+          visibility: visible;
+
+        }
+
+        to {
+
+          top: -25px;
+
+          opacity: 0;
+
+          transform: translateX(-50%) scale(0.5);
+
+          visibility: hidden;
+
+        }
+
+      }
+
+    
+
+      @keyframes open {
+
+        from {
+
+          top: -25px;
+
+          opacity: 0;
+
+          transform: translateX(-50%) scale(0.5);
+
+          visibility: hidden;
+
+        }
+
+        to {
+
+          top: 5px;
+
+          opacity: 1;
+
+          transform: translateX(-50%) scale(1);
+
+          visibility: visible;
+
+        }
+
+      }
+
+    
+
+      #timer {
+
+        width: 0%;
+
+        height: 4px;
+
+        background: var(--primary);
+
+        position: absolute;
+
+        bottom: 0;
+
+        left: 0;
+
+        border-top-right-radius: 5px;
+
+        box-shadow: 0 0 8px var(--primary);
+
+      }
+
+      .timer-animation {
+
+        animation: countdown 5s linear forwards;
+
+      }
+
+      @keyframes countdown {
+
+        from {
+
+          width: 100%;
+
+        } 
+
+        to {
+
+          width: 0%;
+
+        } 
+
+      }
+
+    
+
+      /* ----------------------- */
+
+      /* Success Styling         */
+
+      /* ----------------------- */
+
+      .success {
+
+        --primary: #2DD743;
+
+        --secondary: #E3FEE6;
+
+      }
+
+      .success #icon {
+
+        transform: rotate(-45deg);
+
+      }
+
+      .success  #icon::before{
+
+        width: 10px;
+
+        height: 3px;
+
+        transform: translate(calc(-50% + 1px), calc(-50% + 1px));
+
+      }
+
+      .success  #icon::after{
+
+        width: 3px;
+
+        height: 6px;
+
+        transform: translate(calc(-50% - 3px), calc(-50% - 1px));
+
+      }
+
+    
+
+    
+
+      /* ----------------------- */
+
+      /* Error Styling           */
+
+      /* ----------------------- */
+
+      .error {
+
+        --primary: #E63435;
+
+        --secondary: #FFEAEC;
+
+      }
+
+      .error  #icon::before{
+
+        width: 3px;
+
+        height: 3px;
+
+        transform: translate(-50%, calc(-50% + 4px));
+
+      }
+
+      .error  #icon::after{
+
+        width: 3px;
+
+        height: 7px;
+
+        transform: translate(-50%, calc(-50% - 2px));
+
+      }
+
+    
+
+    
+
+      main button {
+
+        padding: 0.6em 1.5em;
+
+        font-size: 18px;
+
+        border-radius: 5px;
+
+        cursor: pointer;
+
+      }
+
+    
+
+      #successBtn { 
+
+        border: 1px solid #2DD743; 
+
+        color: #2DD743;
+
+        background: #E3FEE6;
+
+      }
+
+    
+
+    
+
+    
+
+      #errorBtn { 
+
+        border: 1px solid #E63435; 
+
+        color: #E63435;
+
+        background: #FFEAEC;
+
+      }
+
+    
+
+    </style>
+
+</head>
+
+
+
+<body>
+
+    <!-- Spinner Start -->
+
+    <div id="spinner" class="show w-100 vh-100 bg-white position-fixed translate-middle top-50 start-50 d-flex align-items-center justify-content-center">
+
+        <div class="spinner-grow text-primary1" role="status"></div>
+
+    </div>
+
+    <!-- Spinner End -->
+
+
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            {% comment %} {{message}} {% endcomment %}
+
+            <section id="toast" class="{% if message.tags == 'success' %}success{% else %}error{% endif %}">
+
+                <div id="icon-wrapper">
+
+                <div id="icon"></div>
+
+                </div>
+
+                <div id="toast-message">
+
+                <h4>Status</h4>
+
+                <p>{{message}}</p>
+
+                </div>
+
+                <button id="toast-close"></button>
+
+                <div id="timer"></div>
+
+            </section>
+
+        {% endfor %}
+
+    {% endif %}
+
+ 
+
+    <!-- Navbar start -->
+
+    <div class="container-fluid border-bottom bg-white wow fadeIn" data-wow-delay="0.1s">
+
+        <div class="container topbar bg-primary1 d-none d-lg-block py-2" style="border-radius: 0 40px">
+
+            <div class="d-flex justify-content-between">
+
+                <div class="top-info ps-2">
+
+                    <small class="me-3"><i class="fas fa-map-marker-alt me-2 text-secondary1"></i> <a href="#" class="text-white text-decoration-none">{{basic_detail.address}}</a></small>
+
+                    <small class="me-3"><i class="fas fa-envelope me-2 text-secondary1"></i><a href="#" class="text-white text-decoration-none">{{basic_detail.email}}</a></small>
+
+                </div>
+
+                <div class="top-link pe-2"> 
+
+                    <a href="{{basic_detail.facebook_url}}" class="btn btn-light btn-sm-square rounded-circle"><i class="fab fa-facebook-f text-secondary1"></i></a>
+
+
+                    <a href="{{basic_detail.instagram_url}}" class="btn btn-light btn-sm-square rounded-circle"><i class="fab fa-instagram text-secondary1"></i></a>
+
+                    <a href="{{basic_detail.linkedin_url}}" class="btn btn-light btn-sm-square rounded-circle me-0"><i class="fab fa-linkedin-in text-secondary1"></i></a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <a href="{% url 'parentapp:parentindex' %}" class="navbar-brand p-0 position-absolute bg-light" style="z-index : 100">
+
+            <img src="{% static 'parentapp/images/lilylogo.svg' %}" class="logoimg bg-white w-100"  style = "height:190px">
+
+            {% comment %} <h1 class="text-primary1 display-6">Lily<span class="text-secondary1">Lotus</span></h1>  {% endcomment %}
+
+        </a>
+
+        <div class="container px-0 ">
+
+            <nav class="navbar navbar-light navbar-expand-xl p-3 w-100 ps-5 d-flex justify-content-end">
+
+                <!-- Navbar Toggler Button -->
+
+                <button class="navbar-toggler py-2 px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar">
+
+                    <span class="fa fa-bars text-primary1"></span>
+
+                </button>
+
+                
+
+                <!-- Offcanvas Menu -->
+
+                <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel" data-bs-scroll="true" >
+
+                    <div class="offcanvas-header">
+
+                        <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menu</h5>
+
+                        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+
+                    </div>
+
+                    <div class="offcanvas-body">
+
+                        <!-- Navbar Links -->
+
+                        <div class="navbar-nav mx-auto ">
+
+                            <a href="{% url 'parentapp:parentindex' %}" class="nav-item nav-link {% if request.resolver_match.view_name == 'parentapp:parentindex' %} active {% endif %}">Dashboard</a>
+
+                            <a href="{% url 'parentapp:parent_messages' %}" class="nav-item nav-link {% if request.resolver_match.view_name == 'parentapp:parent_messages' %} active {% endif %}">Message</a>
+
+                            <a href="{% url 'parentapp:parent_leavelist' %}" class="nav-item nav-link {% if request.resolver_match.view_name == 'parentapp:parent_leavelist' %} active {% endif %}">Leaves</a>
+
+                            <a href="{% url 'parentapp:parent_event' %}" class="nav-item nav-link {% if request.resolver_match.view_name == 'parentapp:parent_event' %} active {% endif %}">Events</a>
+
+                            <a href="{% url 'parentapp:parent_holiday' %}" class="nav-item nav-link {% if request.resolver_match.view_name == 'parentapp:parent_holiday' %} active {% endif %}">Holiday</a>
+
+                            <div class="nav-item dropdown {% if request.resolver_match.view_name == 'parentapp:parent_assignment' %} active 
+
+                                                          {% elif request.resolver_match.view_name == 'parentapp:parent_worksheet' %} active 
+
+                                                          {% elif request.resolver_match.view_name == 'parentapp:parent_syllabus' %} active 
+
+                                                          {% endif %}">
+
+                                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Student Material</a>
+
+                                <div class="dropdown-menu m-0 bg-secondary rounded-0">
+
+                                    <a href="{% url 'parentapp:parent_assignment' %}" class="nav-item nav-link">Assignments</a>
+
+                                    <a href="{% url 'parentapp:parent_worksheet' %}" class="nav-item nav-link">Worksheet</a>
+
+                                    <a href="{% url 'parentapp:parent_syllabus' %}" class="nav-item nav-link">Syllabus</a>
+
+                                </div>
+
+                            </div>
+
+                            <div class="nav-item dropdown {% if request.resolver_match.view_name == 'parentapp:parent_timetable' %} active 
+
+                                                          {% elif request.resolver_match.view_name == 'parentapp:parent_attendance' %} active 
+
+                                                          {% endif %}">
+
+                                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Student Details</a>
+
+                                <div class="dropdown-menu m-0 bg-secondary rounded-0">
+
+                                    <a href="{% url 'parentapp:parent_timetable' %}" class="nav-item nav-link">Time-Table</a>
+
+                                    <a href="{% url 'parentapp:parent_attendance' %}" class="nav-item nav-link">Attendance</a>
+
+                                </div>
+
+                            </div>
+
+                            <a href="{% url 'parentapp:parent_meal' %}" class="nav-item nav-link {% if request.resolver_match.view_name == 'parentapp:parent_meal' %} active {% endif %}">Meal Planner</a>
+
+                        </div>
+
+            
+
+                        <!-- Additional Content -->
+
+                        <div class="d-flex">
+
+                            <div id="phone-tada" class="d-flex align-items-center justify-content-center">
+
+                                <a href="{% url 'parentapp:parent_messages' %}" class="position-relative wow tada" data-wow-delay=".9s">
+
+                                    <i class="fa fa-user text-primary1 fa-2x me-4"></i>
+
+                                    <div class="position-absolute" style="top: -15px; left: 20px;">
+
+                                        <span class = "badge text-bg-secondary ">{{unseen_message_count}}</span>
+
+                                    </div>
+
+                                </a>
+
+                            </div>
+
+                            <div class="d-flex flex-column">
+
+                                <span class="text-primary1">{{student_detail.firstparent_name}}</span>
+
+                                <!-- <a href="#" class="text-decoration-none"><span class="text-dark">User Profile</span></a> -->
+
+                                <div class="nav-item dropdown">
+
+                                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">User Profile</a>
+
+                                    <div class="dropdown-menu m-0 bg-secondary rounded-0 p-2">
+
+                                        <a href="{% url 'parentapp:parent_profile' %}" class="nav-item nav-link mb-3">Profile</a>
+
+                                        <a href="{% url 'parentapp:parent_studentfee' %}" class="nav-item nav-link mb-3">Fees Details</a>
+
+                                        <a href="{% url 'parentapp:parent_gallery' %}" class="nav-item nav-link mb-3">Albums</a>
+
+                                        <a href="{% url 'parentapp:parent_studentfeedback' %}" class="nav-item nav-link mb-3">Feedback</a>
+
+                                        <form method="post" action="{% url 'adminapp:adminlogout' %}">
+
+                                            {% csrf_token %}
+
+                                            <button type="submit" class="nav-item nav-link mb-3">Logout</button>
+
+                                        </form>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </nav>
+
+            
+
+        </div>
+
+    </div>
+
+    <!-- Navbar End -->
+
+
+
+    {% block content %}
+
+    {% endblock %}
+
+    
+
+    <!-- Footer Start -->
+
+    <div class="container-fluid footer py-5 wow fadeIn" data-wow-delay="0.1s">
+
+        <div class="container py-5">
+
+            <div class="row g-5">
+
+                <div class="col-md-6 col-lg-4 col-xl-3">
+
+                    <div class="footer-item">
+
+                        <h2 class="fw-bold mb-3"><span class="text-primary1 mb-0">Lily</span><span class="text-secondary1">Lotus</span></h2>
+
+                        <p class="mb-4 text-muted">{{basic_detail.about}}</p>
+
+                        <div class="border border-primary p-3 rounded bg-light">
+
+                            <h5 class="mb-3 text-dark1">Newsletter</h5>
+
+                            <form method="post" action="{% url 'parentapp:newletteradd' %}">
+
+                                {% csrf_token %}
+
+                                <div class="position-relative mx-auto border border-primary rounded" style="max-width: 400px;">
+
+                                    <input type="hidden" name="user" value="{{request.user}}">
+
+                                    <input class="form-control border-0 w-100 py-3 ps-4 pe-5" name="email" type="text" placeholder="Your email">
+
+                                    <button type="submit" class="btn btn-primary1 py-2 position-absolute top-0 end-0 mt-2 me-2 text-white">SignUp</button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 col-lg-4 col-xl-3">
+
+                    <div class="footer-item">
+
+                      <div class="d-flex flex-column ps-4 pt-4 pb-3 text-dark1 border border-primary" 
+
+                      style="border-radius: 50% 20% / 10% 40%;">
+
+                        {% for ab in class_timing %}
+
+                        <p>{{ab.day}}: {% if ab.start_time and ab.end_time %} {{ab.start_time|date:'H:i a'}} to {{ab.end_time|date:'H:i a'}} {% else %} Closed {% endif %}</p>
+
+                        {% endfor %}
+
+                      </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 col-lg-4 col-xl-3">
+
+                    <div class="footer-item">
+
+                        <h4 class="text-primary1 mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius">LOCATION</h4>
+
+                        <div class="d-flex flex-column align-items-start">
+
+                            <a href="#" class="text-body mb-4 text-decoration-none"><i class="fa fa-map-marker-alt text-primary1 me-2"></i>{{basic_detail.address}}</a>
+
+                            <a href="#" class="text-start rounded-0 text-body mb-4 text-decoration-none"><i class="fa fa-phone-alt text-primary1 me-2"></i> {{basic_detail.phone}}</a>
+
+                            <a href="#" class="text-start rounded-0 text-body mb-4 text-decoration-none"><i class="fas fa-envelope text-primary1 me-2"></i> {{basic_detail.email}}</a>
+
+                            {% comment %} <a href="#" class="text-start rounded-0 text-body mb-4 text-decoration-none"><i class="fa fa-clock text-primary1 me-2"></i> 24/7 Hours Service</a> {% endcomment %}
+
+                            <div class="footer-icon d-flex">
+
+                                <a href="{{basic_detail.facebook_url}}" class="btn btn-primary1 btn-sm-square me-3 rounded-circle text-white" ><i class="fab fa-facebook-f"></i></a>
+
+
+                                <a href="{{basic_detail.instagram_url}}" class="btn btn-primary1 btn-sm-square me-3 rounded-circle text-white"><i class="fab fa-instagram"></i></a>
+
+                                <a href="{{basic_detail.linkedin_url}}" class="btn btn-primary1 btn-sm-square rounded-circle text-white"><i class="fab fa-linkedin-in"></i></a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 col-lg-4 col-xl-3">
+
+                    <div class="footer-item">
+
+                        <h4 class="text-primary1 mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius">OUR GALLARY</h4>
+
+                        <div class="row g-3">
+
+                            
+
+                            <div class="col-4">
+
+                                <div class="footer-galary-img rounded-circle border border-primary" style="height:100px; width:100px">
+
+                                    <img src="{{basic_images.image1.url}}" class="img-fluid rounded-circle p-2 h-100" alt="Galery Image" >
+
+                                </div>
+
+                           </div>
+
+                           <div class="col-4">
+
+                                <div class="footer-galary-img rounded-circle border border-primary" style="height:100px; width:100px">
+
+                                    <img src="{{basic_images.image2.url}}" class="img-fluid rounded-circle p-2 h-100" alt="Galery Image" >
+
+                                </div>
+
+                           </div>
+
+                            <div class="col-4">
+
+                                <div class="footer-galary-img rounded-circle border border-primary" style="height:100px; width:100px">
+
+                                    <img src="{{basic_images.image3.url}}" class="img-fluid rounded-circle p-2 h-100" alt="Galery Image" >
+
+                                </div>
+
+                           </div>
+
+                            <div class="col-4">
+
+                                <div class="footer-galary-img rounded-circle border border-primary" style="height:100px; width:100px">
+
+                                    <img src="{{basic_images.image4.url}}" class="img-fluid rounded-circle p-2 h-100" alt="Galery Image" >
+
+                                </div>
+
+                           </div>
+
+                            <div class="col-4">
+
+                                <div class="footer-galary-img rounded-circle border border-primary" style="height:100px; width:100px">
+
+                                    <img src="{{basic_images.image5.url}}" class="img-fluid rounded-circle p-2 h-100" alt="Galery Image" >
+
+                                </div>
+
+                           </div>
+
+                            <div class="col-4">
+
+                                <div class="footer-galary-img rounded-circle border border-primary" style="height:100px; width:100px">
+
+                                    <img src="{{basic_images.image6.url}}" class="img-fluid rounded-circle p-2 h-100" alt="Galery Image" >
+
+                                </div>
+
+                           </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Footer End -->
+
+
+
+    <!-- Back to Top -->
+
+    <div class="footer-icon f-right">
+
+        <a href="#" class="btn btn-primary1 btn-sm-square rounded-circle text-white position-fixed"  style="bottom: 20px; right: 20px; z-index: 1000; font-size: 20px; text-decoration: none; padding: 20px;"><i class="fas fa-angle-up"></i></a>
+
+        </a>
+
+    </div>
+
+
+
+    {% comment %} --------------------------  TOAST_MESSAGES ----------------------- {% endcomment %}
+
+    <script>
+
+        const toast = document.querySelector("#toast");
+
+        const toastTimer = document.querySelector("#timer");
+
+        const closeToastBtn = document.querySelector("#toast-close");
+
+        let countdown
+
+
+
+        const closeToast = () => {
+
+          toast.style.animation = "close 0.3s cubic-bezier(.87,-1,.57,.97) forwards";
+
+          toastTimer.classList.remove("timer-animation");
+
+          clearTimeout(countdown)
+
+        }
+
+
+
+        const openToast = (type) => {
+
+          toast.classList = [type];
+
+          toast.style.animation = "open 0.3s cubic-bezier(.47,.02,.44,2) forwards";
+
+          toastTimer.classList.add("timer-animation");
+
+          clearTimeout(countdown)
+
+          countdown = setTimeout(() => {
+
+            closeToast();
+
+          }, 5000)
+
+        }
+
+
+
+        closeToastBtn.addEventListener("click", closeToast)
+
+        
+
+        window.onload = function() {
+
+            {% for message in messages %}
+
+                {% if message.tags == 'success' %}
+
+                    openToast('success');
+
+                {% else %}
+
+                    openToast('error');
+
+                {% endif %}
+
+            {% endfor %}
+
+        };
+
+    </script>
+
+
+
+    <!-- Javascript Links -->
+
+     <script src="{% static 'parentapp/bootstrap/js/bootstrap.bundle.js' %}"></script>
+
+     <script src="{% static 'parentapp/bootstrap/js/bootstrap.bundle.js.map' %}"></script>
+
+     <script src="{% static 'parentapp/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+
+     <script src="{% static 'parentapp/bootstrap/js/bootstrap.bundle.min.js.map' %}"></script>
+
+     <script src="{% static 'parentapp/bootstrap/js/bootstrap.js' %}"></script>
+
+     <script src="{% static 'parentapp/bootstrap/js/bootstrap.js.map' %}"></script>
+
+     <script src="{% static 'parentapp/bootstrap/js/bootstrap.min.js' %}"></script>
+
+     <script src="{% static 'parentapp/bootstrap/js/bootstrap.min.js.map' %}"></script>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"></script>
+
+  
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+
+
+  
+
+    <script src="{% static 'parentapp/js/school.js' %}"></script>
+
+    <script>
+
+
+
+    function handleImageClass() {
+
+        const image = document.querySelector('.responsive-img');
+
+        if (window.innerWidth >= 768) {
+
+        image.classList.remove('img-fluid');
+
+        } else {
+
+        image.classList.add('img-fluid');
+
+        }
+
+    }
+
+
+
+    window.addEventListener('load', handleImageClass);
+
+    window.addEventListener('resize', handleImageClass);
+
+
+
+   
+
+    </script>
+
+    <script>
+
+        const dateFields = document.querySelectorAll('input[type="date"]');
+
+        dateFields.forEach(field => {
+
+          field.value = new Date().toISOString().split('T')[0];
+
+        });
+
+      </script>
+
+</body>
+
+</html>
+
+
+

@@ -1,0 +1,64 @@
+{% extends 'userapp/master.html' %}
+{% load static %} 
+{% block content %}
+
+
+<style>
+    .vision1 {
+        position: relative;
+        height: 100%;
+        min-height: 400px;
+        background-position: center center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        border-radius: 10px;
+        }
+
+        .vision1.border {
+        border-radius: 50% 20% / 10% 40%;
+        }
+</style>
+
+    <!-- Section 1 Start -->
+    <div class="container-fluid page-header py-5 wow fadeIn position-relative" data-wow-delay="0.1s">
+        <div class="img-bg position-absolute "></div>
+        <div class="container text-center py-5">
+            <h1 class="display-2 text-white mb-4">Founders</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <li class="breadcrumb-item"><a href="{% url 'userapp:userindex' %}" class="text-decoration-none text-primary1">Home</a></li>
+                    <!-- <li class="breadcrumb-item"><a href="#" class="text-decoration-none text-primary1">Pages</a></li> -->
+                    <li class="breadcrumb-item text-white" aria-current="page">Founders</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <!-- Section 1 End -->
+
+    <!-- Section 2 Start -->
+    <div class="container-fluid py-5 about bg-light">
+        <div class="container pt-5">
+            <div class="mx-auto text-center wow fadeIn" data-wow-delay="0.1s" style="max-width: 700px;">
+                <h4 class="text-primary1 mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius"> Our Founders</h4>
+            </div>
+            {% for founder_data in founders %}
+            <div class="row g-5 py-5 align-items-start">
+                <div class="col-lg-4 wow fadeIn" data-wow-delay="0.1s">
+                    <div class="vision1 border" style="background-image: url({% static 'userapp/images/about.jpg' %});">
+                    </div>
+                </div>
+                <div class="col-lg-8 wow fadeIn" data-wow-delay="0.3s">
+                    <h1 class="text-dark1 mb-1 display-5 fw-bold">{{founder_data.name}}</h1>
+                    <h3 class="text-light1 mb-4 fw-bold h6">{{founder_data.education}}</h3>
+                    <p class="text-dark mb-4">
+                        {{founder_data.description|safe}}
+                    </p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>        
+    <!-- Section 2 End -->
+
+
+{% endblock %}

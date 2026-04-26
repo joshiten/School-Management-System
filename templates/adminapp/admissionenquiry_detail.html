@@ -1,0 +1,283 @@
+{% extends 'adminapp/master.html' %} 
+{% load static %} 
+{% block content %}
+
+
+{% if messages %}
+<div id="popup-messages" style="display: none;">
+    {% for message in messages %}
+    <p>{{ message }}</p>
+    {% endfor %}
+</div>
+{% endif %}
+
+        <section class="section">
+          <div class="section-body">
+                <div class="card">
+                    <div class="page-title">
+                        <div class="row m-3">
+                            <div class="col-12 col-sm-10 px-2">
+                                <h3><span><a class = "text-decoration-none" href="{% url 'adminapp:admissionenquiry_list' %}"><span class="icon-preview">
+                                    <i class="fas fa-arrow-left"></i>
+                                </span></a></span> Admission Enquiry Detail</h3>
+                            </div>
+                    
+                            <div class="col-12 col-sm-2 d-flex justify-content-end">
+                                <a href="{% url 'adminapp:admissionenquiry_list' %}" class="btn btn-icon icon-left btn-primary"><i class="fas fa-file"></i>Enquiry</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-sm-6 pr-0">
+                            <div class="card-body border-right">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered">
+                                        <tr >
+                                            <td colspan="1">
+                                                <span>Status</span>
+                                            </td>
+                                          
+                                            <td colspan="6">
+                                                {% if data.status == "open" %}
+                                                <span class="badge badge-primary float-right">Open</span>
+                                                {% elif data.status == "closed" %}
+                                                <span class="badge badge-success float-right">Registered</span>
+                                                {% elif data.status == "missed" %}
+                                                <span class="badge badge-danger float-right">Missed</span>
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="1">
+                                                <span>Date of enquiry</span>
+                                            </td>
+                                           
+                                          
+                                            <td colspan="6">
+                                                <span class=" float-right">{{data.enquiry_date|date:'Y-m-d'}}</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="1">
+                                                <span>First Guardian Name</span>
+                                            </td>
+                                           
+                                          
+                                            <td colspan="6">
+                                                <span class="float-right">{{data.firstparent_name}}</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="1">
+                                                <span>First Guardian Relation</span>
+                                            </td>
+                                            <td colspan="6">
+                                                <span class="float-right">{{data.firstparent_relation}}</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="1">
+                                                <span>First Guardian Phone</span>
+                                            </td>
+                                            <td colspan="6">
+                                                <span class="float-right">{{data.firstparent_phone}}</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="1">
+                                                <span>Second Guardian Name</span>
+                                            </td>
+                                            <td colspan="6">
+                                                <span class=" float-right">{{data.secondparent_name}}</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="1">
+                                                <span>Second Guardian Relation</span>
+                                            </td>
+                                            <td colspan="6">
+                                                <span class=" float-right">{{data.secondparent_relation}}</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="1">
+                                                <span>Second Guardian Phone</span>
+                                            </td>
+                                            <td colspan="6">
+                                                <span class=" float-right">{{data.secondparent_phone}}</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="1">
+                                                <span>Email</span>
+                                            </td>
+                                            <td colspan="6">
+                                                <span class=" float-right">{{data.firstparent_email}}</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="1">
+                                                <span>Remarks</span>
+                                            </td>
+                                            {% if data.description %}
+                                            <td colspan="6">
+                                                <span class=" float-right">{{data.remarks}}</span>
+                                            </td>
+                                            {% endif %}
+                                        </tr>
+                                    </table>
+                                        
+                                    <table class="table table-bordered">
+
+                                    <tr>
+                                       <td colspan="7"><h5 class="text-dark">Student Detail</h5></td> 
+                                    </tr>
+                                    <tr>
+                                        <th colspan="1"><span class="text-dark">Name</span></th>
+                                        <th colspan="1"><span class="text-dark">Gender</span></th>
+                                        <th colspan="1"><span class="text-dark">DOB</span></th>
+                                        <th colspan="1"><span class="text-dark">Standard</span></th>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="1"><span class="text-dark">{{data.first_name}} {{data.last_name}}</span></td>
+                                        <td colspan="1"><span class="text-dark">{{data.gender}}</span></td>
+                                        <td colspan="1"><span class="text-dark">{{data.birth_date|date:'Y-m-d'}}</span></td>
+                                        <td colspan="1"><span class="text-dark">{{data.standard.name}}</span></td>
+                                    </tr>
+                                    </table>
+                                </div>
+
+                        </div>
+                        
+                    </div>
+                    <div class="col-12 col-sm-6 p-0">
+                            <div class="card-body card-form">
+                            <form method="post">
+                                {% csrf_token %}
+                                <h4 class="card-title my-4">Follow Up</h4>
+                                <hr>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="form-group col-lg-6">
+                                            <label for="date">Date of Follow Up</label>
+                                            <input type="hidden" name="student" value="{{data.id}}" >
+                                            <input type="date" class="form-control" id="date" name="date" placeholder="Date of Enquiry"  >
+                                        </div>
+                                        <div class="form-group col-lg-6">
+                                            <label for="date">Date of Next Follow Up</label>
+                                            <input type="date" class="form-control" id="date" name="next_date" placeholder="Date of Enquiry"  >
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="form-group col-lg-6">
+                                            <label for="Status">Status</label>
+                                            <select class="form-control" name="status"  >
+                                                <option value="">Select Option</option>
+                                                <option value="open">Open</option>
+                                                <option value="closed">Registered</option>
+                                                <option value="missed">Missed</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-lg-6">
+                                            <label for="remarks">Remarks</label>
+                                            <input type="text" class="form-control" name="remarks" id="remarks" placeholder="Remarks"  >
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="card-footer d-flex justify-content-end ">
+                                    <button type="submit" class="btn btn-primary btn-md ">Save</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="card-body">
+                            <h4 class="card-title my-4">Follow Up Detail</h4>
+                            <div class="table-responsive">
+                                <table class="table table-bordered me-5">
+                                    <tr>
+                                    <th>Date of Follow Up</th>
+                                    <th>Status</th>
+                                    <th>Date of Next Follow Up</th>
+                                    <th>Remarks</th>
+                                    <th>Action</th>
+                                </tr>
+                                {% if followup %}
+                                {% for xy in followup %}
+                                <tr>
+                                    <td>{{xy.date}}</td>
+                                    <td>
+                                        {% if xy.status == "open" %}
+                                        <span class="badge badge-primary float-right">Open</span>
+                                        {% elif xy.status == "partial" %}
+                                        <span class="badge badge-warning float-right">Partially Closed</span>
+                                        {% elif xy.status == "closed" %}
+                                        <span class="badge badge-success float-right">Closed</span>
+                                        {% elif xy.status == "missed" %}
+                                        <span class="badge badge-danger float-right">Missed</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{xy.next_date}}</td>
+                                    <td>{{xy.remarks}}</td>
+                                    <td><button class="btn btn-danger btn-sm" data-target="#basicModal" onclick="showDeletemodal('{{ xy.id }}')"><i class="fas fa-trash"></i></button></td>
+                                </tr>
+                                {% endfor %}
+                                {% else %}
+                                <tr>
+                                    <td>
+                                        No Results
+                                    </td>
+                                </tr>
+                                {% endif %}
+                            </table>
+                        </div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+          </div>
+        </section>
+
+
+        
+  {% comment %} ------------------------------DELETE MODAL ----------------------------------------------  {% endcomment %}
+
+  <div class="modal fade" id="deleteConfirmationModal" tabindex="-1" role="dialog"
+  aria-labelledby="deleteConfirmationModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title" id="deleteConfirmationModalLabel">Confirm Delete</h5>
+              <button type="button" class="close" onclick="showCancelConfirmationModal()" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+              </button>
+          </div>
+          <div class="modal-body">
+              Are you sure you want to delete this Admission Enquiry ?
+          </div>
+          <div class="modal-footer">
+            <form id="deleteForm" method="post">
+              {% csrf_token %}
+              <button type="button" class="btn btn-secondary" onclick="showCancelConfirmationModal()">Cancel</button>
+              <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
+          </div>
+      </div>
+  </div>
+  </div>
+
+<script>
+    function showDeletemodal(itemId) {
+        console.log('Delete button clicked');
+        console.log(itemId);
+        var deleteUrl = "/adminapp/followup_delete/" + itemId + "/";
+        $('#deleteForm').attr('action', deleteUrl);
+        $('#deleteConfirmationModal').modal('show');
+        }
+        function showCancelConfirmationModal() {
+        $('#deleteConfirmationModal').modal('hide');
+    }
+</script>
+
+
+{% endblock %}

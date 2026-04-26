@@ -1,0 +1,88 @@
+{% extends "adminapp/master.html" %}
+{% load static %} 
+{% block content %} 
+
+  <section class="section">
+    <div class="section-body">
+      <div class="row">
+        <div class="col-12 col-md-12 col-lg-12">
+          <div class="card">
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %} 
+            <div class="card-header pt-3">
+              <h3><span><a class = "text-decoration-none" href="{% url 'adminapp:basicdetails_list' %}"><span class="icon-preview">
+                <i class="fas fa-arrow-left"></i>
+              </span></a></span>Basic Details Add</h3>
+            </div>
+            <div class="card-body row">
+                <div class="form-group col-4">
+                    <label> Name</label>
+                    <input type="text" name="name" class="form-control" placeholder="Enter Name"  >
+                </div>
+                
+                <div class="form-group col-4">
+                    <label>Email</label>
+                    <input type="email" name="email" class="form-control" placeholder="Enter Email"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Phone</label>
+                    <input type="number" name="phone" class="form-control" placeholder="Enter Phone"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Phone2</label>
+                    <input type="number" name="phone2" class="form-control" placeholder="Enter Phone"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Facebook URL</label>
+                    <input type="url" name="facebook_url" class="form-control" placeholder="Enter Facebook URL"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Twitter URL</label>
+                    <input type="url" name="twitter_url" class="form-control" placeholder="Enter Twitter URl"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Instagram URL</label>
+                    <input type="url" name="instagram_url" class="form-control" placeholder="Enter Instagram URL"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>LinkedIn URL</label>
+                    <input type="url" name="linkedin_url" class="form-control" placeholder="Enter LinkedIn URL"  >
+                </div>
+
+                <div class="form-group col-5">
+                    <label>Address</label>
+                    <textarea class="form-control" name="address" placeholder="Enter Address"></textarea>
+                </div>
+
+                <div class="form-group col-5">
+                    <label>About</label>
+                    <textarea class="form-control" name="about" placeholder="Enter About"></textarea>
+                </div>
+                <div class="form-group col-5">
+                  <label>Map Link</label>
+                  <textarea class="form-control" name="map_link" placeholder="Enter Map Link"></textarea>
+                </div>
+            </div>
+
+                
+            <div class="card-footer text-right">
+              <button class="btn btn-primary mr-1" type="submit">Submit</button>
+              <a href="{% url 'adminapp:basicdetails_list' %}" class="btn btn-danger">Close</a>
+            </div>
+          </form>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+{% endblock %} 

@@ -1,0 +1,113 @@
+{% extends 'parentapp/master.html' %}
+{% load static %} 
+{% block content %} 
+
+
+    <!-- Section 1 Start -->
+    <div class="container-fluid page-header py-5 wow fadeIn position-relative" data-wow-delay="0.1s">
+        <div class="img-bg position-absolute "></div>
+        <div class="container text-center py-5">
+            <h1 class="display-2 text-white mb-4">Dashboard</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <!-- <li class="breadcrumb-item"><a href="./index.html" class="text-decoration-none text-primary1">Home</a></li> -->
+                    <!-- <li class="breadcrumb-item"><a href="#" class="text-decoration-none text-primary1">Pages</a></li> -->
+                    <!-- <li class="breadcrumb-item text-white" aria-current="page">Events</li> -->
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <!-- Section 1 End -->
+
+    <!-- Section 2 Start -->
+    <div class="container-fluid py-5 about bg-light">
+        <div class="container py-5">
+            <div class="container my-4">
+                <div class="row g-3">
+                    <div class="col-6 col-md-4 col-lg-3 box">
+                        <a href="{% url 'parentapp:parent_messages' %}">
+                            <div class="grid-item">
+                                <img src="{% static 'parentapp/images/message-svgrepo-com.svg' %}" alt="Message">
+                            </div>
+                        </a>
+                        <p class="text-dark1">Message</p>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3 box">
+                        <a href="{% url 'parentapp:parent_leavelist' %}">
+                            <div class="grid-item">
+                                <img src="{% static 'parentapp/images/leave-svgrepo-com.svg' %}" alt="Apply for Leave">
+                            </div>
+                        </a>
+                        <p class="text-dark1">Apply for Leave</p>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3 box">
+                        <a href="{% url 'parentapp:parent_event' %}">
+                            <div class="grid-item">
+                                <img src="{% static 'parentapp/images/off-grid-svgrepo-com.svg' %}" alt="Events">
+                            </div>
+                        </a>
+                        <p class="text-dark1">Events</p>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3 box">
+                        <a href="{% url 'parentapp:parent_holiday' %}">
+                            <div class="grid-item">
+                                <img src="{% static 'parentapp/images/off-rounded-svgrepo-com.svg' %}" alt="Holiday">
+                            </div>
+                        </a>
+                        <p class="text-dark1">Holiday</p>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3 box">
+                        <a href="{% url 'parentapp:parent_meal' %}">
+                            <div class="grid-item">
+                                <img src="{% static 'parentapp/images/meal-application-tracking-organic-food-analysis-healthcare-nutrition-svgrepo-com.svg' %}" alt="Meal Planner">
+                            </div>
+                        </a>
+                        <p class="text-dark1">Meal Planner</p>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3 box">
+                        <a href="{% url 'parentapp:parent_syllabus' %}">
+                            <div class="grid-item">
+                                <img src="{% static 'parentapp/images/student-person-3-svgrepo-com.svg' %}" alt="Student Progress">
+                            </div>
+                        </a>
+                        <p class="text-dark1">Syllabus</p>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3 box">
+                        <a href="{% url 'parentapp:parent_assignment' %}">
+                            <div class="grid-item">
+                                <img src="{% static 'parentapp/images/class-group-svgrepo-com.svg' %}" alt="Assignments">
+                            </div>
+                        </a>
+                        <p class="text-dark1">Assignments</p>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3 box">
+                        <a href="{% url 'parentapp:parent_worksheet' %}">
+                        <div class="grid-item">
+                            <img src="{% static 'parentapp/images/assignment-svgrepo-com.svg' %}" alt="Worksheet">
+                        </div>
+                        </a>
+                        <p class="text-dark1">Worksheet</p>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3 box">
+                        <a href="{% url 'parentapp:parent_studentfee' %}">
+                            <div class="grid-item">
+                                <img src="{% static 'parentapp/images/cash-payment-solid-svgrepo-com.svg' %}" alt="Fees">
+                            </div>
+                        </a>
+                        <p class="text-dark1">Fees</p>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3 box">
+                        <a href="{% url 'parentapp:parent_gallery' %}">
+                            <div class="grid-item">
+                                <img src="{% static 'parentapp/images/multiple-image-svgrepo-com.svg' %}" alt="Albums">
+                            </div>
+                        </a>
+                        <p class="text-dark1">Albums</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Section 2 End -->
+
+{% endblock %}

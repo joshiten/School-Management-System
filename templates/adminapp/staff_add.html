@@ -1,0 +1,224 @@
+{% extends "adminapp/master.html" %}
+{% load static %} 
+{% block content %} 
+
+  <section class="section">
+    <div class="section-body">
+      <div class="row">
+        <div class="col-12 col-md-12 col-lg-12">
+          <div class="card">
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %} 
+            <div class="card-header pt-3">
+                <h3><span><a class = "text-decoration-none" href="{% url 'adminapp:staff_list' %}"><span class="icon-preview">
+                  <i class="fas fa-arrow-left"></i>
+              </span></a></span>Staff Add</h3>
+            </div>
+            <div class="card-body row">
+                <div class="form-group col-4">
+                    <label>Staff Code</label>
+                    <input type="hidden" name="staff_code" value="{{ last_staff.get_next_staff_code }}">
+                    <input type="number" name="staff_code" value="{{last_staff.get_next_staff_code }}" disabled class="form-control" placeholder="Enter Staff Code"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>First Name</label>
+                    <input type="text" name="first_name" class="form-control" placeholder="Enter First Name"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Last Name</label>
+                    <input type="text" name="last_name" class="form-control" placeholder="Enter Last Name"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Email Address</label>
+                    <input type="email" name="email" class="form-control" placeholder="Enter Email Address"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Profile Image</label>
+                    <input type="file" name="image" class="form-control" placeholder="Enter Profile Image"  >
+                </div>
+                
+                <div class="form-group col-4">
+                    <label>Birth Date</label>
+                    <input type="date" name="birthdate" class="form-control" placeholder="Enter Birth Date"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Phone</label>
+                    <input type="number" name="phone" class="form-control" placeholder="Enter Phone"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Alternate Phone</label>
+                    <input type="number" name="phone2" class="form-control" placeholder="Enter Alternate Phone"  >
+                </div>
+                
+                <div class="form-group col-4">
+                    <label>Education</label>
+                    <select class="form-control" name="education">
+                        <option value="">Select One</option>
+                        <option value="SSC">SSC</option>
+                        <option value="HSC">HSC</option>
+                        <option value="Bachelors">Bachelors</option>
+                        <option value="Graduate">Graduate</option>
+                        <option value="Post Graduate">Post Graduate</option>
+                        <option value="Masters">Masters</option>
+                        <option value="Phd">Phd</option>
+                    </select>                
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Addhar Image</label>
+                    <input type="file" name="aadhar_image" class="form-control" placeholder="Enter Addhar Image"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Degree Image</label>
+                    <input type="file" name="degree_image" class="form-control" placeholder="Enter Degree Image"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Father Name</label>
+                    <input type="text" name="father_name" class="form-control" placeholder="Enter Father Name"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Mother Name</label>
+                    <input type="text" name="mother_name" class="form-control" placeholder="Enter Mother Name"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Joining Date</label>
+                    <input type="date" name="joiningdate" class="form-control" placeholder="Enter Joining Date"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Nationality</label>
+                    <select class="form-control" name="nationality">
+                        {% for ab in nationality %}
+                        <option value="{{ab.id}}">{{ab.name}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Caste</label>
+                    <select class="form-control" name="caste">
+                        {% for ab in caste %}
+                        <option value="{{ab.id}}">{{ab.name}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Religion</label>
+                    <select class="form-control" name="religion">
+                        {% for ab in religion %}
+                        <option value="{{ab.id}}">{{ab.name}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Blood Group</label>
+                    <select class="form-control" name="bloodgroup">
+                        {% for ab in bloodgroup %}
+                        <option value="{{ab.id}}">{{ab.name}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Designation</label>
+                    <select class="form-control" name="designation">
+                        {% for ab in designation %}
+                        <option value="{{ab.id}}">{{ab.name}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Maritial Status</label>
+                    <select class="form-control" name="maritial_status">
+                        <option value="">Select One</option>
+                        <option value="Single">Single</option>
+                        <option value="Married">Married</option>
+                        <option value="Divorced">Divorced</option>
+                        <option value="Widowed">Widowed</option>
+                    </select>                
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Adress</label>
+                    <textarea class="form-control" name="address" placeholder="Enter Address"></textarea>
+                </div>
+
+                <div class="form-group col-4">
+                    <label class="custom-switch mt-2">
+                        <input type="checkbox" name="is_permanent" class="custom-switch-input" checked>
+                        <span class="custom-switch-indicator"></span>
+                        <span class="custom-switch-description">Is Address Permanent ?</span>
+                      </label>
+                </div>
+
+                <div class="form-group col-4" id="tempAddressDiv" style="display: none;">
+                    <label>Temporary Adress</label>
+                    <textarea class="form-control" name="temp_address"></textarea>
+                </div>
+
+            </div>
+            <div class="card-footer text-right">
+              <button class="btn btn-primary mr-1" type="submit">Submit</button>
+              <a href="{% url 'adminapp:staff_list' %}" class="btn btn-danger">Close</a>
+            </div>
+          </form>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <script>
+    $(document).ready(function () {
+        toggleTemporaryAddress();
+    
+        $("input[name='is_permanent']").change(function () {
+            toggleTemporaryAddress();
+        });
+    
+        function toggleTemporaryAddress() {
+            if ($("input[name='is_permanent']").prop("checked")) {
+                $("#tempAddressDiv").hide(); 
+            } else {
+                $("#tempAddressDiv").show(); 
+            }
+        }
+    });
+    
+  </script>
+
+  
+{% comment %} ------------------------- Image upload alert script ---------------------- {% endcomment %}
+<script>
+    function validateImageSize(input) {
+        const maxKB = 50;
+        const file = input.files[0];
+        if (file && file.size > maxKB * 1024) {
+            alert("Image must be less than " + maxKB + " KB.");
+            input.value = "";
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('input[type="file"]').forEach(input => {
+            input.addEventListener('change', () => validateImageSize(input));
+        });
+    });
+</script>
+{% endblock %}

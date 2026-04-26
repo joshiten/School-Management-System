@@ -1,0 +1,47 @@
+{% extends "adminapp/master.html" %}
+{% load static %} 
+{% block content %} 
+
+  <section class="section">
+    <div class="section-body">
+      <div class="row">
+        <div class="col-12 col-md-12 col-lg-12">
+          <div class="card">
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %} 
+            <div class="card-header pt-3">
+              <h3><span><a class = "text-decoration-none" href="{% url 'adminapp:testimonialvideo_list' %}"><span class="icon-preview">
+                <i class="fas fa-arrow-left"></i>
+              </span></a></span>Testimonial Video Add</h3>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label>Name</label>
+                <input type="text" name="name" class="form-control" placeholder="Enter Name"  >
+              </div>
+
+
+              <div class="form-group">
+                <label>Video URL</label>
+                <input type="text" class="form-control" name="video"   ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label>Image File</label>
+                <input type="file" class="form-control" name="image" accept="image/*"  > </textarea>
+              </div>
+              
+            </div>
+            <div class="card-footer text-right">
+              <button class="btn btn-primary mr-1" type="submit">Submit</button>
+              <a href="{% url 'adminapp:testimonialvideo_list' %}" class="btn btn-danger">Close</a>
+            </div>
+          </form>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+{% endblock %} 

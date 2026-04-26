@@ -1,0 +1,123 @@
+{% extends 'parentapp/master.html' %}
+{% load static %} 
+{% block content %} 
+
+    <!-- Section 1 Start -->
+    <div class="container-fluid page-header py-5 wow fadeIn position-relative" data-wow-delay="0.1s">
+        <div class="img-bg position-absolute "></div>
+        <div class="container text-center py-5">
+            <h1 class="display-2 text-white mb-4">Apply for Leave</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <!-- <li class="breadcrumb-item"><a href="./index.html" class="text-decoration-none text-primary1">Home</a></li> -->
+                    <!-- <li class="breadcrumb-item"><a href="#" class="text-decoration-none text-primary1">Pages</a></li> -->
+                    <!-- <li class="breadcrumb-item text-white" aria-current="page">Events</li> -->
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <!-- Section 1 End -->
+
+    <!-- Section 2 Start -->
+    <div class="container-fluid py-5">
+        <div class="container py-5" style="background: linear-gradient(rgba(255, 72, 128, 0.05), rgba(255, 72, 128, 0.2));">
+            <div class="p-5 rounded">
+                <div class="mx-auto  wow fadeIn" data-wow-delay="0.1s" style="max-width: 700px;">
+                    <h4 class="text-primary1 mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius">Leave Application</h4>
+                    <!-- <h1 class="display-3 text-dark1 mb-4">Be a Part of Our Learning Family</h1> -->
+
+                </div>
+                <div class="row g-5">
+                    <div class="col-lg-6 wow fadeIn" data-wow-delay="0.3s">
+                        <form method="post" id="dateForm">
+                            {% csrf_token %}
+                            <label class="text-dark1">From:</label>
+                            <input type="date" name="from_date" class="w-100 form-control py-3 mb-3 border-primary" placeholder="Enter Your Child Date of Birth" required>
+                            
+                            <label class="text-dark1">To:</label>
+                            <div id="error-message" style="color: red; display: none;">The "To" date must be later than the "From" date.</div>
+                            <input type="date" name="to_date" class="w-100 form-control py-3 mb-3 border-primary" placeholder="Enter Your Child Date of Birth" required>
+                            
+                            {% comment %} <label class="text-dark1">Number of days applied:</label>
+                            <input type="number" name="days" class="w-100 form-control py-3 mb-3 border-primary" placeholder="Enter Parents Phone Number" required> {% endcomment %}
+                            
+                            <textarea name="reason" class="w-100 form-control mb-3 border-primary" rows="8" cols="10" placeholder="Reason" required></textarea>
+                            <button class="w-100 btn btn-primary form-control py-3 border-primary text-white bg-primary1" type="submit">Submit</button>
+                        </form>
+                    </div>
+                    <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
+                        <div class="h-100 rounded d-flex align-items-center">
+                            <img src="{% static 'parentapp/images/pre-school-1.png' %}" alt="" style="width: 100%; height: auto;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Section 2 End -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Get today's date in YYYY-MM-DD format
+            const today = new Date().toISOString().split('T')[0];
+    
+            // Get form and input elements
+            const form = document.querySelector('#dateForm');
+            const fromDateInput = document.querySelector('input[name="from_date"]');
+            const toDateInput = document.querySelector('input[name="to_date"]');
+            const errorMessageDiv = document.querySelector('#error-message');
+    
+            // Set the min attribute to today's date for both input fields
+            fromDateInput.setAttribute('min', today);
+            toDateInput.setAttribute('min', today);
+    
+            // Event listener for form submission
+            form.addEventListener('submit', function (e) {
+                const fromDate = new Date(fromDateInput.value);
+                const toDate = new Date(toDateInput.value);
+    
+                // Check if 'From' date is greater than or equal to today's date
+                if (fromDate < new Date(today)) {
+                    e.preventDefault(); // Prevent form submission
+                    errorMessageDiv.textContent = 'The "From" date must be later than today.';
+                    errorMessageDiv.style.display = 'block';
+                    fromDateInput.focus();
+                    return;
+                }
+    
+                // Check if 'To' date is greater than or equal to today's date
+                if (toDate < new Date(today)) {
+                    e.preventDefault(); // Prevent form submission
+                    errorMessageDiv.textContent = 'The "To" date must be later than today.';
+                    errorMessageDiv.style.display = 'block';
+                    toDateInput.focus();
+                    return;
+                }
+    
+                // Check if 'From' date is earlier than 'To' date
+                if (fromDate >= toDate) {
+                    e.preventDefault(); // Prevent form submission
+                    errorMessageDiv.textContent = 'The "From" date must be earlier than the "To" date.';
+                    errorMessageDiv.style.display = 'block';
+                    fromDateInput.focus();
+                    return;
+                }
+    
+                // If all checks pass, hide the error message and submit the form
+                errorMessageDiv.style.display = 'none';
+            });
+    
+            // Optional: Remove error message when the user starts typing again
+            fromDateInput.addEventListener('input', function() {
+                errorMessageDiv.style.display = 'none';
+            });
+    
+            toDateInput.addEventListener('input', function() {
+                errorMessageDiv.style.display = 'none';
+            });
+        });
+    </script>
+    
+    
+
+{% endblock %}

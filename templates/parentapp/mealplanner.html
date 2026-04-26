@@ -1,0 +1,136 @@
+{% extends 'parentapp/master.html' %}
+{% load static %} 
+{% block content %} 
+
+
+    <!-- Section 1 Start -->
+    <div class="container-fluid page-header py-5 wow fadeIn position-relative" data-wow-delay="0.1s">
+        <div class="img-bg position-absolute "></div>
+        <div class="container text-center py-5">
+            <h1 class="display-2 text-white mb-4">Meal Planner</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <!-- <li class="breadcrumb-item"><a href="./index.html" class="text-decoration-none text-primary1">Home</a></li> -->
+                    <!-- <li class="breadcrumb-item"><a href="#" class="text-decoration-none text-primary1">Pages</a></li> -->
+                    <!-- <li class="breadcrumb-item text-white" aria-current="page">Events</li> -->
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <!-- Section 1 End -->
+
+    <!-- Section 2 Start -->
+    <div class="container-fluid py-5 about bg-light">
+        <div class="container">
+            {% comment %} <div class="d-flex justify-content-center">
+                <h4 id="breakfastTab" class=" text-primary1 mb-4 me-3 border-bottom1 border-2 d-inline-block p-2 title-border-radius h-active">
+                    Breakfast</h4>
+                <h4 id="snacksTab" class=" text-primary1 mb-4 me-3 border-bottom1 border-2 d-inline-block p-2 title-border-radius ">
+                    Snacks</h4>
+                <h4 id="lunchTab" class=" text-primary1 mb-4 me-3 border-bottom1 border-2 d-inline-block p-2 title-border-radius ">
+                    Lunch</h4>
+            </div> {% endcomment %}
+                
+            <div class="container my-4">
+                <h4 class="text-dark1 mb-3"> {{meal.name}}</h4>
+                <div>
+                    <div class="row  right-sidebar-item"> 
+                        <img src="{{meal.image.url}}" height="600px" width="600px" alt="meal_image">
+                        
+                    </div>
+                </div>
+                {% comment %} <div id="breakfastSection">
+                    {% for ab in breakfast %}
+                    <div class="row  right-sidebar-item">
+                        <div class="col-2 text-center p-0">
+                            <div class="btn btn-primary1 px-5 btn-border-radius text-white">
+                                <h5>{{ab.date|date:'d'}} <br>{{ab.date|date:'M'}}
+                            </div>
+                        </div>
+                        <div class="col-10 p-0">
+                            <h4 class="text-dark1 mb-1"> {{ab.name}} </h4>
+                            <p class="text-dark mb-0">{{ab.description}}
+                            </p>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <h6>No Data Available</h6>
+                    {% endfor %}
+                </div>
+                <div id="lunchSection" style="display:none;">
+                    {% for ab in lunch %}
+                    <div class="row  right-sidebar-item">
+                        <div class="col-2 text-center p-3">
+                            <div class="btn btn-primary1 px-5 mb-2 btn-border-radius text-white">
+                                <h5>{{ab.date|date:'d'}} <br>{{ab.date|date:'M'}}
+                            </div>
+                        </div>
+                        <div class="col-10">
+                            <h4 class="text-dark1 mb-1"> {{ab.name}} </h4>
+                            <p class="text-dark">{{ab.description}}
+                            </p>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <h6>No Data Available</h6>
+                    {% endfor %}
+                </div>
+                <div id="snacksSection" style="display:none;">
+                    {% for ab in snacks %}
+                    <div class="row  right-sidebar-item">
+                        <div class="col-2 text-center p-3">
+                            <div class="btn btn-primary1 px-5 mb-2 btn-border-radius text-white">
+                                <h5>{{ab.date|date:'d'}} <br>{{ab.date|date:'M'}}
+                            </div>
+                        </div>
+                        <div class="col-10">
+                            <h4 class="text-dark1 mb-1"> {{ab.name}} </h4>
+                            <p class="text-dark">{{ab.description}}
+                            </p>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <h6>No Data Available</h6>
+                    {% endfor %}
+                </div> {% endcomment %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Section 2 End -->
+
+    <script>
+        function removeActiveClass() {
+            document.getElementById("breakfastTab").classList.remove("h-active");
+            document.getElementById("snacksTab").classList.remove("h-active");
+            document.getElementById("lunchTab").classList.remove("h-active");
+        }
+        document.getElementById("breakfastTab").addEventListener("click", function() {
+            document.getElementById("breakfastSection").style.display = "block";
+            document.getElementById("lunchSection").style.display = "none";
+            document.getElementById("snacksSection").style.display = "none";
+            removeActiveClass();
+            this.classList.add("h-active");
+        });
+
+        document.getElementById("lunchTab").addEventListener("click", function() {
+            document.getElementById("lunchSection").style.display = "block";
+            document.getElementById("breakfastSection").style.display = "none";
+            document.getElementById("snacksSection").style.display = "none";
+            removeActiveClass();
+            this.classList.add("h-active");
+        });
+
+        document.getElementById("snacksTab").addEventListener("click", function() {
+            document.getElementById("snacksSection").style.display = "block";
+            document.getElementById("breakfastSection").style.display = "none";
+            document.getElementById("lunchSection").style.display = "none";
+            removeActiveClass();
+            this.classList.add("h-active");
+        });
+
+        // Set default active tab
+        document.getElementById("breakfastTab").click();
+    </script>
+
+{% endblock %} 

@@ -1,0 +1,454 @@
+{% extends 'adminapp/master.html' %} 
+{% load static %} 
+{% block content %}
+
+{% if messages %}
+<div id="popup-messages" style="display: none;">
+    {% for message in messages %}
+    <p>{{ message }}</p>
+    {% endfor %}
+</div>
+{% endif %}
+
+<style>
+    /* Pagination styling */
+    .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px;
+    }
+
+    .pagination a,
+    .pagination .current {
+        display: inline-block;
+        padding: 8px 16px;
+        margin: 0 4px;
+        font-size: 14px;
+        color: #993399;
+        text-decoration: none;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .pagination a:hover,
+    .pagination .current {
+        background-color: #993399;
+        color: white;
+    }
+
+    .pagination .current {
+        background-color: #993399;
+        cursor: not-allowed;
+    }
+
+    .pagination a:disabled {
+        color: #ccc;
+        border-color: #ccc;
+        cursor: not-allowed;
+    }
+
+    .pagination .step-links {
+        display: flex;
+        align-items: center;
+    }
+
+    .pagination .step-links a {
+        font-weight: 500;
+    }
+
+    /* Responsive adjustments for smaller screens */
+    @media (max-width: 767px) {
+        .pagination {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+</style>
+
+
+    <style>
+        .collapse {
+            background-color: #f5f6f7;
+        }
+
+       
+
+        .avatar {
+            height: 150px;
+            width: 150px;
+            background-color: transparent !important;
+        }
+
+
+       
+
+        {% comment %} .btn-link {
+            font-size: large;
+            color: black !important;
+        } {% endcomment %}
+
+        h4 {
+            color: #009efb !important;
+            font-family: Rubik, sans-serif;
+            font-weight: 400;
+            font-size: x-large !important;
+            padding-bottom: 18px;
+        }
+
+        .d-sm-inline {
+            font-family: Rubik, sans-serif;
+            font-weight: 400;
+        }
+
+        .card .card-header1 {
+            border-bottom-color: #f9f9f9;
+            line-height: 30px;
+            -ms-grid-row-align: center;
+            align-self: center;
+            width: 100%;
+            padding: 25px 25px;
+            margin-bottom: -50px;
+            display: flex;
+        }
+
+        .text-center {
+            border: 1px rgba(225, 225, 225, 0.891) solid !important;
+            border-collapse: collapse;
+        }
+
+        .pointer {
+            cursor: pointer;
+        }
+
+        .lb-md {
+            font-size: 16px;
+            padding: 10px;
+        }
+
+        .label {
+            display: inline-block;
+        }
+
+        .label-info {
+            background-color: #009efb;
+        }
+
+        .label {
+            border-radius: 4px;
+            color: #fff;
+            font-size: 100%;
+            font-weight: 400;
+            line-height: 13px;
+            padding: 10px 15px;
+        }
+
+        .mr-5,
+        .mx-5 {
+            margin-right: 3rem !important;
+        }
+
+        td.alignRight {
+            text-align: right;
+        }
+
+        {% comment %} .card-body {
+            padding-bottom: 300px !important;
+        } {% endcomment %}
+
+        /* .btn {
+        cursor: pointer;
+        font-size: 14px;
+        padding: 2px 9px;
+        font-weight: 500;
+        font-size: 12px;
+        line-height: 10px;
+        padding: 0.3rem 0.8rem;
+        letter-spacing: 0.5px;
+        } */
+        {% comment %} .btn {
+            background-color: transparent;
+            border: 1px solid transparent;
+            border-radius: .25rem;
+            color: #212529;
+            display: inline-block;
+            font-size: 1rem;
+            font-weight: 400;
+            line-height: 1.5;
+            padding: .375rem .75rem;
+            text-align: center;
+            transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            user-select: none;
+            vertical-align: middle;
+        } {% endcomment %}
+
+        .btn-xs {
+            font-size: 10px;
+            padding: .25rem .5rem;
+        }
+
+       
+
+        /* //modal */
+        .modal-mask {
+            background-color: rgba(0, 0, 0, .5);
+            display: table;
+            height: 100%;
+            left: 0;
+            position: fixed;
+            /* align-self: center; */
+            top: 0;
+            transition: opacity .3s ease;
+            width: 100%;
+            z-index: 1050;
+        }
+
+        .modal-wrapper {
+            /* display: table-cell; */
+            /* align-self: center; */
+            vertical-align: middle;
+            /* -ms-flex-item-align: center;
+            -webkit-box-align: center;
+            -ms-flex-item-align: center; */
+        }
+
+        .modal-container {
+            background-color: #fff;
+            border-radius: 2px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .33);
+            font-family: Helvetica, Arial, sans-serif;
+            margin: 0 auto;
+            padding: 0;
+            transition: all .3s ease;
+            margin-top: 150px;
+            margin-right: 120px;
+            /* position: relative; */
+
+            /* align-self: center; */
+            /* vertical-align: middle; */
+
+        }
+
+        .modal-lg {
+            max-width: 900px;
+
+        }
+
+        .modal-header {
+            align-items: flex-start;
+            border-bottom: 1px solid #dee2e6;
+            border-top-left-radius: .3rem;
+            border-top-right-radius: .3rem;
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem;
+        }
+
+        .modal-body {
+            flex: 1 1 auto;
+            padding: 1rem;
+            position: relative;
+        }
+
+        .btn-danger,
+        .btn-danger.disabled {
+            color: #f5f6f7;
+            background: #f62d51;
+            border: 1px solid #f62d51;
+        }
+        .btn-success,
+        .btn-success.disabled {
+            color: #f5f6f7;
+            background: #54ca68;
+            border: 1px solid #54ca68;
+        }
+        .img-circle{
+            max-height: 100px;
+            max-width: 100px;
+            border-radius: 50%;
+            background-color: #e1e2e3;;
+        }
+    
+        p{
+            margin-left: 130px;
+        }
+    </style>
+
+
+        <section class="section">
+                    <div class="section-body">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-header1 row">
+                                            <div class="form-group col-12 col-sm-4">
+                                                <h3>Student/Parent Login</h3>
+                                            </div>
+                                        </div>
+                                        <div class="card-body col-4">
+                                            <form method="GET" action="" id="attendance-form">
+                                                <div class="form-group">
+                                                    <label>Standard</label>
+                                                    <select class="form-control select2" name="standard" id="standard-select">
+                                                        <option value="">Select One</option>
+                                                        {% for ab in standard %}
+                                                        <option {% if ab.id == selected_standard %} selected {% endif %} value="{{ab.id}}">{{ab.name}}</option>
+                                                        {% endfor %}
+                                                    </select>
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <h6 class="card-body">Students List</h6>
+                                        {% for ab in students %}
+                                        <div id="studentlist" class="card-body">
+                                            <div class="row">
+                                                <div class="col-12 col-sm-6">
+                                                    <div class="student-info"
+                                                        style="cursor: pointer;">
+                                                        <div class="row">
+                                                            <div class="col-sm-6">
+                                                                <span class="student-thumb pull-left">
+                                                                    {% if ab.image %}
+                                                                    <img src="{{ab.image.url}}" class="img-circle">
+                                                                    {% elif ab.gender == "Male" %}
+                                                                    <img src="{% static 'adminapp/assets/img/boy.png' %}" class="img-circle">
+                                                                    {% elif ab.gender == "Female" %}
+                                                                    <img src="{% static 'adminapp/assets/img/girl.png' %}" class="img-circle">
+                                                                    {% endif %}
+                                                                </span>
+                                                                <p><span  
+                                                                        class="student-name">{{ab.first_name}} {{ab.last_name}}</span>
+                                                                    <span  
+                                                                        class="other small text-muted">
+                                                                        {{ab.firstparent_name}} <i  
+                                                                            class="fas fa-mobile"></i> {{ab.firstparent_phone}}
+                                                                    </span>
+                                                                </p>
+                                                            </div>
+                                                            <div class="col-sm-6">
+                                                            {% if ab.is_parentlogin %}
+                                                            <button
+                                                                type="button"  onclick="showDeletemodal('{{ ab.id }}')" 
+                                                                class="btn btn-sm btn-danger">Disable Login
+                                                            </button>
+                                                            {% else %}
+                                                            <button
+                                                                type="button" id="studentactionbtn" onclick="toggleLoginForm('{{ ab.id }}')"
+                                                                class="btn btn-sm btn-success">Enable Parent Login
+                                                            </button>
+                                                            {% endif %}
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div> 
+                                                <div class="col-12 col-sm-6">
+                                                    <div id="login-fields-{{ ab.id }}" class="login-fields" style="display: none;">
+                                                        <form method="POST" action="{% url 'adminapp:studentparent_login' %}">
+                                                            {% csrf_token %}
+                                                            <div class="form-group">
+                                                                <label for="username">Username</label>
+                                                                <input type="hidden" name="student" value="{{ab.id}}" >
+                                                                <input type="hidden" name="username" value="{{ab.firstparent_email}}" >
+                                                                <input type="text" id="username-{{ ab.id }}" value="{{ab.firstparent_email}}"  class="form-control" placeholder="Enter Username" disabled>
+                                                            </div>
+                                                            <div class="form-group">
+                                                                <label for="password">Password</label>
+                                                                <input type="password" id="password-{{ ab.id }}" name="password" class="form-control" placeholder="Enter Password" required>
+                                                            </div>
+                                                            <button type="submit" class="btn btn-primary">Submit</button>
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        {% empty %}
+                                        <p>No Student available </p>
+                                        {% endfor %}
+                                        <div class="pagination">
+                                            <span class="step-links">
+                                                {% if students.has_previous %}
+                                                <a href="?page=1{% if selected_standard %}&standard={{ selected_standard }}{% endif %}">&laquo; first</a>
+                                                <a href="?page={{ students.previous_page_number }}{% if selected_standard %}&standard={{ selected_standard }}{% endif %}">previous</a>
+                                                {% endif %}
+        
+                                                <span class="current">
+                                                    Page {{ students.number }} of {{ students.paginator.num_pages }}.
+                                                </span>
+        
+                                                {% if students.has_next %}
+                                                <a href="?page={{ students.next_page_number }}{% if selected_standard %}&standard={{ selected_standard }}{% endif %}">next</a>
+                                                <a href="?page={{ students.paginator.num_pages }}{% if selected_standard %}&standard={{ selected_standard }}{% endif %}">last &raquo;</a>
+                                                {% endif %}
+                                            </span>
+                                        </div>
+        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </section>
+
+        
+  
+  {% comment %} ------------------------------DELETE MODAL ----------------------------------------------  {% endcomment %}
+
+  <div class="modal fade" id="deleteConfirmationModal" tabindex="-1" role="dialog"
+  aria-labelledby="deleteConfirmationModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title" id="deleteConfirmationModalLabel">Confirm Disable</h5>
+              <button type="button" class="close" onclick="showCancelConfirmationModal()" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+              </button>
+          </div>
+          <div class="modal-body">
+              Are you sure you want to disable Parent Login ?
+          </div>
+          <div class="modal-footer">
+            <form id="deleteForm" method="post">
+              {% csrf_token %}
+              <button type="button" class="btn btn-secondary" onclick="showCancelConfirmationModal()">Cancel</button>
+              <button type="submit" class="btn btn-danger">Disable</button>
+            </form>
+          </div>
+      </div>
+  </div>
+  </div>
+
+<script>
+    function showDeletemodal(itemId) {
+        console.log('Delete button clicked');
+        console.log(itemId);
+        var deleteUrl = "/adminapp/parentlogin_delete/" + itemId + "/";
+        $('#deleteForm').attr('action', deleteUrl);
+        $('#deleteConfirmationModal').modal('show');
+        }
+        function showCancelConfirmationModal() {
+        $('#deleteConfirmationModal').modal('hide');
+    }
+</script>
+
+    <script>
+        document.getElementById('standard-select').addEventListener('change', function() {
+            document.getElementById('attendance-form').submit();
+        });
+        
+        function toggleLoginForm(studentId) {
+            var loginFields = document.getElementById('login-fields-' + studentId);
+            if (loginFields.style.display === "none") {
+                loginFields.style.display = "block"; 
+            } else {
+                loginFields.style.display = "none"; 
+            }
+        }
+        
+    </script>
+
+{% endblock %}

@@ -1,0 +1,368 @@
+{% extends "adminapp/master.html" %}
+{% load static %} 
+{% block content %} 
+
+  <section class="section">
+    <div class="section-body">
+      <div class="row">
+        <div class="col-12 col-md-12 col-lg-12">
+          <div class="card">
+          <form method="post" enctype="multipart/form-data" id="emailForm">
+            {% csrf_token %} 
+            <div class="card-header pt-3">
+                <h3><span><a class = "text-decoration-none" href="{% url 'adminapp:student_list' %}"><span class="icon-preview">
+                  <i class="fas fa-arrow-left"></i>
+              </span></a></span>Student Add</h3>
+            </div>
+            <div class="card-body row">
+                <div class="form-group col-4">
+                    <label>Admission Number</label>
+                    <input type="text" value="{{admission_id}}" class="form-control"  >
+                    {% comment %} <input type="hidden" name="admission_id" value="{{admission_id}}"> {% endcomment %}
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Admission Date</label>
+                    <input type="date" name="admission_date"  class="form-control" placeholder="Enter Admission Date"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Registration Date</label>
+                    <input type="date" name="register_date"  class="form-control" placeholder="Enter Registration Date"  >
+                </div>
+
+                <div class="form-group col-4 d-flex align-items-center">
+                    <div class="form-check d-flex justify-content-center align-items-center">
+                        <input class="form-check-input" name="is_new_student" checked type="checkbox" id="defaultCheck1">
+                        <label class="form-check-label" for="defaultCheck1"
+                         style="font-weight: 600; color: #34395e; font-size:12px; letter-spacing: 0.5px;">
+                          Is New Student ?
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>GR Number</label>
+                    <input type="text" name="gr_number" class="form-control" placeholder="Enter GR Number"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>First Name</label>
+                    <input type="text" name="first_name" class="form-control" placeholder="Enter First Name"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Last Name</label>
+                    <input type="text" name="last_name" class="form-control" placeholder="Enter Last Name"  >
+                </div>
+                
+                <div class="form-group col-4">
+                    <label>Standard</label>
+                    <select class="form-control"  name="standard">
+                        <option value="">Select One</option>
+                        {% for ab in standard %}
+                        <option value="{{ab.id}}">{{ab.name}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+
+                <div class="form-group col-4">
+                    <label>Profile Image</label>
+                    <input type="file" name="image" class="form-control" placeholder="Enter Profile Image"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Gender</label>
+                    <select class="form-control"  name="gender">
+                        <option value="">Select One</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+                
+                <div class="form-group col-4">
+                    <label>Date of Birth</label>
+                    <input type="date" name="birth_date" class="form-control" placeholder="Enter Date of Birth"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Aadhar Number</label>
+                    <input type="number" name="aadhar_number" class="form-control" placeholder="Enter Aadhar Number"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Aadhar Image</label>
+                    <input type="file" name="aadhar_image" class="form-control" placeholder="Enter Aadhar Image"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Birth Certificate</label>
+                    <input type="file" name="birth_certificate" class="form-control" placeholder="Enter Birth Certificate"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>First Guardian Name</label>
+                    <input type="name" name="firstparent_name" class="form-control" placeholder="Enter First Guardian Name"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>First Guardian Relation</label>
+                    <select class="form-control"  name="firstparent_relation"  >
+                        <option value="">Select One</option>
+                        <option value="father">Father</option>
+                        <option value="mother">Mother</option>
+                        <option value="spouse">Spouse</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>First Guardian Occupation</label>
+                    <input type="text" name="firstparent_occupation" class="form-control" placeholder="Enter First Guardian Occupation"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>First Guardian Email</label>
+                    <input type="email" name="firstparent_email" class="form-control" placeholder="Enter First Guardian Email"  >
+                    <span id="error-message" class="text-danger" style="display:none;">Please enter a valid email address.</span>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>First Guardian Phone</label>
+                    <input type="number" name="firstparent_phone" class="form-control" placeholder="Enter First Guardian Phone"  >
+                    <span id="phone-error-message1" class="text-danger" style="display:none;">Phone number must be 10 digits.</span>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Second Guardian Name</label>
+                    <input type="name" name="secondparent_name" class="form-control" placeholder="Enter Second Guardian Name"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Second Guardian Relation</label>
+                    <select class="form-control"  name="secondparent_relation"  >
+                        <option value="">Select One</option>
+                        <option value="father">Father</option>
+                        <option value="mother">Mother</option>
+                        <option value="spouse">Spouse</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Second Guardian Occupation</label>
+                    <input type="text" name="secondparent_occupation" class="form-control" placeholder="Enter Second Guardian Occupation"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Second Guardian Email</label>
+                    <input type="email" name="secondparent_email" class="form-control" placeholder="Enter Second Guardian Email"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Second Guardian Phone</label>
+                    <input type="number" name="secondparent_phone" class="form-control" placeholder="Enter Second Guardian Phone"  >
+                    <span id="phone-error-message2" class="text-danger" style="display:none;">Phone number must be 10 digits.</span>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Emergency Contact</label>
+                    <input type="number" name="emergency_contact" class="form-control" placeholder="Enter Emergency Contact"  >
+                    <span id="phone-error-message3" class="text-danger" style="display:none;">Phone number must be 10 digits.</span>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Roll Number</label>
+                    <input type="number" name="roll_number" class="form-control" placeholder="Enter Roll Number"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Mother Tongue</label>
+                    <input type="text" name="mother_tongue" class="form-control" placeholder="Enter Mother Tongue"  >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Nationality</label>
+                    <select class="form-control"  name="nationality"  >
+                        <option value="">Select One</option>
+                        {% for ab in nationality %}
+                        <option value="{{ab.id}}">{{ab.name}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Caste</label>
+                    <select class="form-control"  name="caste"  >
+                        <option value="">Select One</option>
+                        {% for ab in caste %}
+                        <option value="{{ab.id}}">{{ab.name}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Religion</label>
+                    <select class="form-control"  name="religion"  >
+                        <option value="">Select One</option>
+                        {% for ab in religion %}
+                        <option value="{{ab.id}}">{{ab.name}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Blood Group</label>
+                    <select class="form-control"  name="bloodgroup"  >
+                        <option value="">Select One</option>
+                        {% for ab in bloodgroup %}
+                        <option value="{{ab.id}}">{{ab.name}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+
+                <div class="form-group col-4">
+                    <label>Description</label>
+                    <textarea class="form-control" name="remarks" placeholder="Enter Description"  ></textarea>
+                </div>
+            </div>
+              
+            <div class="card-body">
+                <div class="form-row" id="detailRow_1">
+                    <div class="form-group col-lg-2">
+                        <label for="name2">Health Issue</label>
+                        <a href="#" style="color: white;" class="btn btn-icon btn-danger btn-sm px-2 py-1 remove-detail" data-placement="top" data-detail-id="1" ><i class="fas fa-times"></i></a>
+                        <input type="text" class="form-control" id="name_1" name="health_issue" placeholder="Health Issue">
+                    </div>
+    
+                </div>
+                <div id="detailContainer"></div>
+                <div class="form-row">
+    
+                    <div class="col-lg-3">
+                        <button type="button" class="btn btn-primary" id="addnewstud">Add New</button>
+                    </div>
+                </div>
+                <hr>
+            </div>
+            <div class="card-footer text-right">
+              <button class="btn btn-primary mr-1" type="submit">Submit</button>
+              <a href="{% url 'adminapp:student_list' %}" class="btn btn-danger">Close</a>
+            </div>
+          </form>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    let studentCount = 1; // Start from 1 since we already have the first input fields
+    const addButton = document.getElementById('addnewstud');
+    const detailContainer = document.getElementById('detailContainer');
+
+    addButton.addEventListener('click', function() {
+      studentCount++; // Increment student count
+
+      // Clone the first row of input fields (Name and Remarks)
+      const newRow = document.createElement('div');
+      newRow.classList.add('form-row');
+      newRow.setAttribute('id', 'detailRow_' + studentCount);
+
+      newRow.innerHTML = `
+        <div class="form-group col-lg-2">
+          <label for="name${studentCount}">Health Issue</label>
+          <a href="#" style="color: white;" class="btn btn-icon btn-danger btn-sm px-2 py-1 remove-detail" data-placement="top" data-detail-id="${studentCount}">
+            <i class="fas fa-times"></i>
+          </a>
+          <input type="text" class="form-control" id="name_${studentCount}" name="health_issue" placeholder="Name">
+        </div>
+
+      `;
+
+      // Append the new row to the detail container
+      detailContainer.appendChild(newRow);
+
+      // Add event listener for the remove button
+      const removeButton = newRow.querySelector('.remove-detail');
+      removeButton.addEventListener('click', function(e) {
+        e.preventDefault();
+        newRow.remove(); // Remove the row
+      });
+    });
+  });
+</script>
+
+<script>
+    document.getElementById('emailForm').addEventListener('submit', function(event) {
+        var email = document.getElementById('firstparent_email').value;
+        var phone1 = document.getElementById('firstparent_phone').value;
+        var phone2 = document.getElementById('secondparent_phone').value;
+        var emergencyContact = document.getElementById('emergency_contact').value;
+
+        var emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+        var phoneRegex = /^\d{10}$/; 
+
+        var valid = true;
+
+        // Email validation
+        if (!emailRegex.test(email)) {
+            event.preventDefault();
+            document.getElementById('error-message').style.display = 'inline';
+            valid = false;
+        } else {
+            document.getElementById('error-message').style.display = 'none';
+        }
+
+        // First Guardian Phone validation
+        if (!phoneRegex.test(phone1)) {
+            event.preventDefault(); 
+            document.getElementById('phone-error-message1').style.display = 'inline';
+            valid = false;
+        } else {
+            document.getElementById('phone-error-message1').style.display = 'none';
+        }
+
+        // Second Guardian Phone validation
+        if (!phoneRegex.test(phone2)) {
+            event.preventDefault(); 
+            document.getElementById('phone-error-message2').style.display = 'inline';
+            valid = false;
+        } else {
+            document.getElementById('phone-error-message2').style.display = 'none';
+        }
+
+        // Emergency Contact validation
+        if (!phoneRegex.test(emergencyContact)) {
+            event.preventDefault(); 
+            document.getElementById('phone-error-message3').style.display = 'inline';
+            valid = false;
+        } else {
+            document.getElementById('phone-error-message3').style.display = 'none';
+        }
+
+    });
+</script>
+
+<script>
+    function validateImageSize(input) {
+        const maxKB = 50;
+        const file = input.files[0];
+        if (file && file.size > maxKB * 1024) {
+            alert("Image must be less than " + maxKB + " KB.");
+            input.value = "";
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('input[type="file"]').forEach(input => {
+            input.addEventListener('change', () => validateImageSize(input));
+        });
+    });
+</script>
+
+{% endblock %}

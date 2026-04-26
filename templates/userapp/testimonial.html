@@ -1,0 +1,208 @@
+{% extends 'userapp/master.html' %}
+{% load static %} 
+{% block content %}
+
+    <style>
+        #parents-1{
+            background: url("{% static 'userapp/images/testimonial-1.jpg' %}");
+        }
+        #parents-2{
+            background: url("{% static 'userapp/images/testimonial-3.jpg' %}");
+            background-size: cover;
+        }
+        #parents-3{
+            background: url("{% static 'userapp/images/testimonial-1.jpg' %}");
+            background-size:auto;
+            /* background-position: center; */
+        }
+        .imgstyle{
+            background-repeat: no-repeat !important;
+            background-size: cover !important;
+        }
+        
+    </style>
+
+
+    <!-- Section 1 Start -->
+    <div class="container-fluid page-header py-5 wow fadeIn position-relative" data-wow-delay="0.1s">
+        <div class="img-bg position-absolute "></div>
+        <div class="container text-center py-5">
+            <h1 class="display-2 text-white mb-4">Testimonial</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <li class="breadcrumb-item"><a href="{% url 'userapp:userindex' %}" class="text-decoration-none text-primary1">Home</a></li>
+                    <li class="breadcrumb-item text-white" aria-current="page">Testimonial</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <!-- Section 1 End -->
+
+    <!-- Section 2 Start -->
+    <div class="container-fluid testimonial py-5">
+        <div class="container py-5">
+            <div class="mx-auto text-center wow fadeIn" data-wow-delay="0.1s" style="max-width: 700px;">
+                <h4 class="text-primary1 mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius">Our Testimonials</h4>
+                <h1 class="mb-5 display-3 text-dark1">Parents Say About Us</h1>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-12 mb-3 mb-sm-0">
+                    <div class="testimonial-item img-border-radius bg-light border border-primary p-4">
+                        <div class="p-4 position-relative">
+                            <i class="fa fa-quote-right fa-2x text-primary1 position-absolute d-none d-sm-block" style="top: -2px; right: 18px;"></i>
+                            <div class="d-flex align-items-center">
+                                <div class="border border-primary1 bg-white rounded-circle">
+                                    <img src="{% static 'userapp/images/teacher_profile.jpg' %}" class="rounded-circle p-2" style="width: 80px; height: 80px; border-style: dotted; border-color: #003378;" alt="">
+                                </div>
+                                <div class="ms-4">
+                                    <h4 class="text-dark1">Sarah M. <span class="d-block d-sm-inline"></span></h4>
+                                    <p class="m-0 pb-3">Parent of Ananya Sharma (Nursery)</p>
+                                    <div class="d-flex pe-5">
+                                        <i class="fas fa-star text-primary1"></i>
+                                        <i class="fas fa-star text-primary1"></i>
+                                        <i class="fas fa-star text-primary1"></i>
+                                        <i class="fas fa-star text-primary1"></i>
+                                        <i class="fas fa-star text-primary1"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="border-top border-primary mt-4 pt-3">
+                                <p class="mb-0 text-muted">We couldn’t be happier with our experience at Spectrics Solutions Preschool! The teachers are so caring and attentive to the needs of each child. My son has grown so much, not only academically but socially too. The school environment is warm and nurturing, making it the perfect place for him to start his educational journey.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12 mb-3 mb-sm-0">
+                    <div class="testimonial-item img-border-radius bg-light border border-primary p-4">
+                        <div class="p-4 position-relative">
+                            <i class="fa fa-quote-right fa-2x text-primary1 position-absolute d-none d-sm-block" style="top: -2px; right: 18px;"></i>
+                            <div class="d-flex align-items-center">
+                                <div class="border border-primary1 bg-white rounded-circle">
+                                    <img src="{% static 'userapp/images/teacher_profile.jpg' %}" class="rounded-circle p-2" style="width: 80px; height: 80px; border-style: dotted; border-color: #003378;" alt="">
+                                </div>
+                                <div class="ms-4">
+                                    <h4 class="text-dark1">Sarah M. <span class="d-block d-sm-inline"></span></h4>
+                                    <p class="m-0 pb-3">Parent of Ananya Sharma (Nursery)</p>
+                                    <div class="d-flex pe-5">
+                                        <i class="fas fa-star text-primary1"></i>
+                                        <i class="fas fa-star text-primary1"></i>
+                                        <i class="fas fa-star text-primary1"></i>
+                                        <i class="fas fa-star text-primary1"></i>
+                                        <i class="fas fa-star text-primary1"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="border-top border-primary mt-4 pt-3">
+                                <p class="mb-0 text-muted">We couldn’t be happier with our experience at Spectrics Solutions Preschool! The teachers are so caring and attentive to the needs of each child. My son has grown so much, not only academically but socially too. The school environment is warm and nurturing, making it the perfect place for him to start his educational journey.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12 mb-3 mb-sm-0">
+                    <div class="testimonial-item img-border-radius bg-light border border-primary p-4">
+                        <div class="p-4 position-relative">
+                            <i class="fa fa-quote-right fa-2x text-primary1 position-absolute d-none d-sm-block" style="top: -2px; right: 18px;"></i>
+                            <div class="d-flex align-items-center">
+                                <div class="border border-primary1 bg-white rounded-circle">
+                                    <img src="{% static 'userapp/images/teacher_profile.jpg' %}" class="rounded-circle p-2" style="width: 80px; height: 80px; border-style: dotted; border-color: #003378;" alt="">
+                                </div>
+                                <div class="ms-4">
+                                    <h4 class="text-dark1">Sarah M. <span class="d-block d-sm-inline"></span></h4>
+                                    <p class="m-0 pb-3">Parent of Ananya Sharma (Nursery)</p>
+                                    <div class="d-flex pe-5">
+                                        <i class="fas fa-star text-primary1"></i>
+                                        <i class="fas fa-star text-primary1"></i>
+                                        <i class="fas fa-star text-primary1"></i>
+                                        <i class="fas fa-star text-primary1"></i>
+                                        <i class="fas fa-star text-primary1"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="border-top border-primary mt-4 pt-3">
+                                <p class="mb-0 text-muted">We couldn’t be happier with our experience at Spectrics Solutions Preschool! The teachers are so caring and attentive to the needs of each child. My son has grown so much, not only academically but socially too. The school environment is warm and nurturing, making it the perfect place for him to start his educational journey.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Section 2 End -->
+    
+    <!-- Section 3 Start -->
+    <div class="container-fluid testimonial py-5" style="background: linear-gradient(rgba(72, 176, 255, 0.05), rgba(72, 182, 255, 0.2)) !important;">
+        <div class="container py-5">
+            <div class="mx-auto text-center wow fadeIn" data-wow-delay="0.1s" style="max-width: 700px;">
+                <!-- <h4 class="text-primary1 mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius">Our Testimonials</h4> -->
+                <h1 class="mb-5 display-3 text-dark1">Voices of Trust What Our Clients Say</h1>
+            </div>
+           <div class="row g-4">
+                
+                <div class="col-lg-4 col-md-12 mb-3 mb-sm-0">
+                    <h4 class="text-dark1 text-center">Mrs. Priya Sharma <span class="d-block d-sm-inline"></span></h4>
+                    <div class="testimonial-item img-border-radius bg-light border border-primary">
+                        <div class="video border imgstyle" id="parents-1" style="background-image:url('/media/testimonialvideo_image/ray-so-export.png')">
+                            <button type="button" class="btn btn-danger btn-play" data-bs-toggle="modal" data-src="www.youtube.com" data-bs-target="#videoModal" fdprocessedid="0j3nk">
+                                <span></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-12 mb-3 mb-sm-0">
+                    <h4 class="text-dark1 text-center">Mrs. Sunita Panchal <span class="d-block d-sm-inline"></span></h4>
+                    <div class="testimonial-item img-border-radius bg-light border border-primary">
+                        <div class="video border imgstyle" id="parents-1" style="background-image:url('/media/testimonialvideo_image/ray-so-export_YK4Ei23.png')">
+                            <button type="button" class="btn btn-danger btn-play" data-bs-toggle="modal" data-src="https://www.youtube.com/embed/3kx_EMnezOo?si=8F3ZTBK6qowrcx06" data-bs-target="#videoModal" fdprocessedid="8ej30h">
+                                <span></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    <!-- Modal Video -->
+    <div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content rounded-0">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">About Lily Lotus</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- 16:9 aspect ratio -->
+                    <div class="ratio ratio-16x9">
+                        <video id="video" controls allow="autoplay">
+                            <source id="video-source" src="" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Section 3 End -->
+
+    <script>
+        const videoModal = document.getElementById('videoModal');
+        const videoElement = document.getElementById('video');
+        const videoSource = document.getElementById('video-source');
+
+        document.querySelectorAll('.btn-play').forEach(button => {
+            button.addEventListener('click', function() {
+                const videoUrl = this.getAttribute('data-src'); // Get the video URL
+                videoSource.src = videoUrl; // Set the video source to the correct URL
+                videoElement.load(); // Load the new video source
+            });
+        });
+
+        videoModal.addEventListener('hidden.bs.modal', function() {
+            videoElement.pause(); // Pause the video when modal is closed
+            videoSource.src = ''; // Clear video source to stop the video
+        });
+
+    </script>
+
+{% endblock %} 

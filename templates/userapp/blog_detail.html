@@ -1,0 +1,74 @@
+{% extends 'userapp/master.html' %}
+{% load static %} 
+{% block content %}
+
+
+    <style>
+        .blog-image {
+            position: relative;
+            height: 400px;
+            min-height: 400px;
+            background: linear-gradient(rgba(153, 51, 153, 0.142), rgba(241, 185, 0, 0.164)), url({{blog_data.image.url}});
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            border-radius: 10px;
+        }
+
+        .blog-image.border {
+            border-radius: 50% 20% / 10% 40%;
+        }
+    </style>
+
+
+
+    <!-- Section 1 Start -->
+    <div class="container-fluid page-header py-5 wow fadeIn position-relative" data-wow-delay="0.1s">
+        <div class="img-bg position-absolute "></div>
+        <div class="container text-center py-5">
+            <h1 class="display-2 text-white mb-4">Blog Details</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <li class="breadcrumb-item"><a href="{% url 'userapp:userindex' %}"
+                            class="text-decoration-none text-primary1">Home</a></li>
+                    <li class="breadcrumb-item" aria-current="page"><a href="{% url 'userapp:userblog' %}"
+                            class="text-decoration-none text-primary1">Our Blogs</a></li>
+                    <li class="breadcrumb-item text-white" aria-current="page">Blog Details</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <!-- Section 1 End -->
+
+
+    <!-- Section 2 Start -->
+    <div class="container-fluid blog py-5">
+        <div class="container py-5">
+
+            <div class="row g-5 justify-content-center">
+                <div class="col-md-6 col-lg-5 col-xl-5 wow mb-3 mb-sm-0 fadeIn" data-wow-delay="0.1s">
+                    <!-- <div class="col-lg-5 wow fadeIn" data-wow-delay="0.1s"> -->
+                    <div class="blog-image border">
+                    </div>
+                    <!-- </div> -->
+                </div>
+                <div class="col-md-6 col-lg-7 col-xl-7 wow mb-3 mb-sm-0 fadeIn" data-wow-delay="0.1s">
+                    <div class="blog-item rounded-bottom">
+
+                        <div class="px-4 py-4 bg-light rounded-bottom">
+                            <div class="blog-text-inner">
+                                <h2 class="mb-5 display-6 text-dark1">{{blog_data.title}}</h2>
+                                <p class="mt-3 mb-4">
+                                    {{blog_data.description}}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- Section 2 End -->
+
+{% endblock %}

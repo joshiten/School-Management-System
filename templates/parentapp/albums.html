@@ -1,0 +1,45 @@
+{% extends 'parentapp/master.html' %}
+{% load static %} 
+{% block content %} 
+
+    <!-- Section 1 Start -->
+    <div class="container-fluid page-header py-5 wow fadeIn position-relative" data-wow-delay="0.1s">
+        <div class="img-bg position-absolute "></div>
+        <div class="container text-center py-5">
+            <h1 class="display-2 text-white mb-4">Daily Images</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <li class="breadcrumb-item"><a href="{% url 'parentapp:parentindex' %}"
+                            class="text-decoration-none text-primary1">Home</a></li>
+                    <li class="breadcrumb-item text-white" aria-current="page">Photos</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <!-- Section 1 End -->
+
+
+    <!-- Section 2 Start -->
+    <div class="container-fluid testimonial py-5">
+        <div class="container py-5">
+            <div class="mx-auto text-center wow fadeIn" data-wow-delay="0.1s" style="max-width: 700px;">
+                <h4
+                    class="text-primary1 mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius">
+                    Photos</h4>
+                <h1 class="mb-5 display-3 text-dark1">Explore Daily Moments</h1>
+            </div>
+            {% for ab in gallery %}
+            <div class="row g-4 py-3 py-sm-5 image-container">
+                <h4 class="text-dark1 mb-1">Photos of {{ab.date|date:'d-M, Y'}}. </h4>
+                {% for xy in ab.images.all %}
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-3 mb-sm-0">
+                    <img src="{{xy.image.url}}" alt="Image 1">
+                </div>
+                {% endfor %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <!-- Section 2 End -->
+
+{% endblock %}

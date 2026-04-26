@@ -1,0 +1,116 @@
+{% extends "adminapp/master.html" %}
+{% load static %} 
+{% block content %} 
+
+  <section class="section">
+    <div class="section-body">
+      <div class="row">
+        <div class="col-12 col-md-12 col-lg-12">
+          <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h3>User About </h3>
+              <div class="section-title align-middle">
+                {% if userabout_data %} 
+                <a class="btn btn-primary" href="{% url 'adminapp:userabout_update' userabout_data.id %}">Update Images</a>
+                {% else %} 
+                <a class="btn btn-primary" href="{% url 'adminapp:userabout_add' %}">Add User About</a>
+                {% endif %}
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table table-sm">
+                  <thead>
+                    <tr>
+                      <th scope="col">About Title</th>
+                      <th scope="col">Image(Background-Video)</th>
+                      <th scope="col">Image(What-WeDo)</th>
+                      <th scope="col">Video URL</th>
+                      <th scope="col">Video URL</th>
+                      <th scope="col">About Description</th>
+                      <th scope="col">Mission Title</th>
+                      <th scope="col">Mission Description</th>
+                      <th scope="col">Mission Image</th>
+                      <th scope="col">Vision Title</th>
+                      <th scope="col">Vision Description</th>
+                      <th scope="col">Vision Image</th>
+                      <th scope="col">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% if userabout_data %}
+                      <tr>
+                        <td>{{userabout_data.title}}</td>
+                        <td>{% if userabout_data.video_image %}<img src="{{userabout_data.video_image.url}}" height="100px" width="100px">{% endif %}</td>
+                        <td>{% if userabout_data.wedo_image %}<img src="{{userabout_data.wedo_image.url}}" height="100px" width="100px">{% endif %}</td>
+                        <td>{{userabout_data.video_url}}</td>
+                        <td>{{userabout_data.text}}</td>
+                        <td>{{userabout_data.mission_title}}</td>
+                        <td>{{userabout_data.mission}}</td>
+                        <td><img src="{{userabout_data.mission_image.url}}" height="100px" width="100px"> </td>
+                        <td>{{userabout_data.vision_title}}</td>
+                        <td>{{userabout_data.vision}}</td>
+                        <td><img src="{{userabout_data.vision_image.url}}" height="100px" width="100px"> </td>
+                        <td>
+                          <div class="row">
+                            {% comment %} <a href="{% url 'adminapp:idcardtemplate_update' idcard_data.id %}"><button>Edit</button></a> {% endcomment %}
+                            <button class="btn btn-danger" type="button"  onclick="showDeletemodal('{{ userabout_data.id }}')" >Delete</button>
+                          </div>
+                        </td>
+                      </tr>
+                      {% else %}
+                      <tr>
+                        <td>No Data Added</td>
+                      </tr>
+                      {% endif %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  {% comment %} ------------------------------DELETE MODAL ----------------------------------------------  {% endcomment %}
+
+  <div class="modal fade" id="deleteConfirmationModal" tabindex="-1" role="dialog"
+  aria-labelledby="deleteConfirmationModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title" id="deleteConfirmationModalLabel">Confirm Delete</h5>
+              <button type="button" class="close" onclick="showCancelConfirmationModal()" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+              </button>
+          </div>
+          <div class="modal-body">
+              Are you sure you want to delete this User-About ?
+          </div>
+          <div class="modal-footer">
+            <form id="deleteForm" method="post">
+              {% csrf_token %}
+              <button type="button" class="btn btn-secondary" onclick="showCancelConfirmationModal()">Cancel</button>
+              <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
+          </div>
+      </div>
+  </div>
+  </div>
+
+<script>
+    function showDeletemodal(itemId) {
+        console.log('Delete button clicked');
+        console.log(itemId);
+        var deleteUrl = "/adminapp/userabout_delete/" + itemId + "/";
+        $('#deleteForm').attr('action', deleteUrl);
+        $('#deleteConfirmationModal').modal('show');
+        }
+        function showCancelConfirmationModal() {
+        $('#deleteConfirmationModal').modal('hide');
+    }
+</script>
+
+{% endblock %}

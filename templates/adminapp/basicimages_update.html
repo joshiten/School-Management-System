@@ -1,0 +1,87 @@
+{% extends "adminapp/master.html" %}
+{% load static %} 
+{% block content %} 
+
+  <section class="section">
+    <div class="section-body">
+      <div class="row">
+        <div class="col-12 col-md-12 col-lg-12">
+          <div class="card">
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %} 
+            <div class="card-header pt-3">
+              <h3><span><a class = "text-decoration-none" href="{% url 'adminapp:basicimages_list' %}"><span class="icon-preview">
+                <i class="fas fa-arrow-left"></i>
+              </span></a></span>Basic Images Update</h3>
+            </div>
+            <div class="card-body row">
+                <div class="form-group col-4">
+                    <label>Image 1</label>
+                    <br><label>URL : {{form.image1.value.url}}</label>
+                    <input type="file" name="image1" value="{{form.image1.value}}" class="form-control" placeholder="Enter Name" >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Image 2</label>
+                    <br><label>URL : {{form.image2.value.url}}</label>
+                    <input type="file" name="image2" value="{{form.image2.value}}" class="form-control" placeholder="Enter Name" >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Image 3</label>
+                    <br><label>URL : {{form.image3.value.url}}</label>
+                    <input type="file" name="image3" value="{{form.image3.value}}" class="form-control" placeholder="Enter Name" >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Image 4</label>
+                    <br><label>URL : {{form.image4.value.url}}</label>
+                    <input type="file" name="image4" value="{{form.image4.value}}" class="form-control" placeholder="Enter Name" >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Image 5</label>
+                    <br><label>URL : {{form.image5.value.url}}</label>
+                    <input type="file" name="image5" value="{{form.image5.value}}" class="form-control" placeholder="Enter Name" >
+                </div>
+
+                <div class="form-group col-4">
+                    <label>Image 6</label>
+                    <br><label>URL : {{form.image6.value.url}}</label>
+                    <input type="file" name="image6" value="{{form.image6.value}}" class="form-control" placeholder="Enter Name" >
+                </div>
+                
+            </div>
+
+                
+            <div class="card-footer text-right">
+              <button class="btn btn-primary mr-1" type="submit">Submit</button>
+              <a href="{% url 'adminapp:basicimages_list' %}" class="btn btn-danger">Close</a>
+            </div>
+          </form>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+{% comment %} ------------------------- Image upload alert script ---------------------- {% endcomment %}
+<script>
+    function validateImageSize(input) {
+        const maxKB = 50;
+        const file = input.files[0];
+        if (file && file.size > maxKB * 1024) {
+            alert("Image must be less than " + maxKB + " KB.");
+            input.value = "";
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('input[type="file"]').forEach(input => {
+            input.addEventListener('change', () => validateImageSize(input));
+        });
+    });
+</script>
+
+{% endblock %} 

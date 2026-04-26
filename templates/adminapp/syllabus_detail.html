@@ -1,0 +1,59 @@
+{% extends 'adminapp/master.html' %} 
+{% load static %} 
+{% block content %}
+
+
+{% if messages %}
+<div id="popup-messages" style="display: none;">
+    {% for message in messages %}
+    <p>{{ message }}</p>
+    {% endfor %}
+</div>
+{% endif %}
+
+        <section class="section">
+          <div class="section-body">
+                <div class="card">
+                    <div class="page-title">
+                        <div class="row m-3">
+                            <div class="col-12 col-sm-10">
+                                <h4 class="text-dark">Syllabus Detail</h4>
+                            </div>
+                    
+                            <div class="col-12 col-sm-2 d-flex justify-content-end">
+                                <a href="{% url 'adminapp:syllabus_list' %}" class="btn btn-icon icon-left btn-primary"><i class="fas fa-file"></i>Syllabus List</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-sm-6 pr-0">
+                            <div class="card-body border-right">
+                                <div class="table-responsive">
+                                    <h5>Standard :- {{syllabus.standard.name}}</h5>
+                                    <table class="table table-bordered">
+                                        <tr>
+                                            {% for course in syllabus_data %}
+                                            <h2>{{ course.course_name }}</h2>
+                                            <ul>
+                                                {% for topic in course.topics %}
+                                                    <li>
+                                                        <strong>Month:</strong> {{ topic.month }} <br>
+                                                        <strong>Topic:</strong> {{ topic.topic }} <br>
+                                                        <strong>Description:</strong> {{ topic.description }}
+                                                    </li>
+                                                {% endfor %}
+                                            </ul>
+                                        {% endfor %}
+                                        </tr>
+                                    </table>
+                                </div>
+
+                        </div>
+                    </div>
+                </div>
+                </div>
+          </div>
+        </section>
+
+
+{% endblock %}

@@ -1,0 +1,342 @@
+{% extends 'userapp/master.html' %}
+{% load static %}
+{% block content %} 
+
+    <style>
+        .bg-white {
+            background:white;
+        }
+
+        .team1 .team-item {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .team1 .team-item .team-icon {
+            position: absolute;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .team1 .team-item .team-icon a.share-link {
+            opacity: 0;
+            transition: 0.5s;
+        }
+
+        .team1 .team-item:hover .team-icon a.share-link {
+            opacity: 1;
+        }
+
+        .team1 .team-item .team-content,
+        .team1 .team-item .team-content h4,
+        .team1 .team-item .team-content p {
+            transition: 0.5s;
+        }
+
+        .team1 .team-item:hover .team-content {
+            background: #003378 !important;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .team1 .team-item:hover .team-content h4 {
+            color: white !important;
+        }
+
+        .team1 .team-item:hover .team-content p {
+            color: white !important;
+        }
+        
+        .team1 .team-item:hover .team-content p {
+            color: white !important;
+        }
+        
+
+        .vision1 {
+        position: relative;
+        height: 100%;
+        min-height: 400px;
+        background: linear-gradient(rgba(51, 58, 153, 0.14), rgba(0, 72, 241, 0.16)), url({{aboutus.vision_image.url}});
+        background-position: center center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        border-radius: 10px;
+        }
+
+        .vision1.border {
+        border-radius: 50% 20% / 10% 40%;
+        }
+
+        .mission1 {
+        position: relative;
+        height: 100%;
+        min-height: 400px;
+        background: linear-gradient(rgba(51, 66, 153, 0.14), rgba(36, 0, 241, 0.16)), url({{aboutus.mission_image.url}});
+        background-position: center center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        border-radius: 10px;
+        }
+
+        .mission1.border {
+        border-radius: 50% 20% / 10% 40%;
+        }
+
+        .reason-ul li:first-child {
+            list-style-type: none;  /* Removes the bullet for the first list item */
+        }
+
+        .founder-ul{
+            list-style: none;
+        }
+        .founder-ul li{
+            text-align: start;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+
+        .service-content:hover ul li{
+            color: white !important;
+        }
+
+        .team-content:hover a{
+            color: white !important;
+            border-bottom: 1px solid white !important;
+        }
+        .video {
+            position: relative;
+            height: 100%;
+            min-height: 400px;
+            background: linear-gradient(rgba(153, 51, 153, 0.142), rgba(241, 185, 0, 0.164)), url({{aboutus.video_image.url}});
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            border-radius: 10px;
+        }
+    </style>
+
+
+    <!-- Section 1 Start -->
+    <div class="container-fluid page-header py-5 wow fadeIn position-relative" data-wow-delay="0.1s">
+        <div class="img-bg position-absolute "></div>
+        <div class="container text-center py-5">
+            <h1 class="display-2 text-white mb-4">About Us</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <li class="breadcrumb-item"><a href="{% url 'userapp:userindex' %}"
+                            class="text-decoration-none text-primary1">Home</a></li>
+                    <!-- <li class="breadcrumb-item"><a href="#" class="text-decoration-none text-primary1">Pages</a></li> -->
+                    <li class="breadcrumb-item text-white" aria-current="page">About Us</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <!-- Section 1 End -->
+
+    <!-- Section 2 Start -->
+
+    <div class="container-fluid py-5 about bg-light">
+        <div class="container pt-5">
+            <div class="row g-5 py-5 align-items-center">
+                <div class="col-lg-5 wow fadeIn" data-wow-delay="0.1s">
+                    <img src="{% static 'userapp/images/about.jpg' %}" class=" img-fluid" alt="Carousel 4" id="carousel-img">
+
+                    {% comment %} <div class="video border">
+                        <button type="button" class="btn btn-danger btn-play" data-bs-toggle="modal"
+                            data-src="{{aboutus.video_url}}"
+                            data-bs-target="#videoModal">
+                            <span></span>
+                        </button>
+                    </div> {% endcomment %}
+                </div>
+                <div class="col-lg-7 wow fadeIn" data-wow-delay="0.3s">
+                    <h4 class=" text-primary1 mb-4 border-bottom1 border-2 d-inline-block p-2 title-border-radius ">
+                        About Us</h4>
+                    <h1 class="text-dark1 mb-4 display-5 fw-bold">{{aboutus.title}}</h1>
+                    <p class="text-dark mb-4">
+                        Spectrics Solutions Preschool is a nurturing and vibrant educational institution dedicated to fostering the growth and development of young children. Our preschool provides a safe, stimulating, and supportive environment that encourages children to explore, learn, and thrive.
+                    </p>
+                    <div class="row mb-4">
+                        {% for ab in about_parameter %}
+                        <div class="col-lg-6">
+                            <h6 class="mb-3 text-dark1"><i class="fas fa-check-circle me-2 text-primary1"></i>{{ab.name}}</h6>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <div class="row g-5 py-5 align-items-center py-5">
+                <div class="col-lg-7 wow fadeIn" data-wow-delay="0.1s">
+                    <h4 class=" text-primary1 mb-4 border-bottom1 border-2 d-inline-block p-2 title-border-radius ">Our
+                        Mission</h4>
+                    <h1 class="text-dark1 mb-4 display-5 fw-bold">{{aboutus.mission_title}}</h1>
+                    <p class="text-dark mb-4">
+                        {{aboutus.mission}}
+                    </p>
+                </div>
+                <div class="col-lg-5 wow fadeIn" data-wow-delay="0.3s">
+                    <div class="mission1 border">
+                    </div>
+                </div>
+            </div>
+            <div class="row g-5 py-5 align-items-center">
+                <div class="col-lg-5 wow fadeIn" data-wow-delay="0.1s">
+                    <div class="vision1 border">
+                    </div>
+                </div>
+                <div class="col-lg-7 wow fadeIn" data-wow-delay="0.3s">
+                    <h4 class=" text-primary1 mb-4 border-bottom1 border-2 d-inline-block p-2 title-border-radius ">Our
+                        Vision</h4>
+                    <h1 class="text-dark1 mb-4 display-5 fw-bold">{{aboutus.vision_title}}</h1>
+                    <p class="text-dark mb-4">
+                        {{aboutus.vision}}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal Video -->
+    <div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content rounded-0">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">About Lily Lotus</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- 16:9 aspect ratio -->
+                    <div class="ratio ratio-16x9">
+                        <iframe class="embed-responsive-item" src="" id="video" allowfullscreen
+                            allowscriptaccess="always" allow="autoplay"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Section 2 End -->
+
+    <!-- Section 3 Start -->
+    <div class="container-fluid service py-5">
+        <div class="container py-5">
+            <div class="mx-auto text-center wow fadeIn" data-wow-delay="0.1s" style="max-width: 700px;">
+                <h4
+                    class="text-primary1 mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius">
+                    Why Choose Us</h4>
+                <h1 class="mb-5 display-3 text-dark1">Reason For Chosen Us</h1>
+            </div>
+            <div class="row g-5">
+                {% for ab in whychooseus %}
+                <div class="col-md-6 col-lg-6 col-xl-6 wow fadeIn" data-wow-delay="0.1s">
+                    <div class="text-center border-primary border bg-white service-item">
+                        <div class="service-content d-flex align-items-center justify-content-center p-4">
+                            <div class="service-content-inner p-4">
+                                <a href="#" class="h4 text-decoration-none ">{{ab.title}}</a>
+                                <p class="my-3 text-light1 fs-6 fw-semibold text-start">
+                                    <ul class = "reason-ul">
+                                        <li>{{ab.description|safe}}</li>
+                                    </ul>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <!-- Section 3 End -->
+
+    <!-- Section 4 Start -->
+    <div class="container-fluid py-5 team bg-white">
+        <div class="container py-5">
+            <div class="mx-auto text-center wow fadeIn" data-wow-delay="0.1s" style="max-width: 600px;">
+                <h4 class="text-primary1 mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius">
+                    Our LEARNING PROGRAM</h4>
+                <h1 class="mb-5 display-3 text-dark1">FOUNDATIONAL SKILLS & ACTIVITIES</h1>
+            </div>
+            <div class="row g-5 justify-content-star mt-1">
+                {% for ab in foundational_skill %}
+                <div class="col-lg-6 col-md-6 col-sm-12 col-sm-12 my-2">
+                    <div class="text-start ">
+                        <ul class="nav d-block">
+                            <li class="nav-item text-dark1 fs-5 fw-semibold"><i class="fas fa-check-circle me-2 text-primary1"></i>{{ab.text}}</li>
+                        </ul>
+                    </div>
+                </div>
+                {% endfor %}
+            </div> 
+        </div>
+    </div>
+    <!-- Section 4 Start -->
+
+    <!-- Section 5 Start -->
+    {% comment %} <div class="container-fluid py-5 team service">
+        <div class="container py-5">
+            <div class="mx-auto text-center wow fadeIn" data-wow-delay="0.1s" style="max-width: 600px;">
+                <h4
+                    class="text-primary1 mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius">
+                    Our Team</h4>
+                <h1 class="mb-5 display-3 text-dark1">Meet With Our Expert Teacher</h1>
+            </div>
+            <div class="row g-5 justify-content-center">
+                {% for ab in staffs %}
+                <div class="col-md-6 col-lg-4 col-xl-3 wow fadeIn" data-wow-delay="0.1s">
+                    <div class="team-item border border-primary img-border-radius overflow-hidden">
+                        <img src="{{ab.image.url}}" class="img-fluid w-100" alt="">
+                        <div class="team-icon d-flex align-items-center justify-content-center">
+                        </div>
+                        <div class="team-content text-center py-3">
+                            <h4 class="text-primary1">{{ab.first_name}} {{ab.last_name}}</h4>
+                            <p class="text-muted mb-2"> Teacher</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div> {% endcomment %}
+    <!-- Section 5 End -->
+
+    <!-- Section 6 Start -->
+    <div class="container-fluid py-5 team bg-white">
+        <div class="container py-5">
+            <div class="mx-auto text-center wow fadeIn" data-wow-delay="0.1s" style="max-width: 600px;">
+                <h4
+                    class="text-primary1 mb-4 border-bottom border-primary border-2 d-inline-block p-2 title-border-radius">
+                    Our Founders</h4>
+                <h1 class="mb-5 display-3 text-dark1">Meet With Our Founders</h1>
+            </div>
+            <div class="row g-5 justify-content-center">
+                {% for ab in founders %}
+                <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-4 wow fadeIn" data-wow-delay="0.1s">
+                    <div class="team-item border border-primary img-border-radius overflow-hidden h-auto">
+                        <img src="{% static 'userapp/images/about.jpg' %}" class="img-fluid w-100" alt="Foundar Image" style="height: 300px;">
+                        <div class="team-icon d-flex align-items-center justify-content-center">
+                        </div>
+                        <div class="team-content text-center py-3">
+                            <h4 class="text-primary1">Spectrics <span class = "text-dark1 fs-6 fw-bold">{{ab.education}}</span></h4>
+                            <div class="container w-75">
+                                <p class="text-muted mb-2 text-start text-align-left">
+                                    {% comment %} {{ab.description|safe}}  {% endcomment %}
+                                    <ul class = "founder-ul">
+                                        <li>
+                                            <p>
+                                            {% lorem 9 w random %}<a href="{% url 'userapp:userfounders' ab.id %}" class = "text-decoration-none text-primary" >...View Details    </a>
+                                            </p>
+                                        </li>
+                                    </ul>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+     <!-- Section 6End -->
+    
+
+{% endblock %}

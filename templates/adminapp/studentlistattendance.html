@@ -1,0 +1,169 @@
+{% extends "adminapp/master.html" %}
+{% load static %} 
+{% block content %}
+
+    <style>
+        h4 {
+            color: #009efb !important;
+            font-family: Rubik, sans-serif;
+            font-weight: 400;
+            font-size: x-large !important;
+        }
+
+        .card .card-header1 {
+            border-bottom-color: #f9f9f9;
+            line-height: 30px;
+            -ms-grid-row-align: center;
+            align-self: center;
+            width: 100%;
+            padding: 25px 25px;
+            margin-bottom: -50px;
+            display: flex;
+        }
+
+        .p-4 {
+            padding: 1.5rem !important;
+        }
+        tr{
+            border-bottom: 1px solid #eeeeee;
+        }
+    </style>
+
+                <section class="section">
+                    <div class="section-body">
+                        <div class="card">
+                            <div class="card-header1">
+                                <div class="form-group col-12 col-sm-6">
+                                    <h3>Mark Attendance </h3>
+                                </div>
+                                <div class="form-group col-12 col-sm-6">
+                                    <div class="action-buttons pull-right">
+                                        <a href="{% url 'adminapp:studentlist_attendance' %}"><button class="btn btn-primary btn-sm" style="border-radius: 0.2rem;">
+                                            <i class="fas fa-list"></i> <span class="d-none d-sm-inline">List
+                                                Attendance</span>
+                                        </button></a>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="card-body">
+                                <div class="card-body p-4">
+                                    <div class="row">
+                                        <div class="col-12 col-sm-3">
+                                            <form method="GET" action="" id="attendance-form">
+                                                <div class="form-group">
+                                                    <label>Standard</label>
+                                                    <select class="form-control select2" name="standard" id="standard-select">
+                                                        <option value="">Select One</option>
+                                                        {% for ab in standard %}
+                                                        <option {% if ab.id == selected_standard %} selected {% endif %} value="{{ab.id}}">{{ab.name}}</option>
+                                                        {% endfor %}
+                                                    </select>
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <div class="col-12 col-sm-3">
+                                            <form method="post">
+                                                {% csrf_token %}
+                                            <div class="form-group"><label for="">Date of Attendance</label>
+                                                <input type="date" name="date" class="form-control">
+                                            </div>
+                                        </div>
+                                    </div>
+                                <div>
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th width="30%">
+                                                    Name
+                                                </th>
+                                                <th width="30%">
+                                                    <select class="custom-select" id="attendance-status">
+                                                        <option value="null">Select One</option>
+                                                        <option value="present">
+                                                            Present (P)
+                                                        </option>
+                                                        <option value="holiday">
+                                                            Holiday (H)
+                                                        </option>
+                                                        <option value="absent">
+                                                            Absent (A)
+                                                        </option>
+                                                        <option value="halfday">
+                                                            Half Day (HD)
+                                                        </option>
+                                                        <option value="late">
+                                                            Present (Late) (LT)
+                                                        </option>
+                                                    </select>
+                                                </th>
+                                                <th width="40%"></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for ab in students %}
+                                            <tr>
+                                                <td>
+                                                    <input type="hidden" name="student" value="{{ab.id}}">
+                                                    {{ab.first_name}} {{ab.last_name}} ({{ab.admission_id}}) <br> 
+                                                    <span class="font-80pc">Standard : {{ab.standard.name}}</span>  
+                                                </td>
+                                                <td><select class="custom-select col-12 status-select" name="status">
+                                                        <option value="null">Select One</option>
+                                                        <option value="present">
+                                                            Present (P)
+                                                        </option>
+                                                        <option value="holiday">
+                                                            Holiday (H)
+                                                        </option>
+                                                        <option value="absent">
+                                                            Absent (A)
+                                                        </option>
+                                                        <option value="halfday">
+                                                            Half Day (HD)
+                                                        </option>
+                                                        <option value="late">
+                                                            Present (Late) (LT)
+                                                        </option>
+                                                    </select></td>
+                                                <td>
+                                                    <input type="text" placeholder="Remarks" name="remark" class="form-control">
+                                                </td>
+                                            </tr>
+                                            
+            
+                                            {% empty %}
+                                            <tr>
+                                                <td><p>No Students available</p></td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                                    <button type="submit" class="btn btn-primary pull-right">Save</button>
+                                <div class="row">
+                                </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <script>
+                    document.getElementById('attendance-status').addEventListener('change', function() {
+                        var selectedValue = this.value;
+                        console.log("selectedValue",selectedValue);
+                        var statusSelects = document.querySelectorAll('.status-select');
+                        statusSelects.forEach(function(select) {
+                            select.value = selectedValue;
+                        });
+                    });
+
+                    document.getElementById('standard-select').addEventListener('change', function() {
+                        document.getElementById('attendance-form').submit();
+                    });
+                </script>
+   
+
+{% endblock %}

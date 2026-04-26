@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+{% load static %} 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preschool ID Card</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        .id-card {
+            width: 350px;
+            height: 600px;
+            /* background: #fdf1f3; */
+            background-image: url('{% static "adminapp/assets/img/student_id_image.svg" %}');
+            background-size: cover;
+            color: #333;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            position: relative;
+            border: 5px solid #ff86b3;
+            /* border: 5px solid #000000; */
+        }
+        .header {
+            background: url('https://via.placeholder.com/300x100') no-repeat center/cover;
+            padding: 20px;
+            padding-bottom: 0px;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            margin-top: 50px;
+        }
+    
+        .header h1{
+            margin: 0px;
+            color: #9bb931;
+            font-size: 40px; 
+            line-height: 50px; 
+        }
+        .preschool{
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 7px;
+            color: black;
+            text-decoration: none;
+            margin: 0px;
+            /* text-align: right; */
+        }
+        .school-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #6c3483;
+        }
+        .photo {
+            width: 100px;
+            height: 100px;
+            background: #ccc;
+            border-radius: 50%;
+            margin: 10px auto;
+        }
+        .photo img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            {% comment %} margin: 10px auto; {% endcomment %}
+        }
+        .student-name {
+            font-size: 20px;
+            font-weight: 900;
+            /* background: #ff86b3; */
+            /* padding: 5px 50px; */
+            color:#6c3483;
+            border-radius: 5px;
+            /* display: inline-block; */
+        }
+        .student-id {
+            font-size: 14px;
+            font-weight: bold;
+            color: white;
+            background: #d81b60;
+            padding: 4px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+        .details {
+            margin-top: 15px;
+            text-align: left;
+            padding: 1px 20px;
+            font-size: 12px;
+        }
+        .details p {
+            margin: 5px 0;
+        }
+        .footer {
+            {% comment %} position: absolute; {% endcomment %}
+            bottom: 10px;
+            width: 80%;
+            font-size: 15px;
+            font-weight: bold;
+            text-align: left;
+            /* color: white; */
+            /* margin-left: 40px; */
+            /* background-color: #bed4ef; */
+        }
+        .footer p{
+            margin: 0px;
+        }
+    </style>
+</head>
+<body>
+    <div class="id-card">
+        <div class="header">
+            <h1>Lily<span style="color: #f38a53;"> Lotus</span></h1> 
+            <p class="preschool">Preschool</p>
+        </div>
+        <div class="photo">
+            {% if data.image %}
+            <img src="{{data.image.url}}" alt="asas">
+            {% else %}
+            <img src="" alt="Not Available">
+            {% endif %}
+        </div>
+        <div class="student-name">{{data.first_name}} {{data.last_name}}</div>
+        <div class="student-id">STUDENT ID : {{data.admission_id}}</div>
+        <div class="details">
+            <p><strong>Father's Name:</strong> {{data.firstparent_name}} {{data.last_name}}</p>
+            <p><strong>Address:</strong> {{data.address}}</p>
+            <p><strong>Contact:</strong> {{data.firstparent_phone}}</p>
+            <p><strong>Blood Group:</strong> {{data.bloodgroup.name}}</p>
+        </div>
+        <div class="footer">
+            <p><strong>Principal: <br></strong> LilyLotus Principal</p>
+            <p><strong>Signature:</strong> __________</p>
+        </div>
+    </div>
+</body>
+</html>

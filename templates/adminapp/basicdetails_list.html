@@ -1,0 +1,115 @@
+{% extends "adminapp/master.html" %}
+{% load static %} 
+{% block content %} 
+
+  <section class="section">
+    <div class="section-body">
+      <div class="row">
+        <div class="col-12 col-md-12 col-lg-12">
+          <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h3>Site Basic-Details </h3>
+              <div class="section-title align-middle">
+                {% if basicdetail %} 
+                <a class="btn btn-primary" href="{% url 'adminapp:basicdetails_update' basicdetail.id %}">Update Details</a>
+                {% else %} 
+                <a class="btn btn-primary" href="{% url 'adminapp:basicdetails_add' %}">Add Basic-Details</a>
+                {% endif %}
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table table-sm">
+                  <thead>
+                    <tr>
+                      <th scope="col">Name</th>
+                      <th scope="col">Email</th>
+                      <th scope="col">Phone</th>
+                      <th scope="col">Social Media</th>
+                      <th scope="col">Address</th>
+                      <th scope="col">About</th>
+                      <th scope="col">Action</th>
+                    </tr>
+                  </thead>
+                  
+                  <tbody>
+                    {% if basicdetail %}
+                    <tr>
+                      <td>{% if basicdetail.name %} {{basicdetail.name}} {% else %} Not Added {% endif %}</td>
+                      <td>{% if basicdetail.email %} {{basicdetail.email}} {% else %} Not Added {% endif %}</td>
+                      <td>
+                        Phone 1: {% if basicdetail.phone %} {{basicdetail.phone}} {% else %} Not Added {% endif %}<br>
+                        Phone 2: {% if basicdetail.phone2 %} {{basicdetail.phone2}} {% else %} Not Added {% endif %}
+                      </td>
+                      <td>
+                        Facebook: {% if basicdetail.facebook_url %} {{basicdetail.facebook_url}} {% else %} Not Added {% endif %} <br>
+                        Twitter: {% if basicdetail.twitter_url %} {{basicdetail.twitter_url}} {% else %} Not Added {% endif %} <br>
+                        Instagram: {% if basicdetail.instagram_url %} {{basicdetail.instagram_url}} {% else %} Not Added {% endif %} <br>
+                        LinkedIn: {% if basicdetail.linkedin_url %} {{basicdetail.linkedin_url}} {% else %} Not Added {% endif %} <br>
+                      </td>
+                      <td>{% if basicdetail.address %} {{basicdetail.address}} {% else %} Not Added {% endif %}</td>
+                      <td>{% if basicdetail.about %} {{basicdetail.about}} {% else %} Not Added {% endif %}</td>
+                      {% comment %} <td>{% if idcard_data.background_image %} <img src="{{idcard_data.background_image.url}}" height="100px" width="100px"> {% else %} Not Added {% endif %}</td> {% endcomment %}
+                      <td>
+                        <div class="row">
+                          {% comment %} <a href="{% url 'adminapp:idcardtemplate_update' idcard_data.id %}"><button>Edit</button></a> {% endcomment %}
+                          <button class="btn btn-danger" type="button"  onclick="showDeletemodal('{{ basicdetail.id }}')" >Delete</button>
+                        </div>
+                      </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                      <td>No Basic Details Added</td>
+                    </tr>
+                    {% endif %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  {% comment %} ------------------------------DELETE MODAL ----------------------------------------------  {% endcomment %}
+
+  <div class="modal fade" id="deleteConfirmationModal" tabindex="-1" role="dialog"
+  aria-labelledby="deleteConfirmationModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title" id="deleteConfirmationModalLabel">Confirm Delete</h5>
+              <button type="button" class="close" onclick="showCancelConfirmationModal()" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+              </button>
+          </div>
+          <div class="modal-body">
+              Are you sure you want to delete this ID Card Template ?
+          </div>
+          <div class="modal-footer">
+            <form id="deleteForm" method="post">
+              {% csrf_token %}
+              <button type="button" class="btn btn-secondary" onclick="showCancelConfirmationModal()">Cancel</button>
+              <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
+          </div>
+      </div>
+  </div>
+  </div>
+
+<script>
+    function showDeletemodal(itemId) {
+        console.log('Delete button clicked');
+        console.log(itemId);
+        var deleteUrl = "/adminapp/basicdetails_delete/" + itemId + "/";
+        $('#deleteForm').attr('action', deleteUrl);
+        $('#deleteConfirmationModal').modal('show');
+        }
+        function showCancelConfirmationModal() {
+        $('#deleteConfirmationModal').modal('hide');
+    }
+</script>
+
+{% endblock %}
